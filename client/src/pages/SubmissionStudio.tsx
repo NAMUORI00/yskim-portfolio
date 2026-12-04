@@ -45,6 +45,8 @@ export default function SubmissionStudio() {
   const [introduction, setIntroduction] = useState(submissionIntroduction);
   const [officialDetails, setOfficialDetails] = useState<OfficialDetails>({});
   const [format, setFormat] = useState<"official" | "design">("official");
+  // 인쇄본은 일반 판과 블라인드 채용용 판(개인 정보를 뺀 판) 가운데 고릅니다.
+  const [blind, setBlind] = useState(false);
   const [, navigate] = useLocation();
   // 인쇄본은 저장소를 공개하지 않은 연구(석사학위논문 등)도 정리된 문구로 실을 수 있습니다.
   const designOnly = designOnlyProjects();
@@ -57,8 +59,8 @@ export default function SubmissionStudio() {
         )
       : [];
   function openDesign() {
-    writeHandoff({ projects: designProjects, introduction });
-    navigate("/print");
+    writeHandoff({ projects: designProjects, introduction, blind });
+    navigate(blind ? "/print?blind=1" : "/print");
   }
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -359,6 +361,44 @@ export default function SubmissionStudio() {
                   </span>
                 </label>
               </div>
+              {format === "design" && (
+                <div
+                  className="submission-format-options"
+                  role="radiogroup"
+                  aria-label="개인 정보 표기"
+                >
+                  <label>
+                    <input
+                      type="radio"
+                      name="submission-blind"
+                      checked={!blind}
+                      onChange={() => setBlind(false)}
+                    />
+                    <span>
+                      일반
+                      <small>
+                        성명, 연락처, 학교, 웹사이트와 저장소 주소를 함께
+                        싣습니다.
+                      </small>
+                    </span>
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="submission-blind"
+                      checked={blind}
+                      onChange={() => setBlind(true)}
+                    />
+                    <span>
+                      블라인드
+                      <small>
+                        블라인드 채용 기준에 따라 성명, 사진, 연락처, 학교, 지역
+                        등 개인 정보를 뺍니다.
+                      </small>
+                    </span>
+                  </label>
+                </div>
+              )}
             </section>
             {format === "design" ? (
               <section>

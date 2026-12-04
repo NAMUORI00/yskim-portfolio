@@ -342,3 +342,101 @@
 .pp-node { min-height: 13mm; }
 .pp-fork { align-self: stretch; }
 .pp-meta .pp-url { white-space: nowrap; word-break: normal; overflow-wrap: normal; font-size: 7.2pt; }
+
+/* round 3: readability. 본문 9.6pt 진한 색, 보조 본문 8.5pt 이상, 라벨과 캡션 8pt 이상(명도 대비 4.5:1 이상) */
+.pp-root {
+  --pp-ink: #161a18;
+  --pp-text: #1d211f;
+  --pp-sub: #3d423f;
+  --pp-muted: #525754;
+}
+.pp-sheet { font-size: 9.6pt; line-height: 1.6; }
+.pp-nw { white-space: nowrap; }
+.pp-run { font-size: 8pt; }
+.pp-foot { font-size: 8pt; color: var(--pp-muted); }
+.pp-title, .pp-toc li > span:first-child, .pp-lead, .pp-entry h3 { text-wrap: balance; }
+.pp-lead, .pp-cover-intro { max-width: 38em; line-height: 1.6; }
+.pp-lead { font-size: 9.8pt; }
+.pp-status { font-size: 8.6pt; color: var(--pp-sub); }
+.pp-kicker { font-size: 8.4pt; }
+
+.pp-cover-intro { font-size: 11pt; text-wrap: pretty; }
+.pp-fact-v small { margin-left: 0; }
+.pp-facts span { font-size: 8pt; color: var(--pp-sub); }
+.pp-toc ol { grid-auto-flow: column; }
+.pp-cover-note { font-size: 8pt; color: var(--pp-sub); }
+.pp-qrs figure { font-size: 8pt; }
+
+.pp-about-text p { font-size: 9.8pt; line-height: 1.6; max-width: 38em; }
+.pp-about-text p + p { margin-top: 3mm; }
+.pp-principles h3 { font-size: 8.6pt; }
+.pp-principles p { font-size: 8.6pt; line-height: 1.55; color: var(--pp-sub); }
+
+.pp-table th { font-size: 8pt; color: var(--pp-muted); }
+.pp-table .pp-num-col { text-align: right; font-variant-numeric: tabular-nums; }
+.pp-table small { font-size: 8.5pt; color: var(--pp-sub); }
+.pp-table caption, .pp-figure figcaption, .pp-fnote { font-size: 8pt; color: var(--pp-muted); }
+.pp-tech { font-size: 8.5pt; color: var(--pp-sub); }
+
+.pp-node b { font-size: 8.4pt; }
+.pp-node small, .pp-outcome small { font-size: 8pt; color: var(--pp-sub); }
+.pp-outcome b { font-size: 8.4pt; }
+.pp-flow-label, .pp-fork-label, .pp-boundary-label { font-size: 8pt; }
+.pp-fallback b { font-size: 8.4pt; }
+.pp-fallback small { font-size: 8pt; color: var(--pp-sub); }
+.pp-flow { position: relative; }
+.pp-return { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pp-return path { fill: none; stroke: var(--pp-warm); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.pp-return marker path { fill: var(--pp-warm); stroke: none; }
+
+.pp-meta dt { font-size: 8pt; color: var(--pp-muted); }
+.pp-meta dd { font-size: 8.6pt; }
+.pp-main p { font-size: 9.6pt; line-height: 1.6; }
+.pp-url { font-size: 8pt; }
+.pp-notes p { font-size: 8.5pt; color: var(--pp-sub); }
+
+.pp-results .pp-col-metric { width: 22%; }
+.pp-results .pp-col-base { width: 44%; }
+.pp-results .pp-col-num { width: 17%; }
+.pp-results.is-titled .pp-col-metric { width: 50%; }
+.pp-results.is-titled .pp-col-num { width: 25%; }
+.pp-results caption { caption-side: top; text-align: left; font-size: 8.6pt; font-weight: 700; color: var(--pp-ink); padding: 0 0 1.4mm; }
+
+.pp-example td { font-size: 8.4pt; }
+.pp-example .is-kept { color: #5f6762; }
+.pp-mark { font-weight: 400; font-size: 8pt; color: var(--pp-muted); white-space: nowrap; }
+
+.pp-sys-h, .pp-sys-q span, .pp-sys-box span, .pp-sys-box em { font-size: 8pt; }
+.pp-sys-box span { color: var(--pp-sub); }
+.pp-sys-qdown { grid-column: 3; grid-row: 2; justify-self: end; margin: -2.2mm 14mm -2.2mm 0; height: auto; align-self: stretch; }
+.pp-areas li { padding-right: 9mm; }
+.pp-areas p { font-size: 8.6pt; color: var(--pp-sub); }
+.pp-ref { color: var(--pp-accent); font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.pp-areas .pp-ref { position: absolute; right: 0; top: 2.8mm; }
+
+.pp-entry { grid-template-columns: 40mm 1fr; }
+.pp-entry-meta { font-size: 8.6pt; color: var(--pp-sub); }
+.pp-entry p { font-size: 9.4pt; line-height: 1.62; }
+
+table.pp-others { display: table; }
+.pp-others .pp-when { width: auto; }
+.pp-others b { font-size: 9pt; display: block; }
+
+.pp-records .pp-papers { margin: 0; }
+.pp-records .pp-papers td { padding: 1.1mm 1.6mm; }
+.pp-records .pp-papers td:first-child { width: 18%; padding-left: 0; }
+.pp-records .pp-papers .pp-when small { color: var(--pp-sub); font-weight: 400; }
+.pp-records .pp-papers b { font-size: 9pt; }
+.pp-records .pp-papers td.pp-ref { width: 9mm; text-align: right; padding-right: 0; }
+.pp-records .pp-papers tr:first-child td { border-top: 0.6pt solid var(--pp-ink); }
+.pp-records .pp-skills td { font-size: 8.5pt; }
+.pp-records .pp-skills .pp-skill-label { width: 22mm; padding-left: 0; }
+.pp-records .pp-skills td.pp-tech + td.pp-skill-label { padding-left: 5mm; }
+.pp-records .pp-compact .pp-when { font-size: 8pt; }
+.pp-repos li span:last-child { font-size: 8pt; color: var(--pp-sub); }
+.pp-entry-meta { text-wrap: balance; }
+.pp-records .pp-h2 { margin: 2.8mm 0 1.2mm; padding-top: 1.6mm; }
+.pp-records .pp-papers td, .pp-records .pp-compact td { padding-top: 0.8mm; padding-bottom: 0.8mm; }
+.pp-records .pp-repos li { padding: 0.8mm 0; }
+.pp-records .pp-repos-wrap { margin-top: 2mm; padding-bottom: 4mm; }
+.pp-records .pp-skills .pp-skill-label { white-space: nowrap; }

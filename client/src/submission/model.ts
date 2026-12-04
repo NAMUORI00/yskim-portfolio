@@ -124,4 +124,4 @@ export function recommendationReason(project: ProjectEntry, purpose: Purpose) {
 }
 
 export const submissionIntroduction =
-  "믿고 쓸 수 있는 LLM, RAG, VLM, AI 에이전트를 연구부터 서비스 배포와 운영까지 이어 왔습니다. 질의 적응형 RAG, 근거가 있을 때만 답하는 다중 시점 VLM, 센서 변화에 맞춰 영향받은 문장만 고치는 부분 갱신을 연구했고, 운영자 승인 뒤에만 설비를 제어하는 MCP 서버와 공용 GPU 관리 대시보드를 구현했습니다.";
+  "믿고 쓸 수 있는 AI 시스템을 연구부터 서비스 배포와 운영까지 이어 왔습니다. 질의 적응형 RAG, 근거가 있을 때만 답하는 다중 시점 VLM, 센서 변화에 따른 답변 부분 갱신을 연구했습니다. 운영자 승인 뒤에만 설비를 제어하는 MCP 서버와 공용 GPU 관리 대시보드도 구현했습니다.";
