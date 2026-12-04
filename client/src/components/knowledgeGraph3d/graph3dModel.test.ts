@@ -20,7 +20,7 @@ describe("buildKnowledgeGraph", () => {
   });
 
   it("counts real knowledge separately from interest-only and stack-only items (the numbers the preview notes cite)", () => {
-    expect(ko.counts).toMatchObject({ domains: 8, evidenced: 87, built: 83, studied: 18, interest: 4, listed: 8, links: 101 });
+    expect(ko.counts).toMatchObject({ domains: 8, evidenced: 87, built: 84, studied: 18, interest: 4, listed: 8, links: 101 });
     expect(EDGES).toHaveLength(101);
     const relations = ko.links.reduce<Record<string, number>>((acc, link) => ({ ...acc, [link.relation]: (acc[link.relation] ?? 0) + 1 }), {});
     expect(relations).toEqual({ uses: 49, implements: 8, applies: 9, supports: 22, prerequisite: 13 });
@@ -29,8 +29,8 @@ describe("buildKnowledgeGraph", () => {
     expect(Array.from(cross.values()).reduce((sum, value) => sum + value, 0)).toBe(32);
     expect(cross.size).toBe(14);
     expect(cross.get("media|ml")).toBe(11);
-    // 근거 출처 39곳: 프로젝트 21 · 연구 글 6 · 논문 3 · 경력 4 · 코드로 확인한 흐름 2 · 화면 기록 1 · 이 사이트 1 · 기술 스택 목록 1
-    expect(ko.evidence.size).toBe(39);
+    // 근거 출처 40곳: 프로젝트 21 · 연구 글 6 · 논문 4 · 경력 4 · 코드로 확인한 흐름 2 · 화면 기록 1 · 이 사이트 1 · 기술 스택 목록 1
+    expect(ko.evidence.size).toBe(40);
     expect(ko.domains.map((domain) => [domain.id, domain.evidenced, domain.members.length])).toEqual([
       ["ml", 12, 15],
       ["retrieval", 12, 14],
@@ -60,10 +60,11 @@ describe("buildKnowledgeGraph", () => {
       expect(`${item.title} ${item.status} ${item.href ?? ""}`, item.id).not.toMatch(/content\/|\.mdx|\.json|\.ts\b|client\/src|README/);
       expect(item.title.trim().length, item.id).toBeGreaterThan(0);
     }
-    expect(ko.evidence.get("project:mv-evirag")).toMatchObject({ title: "다중 시점 감시 영상의 질의응답과 선택적 응답", status: "보류 지시만 준 같은 모델 대비 오답 27건→0건, 정답 140건→247건, 국제 학술지 제1저자 Minor Revision", href: "/projects/mv-evirag" });
-    expect(ko.evidence.get("paper:ieee")!.status).toContain("IEEE Access · Minor Revision · 제1저자");
-    expect(en.evidence.get("paper:ieee")!.status).toContain("IEEE Access · Minor revision · First author");
-    expect(ko.evidence.get("paper:kci")!.status).toContain("한국정보기술학회논문지 · KCI 게재 · 제1저자");
+    expect(ko.evidence.get("project:mv-evirag")).toMatchObject({ title: "다중 시점 감시 영상의 질의응답과 선택적 응답", status: "보류 지시만 준 같은 모델 대비 오답 27건→0건, 정답 140건→247건, IEEE Access(SCIE) 제1저자 게재", href: "/projects/mv-evirag" });
+    expect(ko.evidence.get("paper:ieee")!.status).toContain("IEEE Access(SCIE) · 게재 · 제1저자");
+    expect(en.evidence.get("paper:ieee")!.status).toContain("IEEE Access (SCIE) · Published · First author");
+    expect(ko.evidence.get("paper:kiit-autumn")!.status).toContain("한국정보기술학회 추계종합학술대회 · 발표 · 제1저자");
+    expect(ko.evidence.get("paper:kci")!.status).toContain("한국정보기술학회논문지 24(6), 99-108 · KCI 게재 · 제1저자");
     expect(ko.evidence.get("paper:kiit")!.status).toContain("발표");
     expect(ko.evidence.get("project:smartfarm-rag")!.status).toBe("nDCG@10 0.72→0.90, 엣지 장비 응답 시간 약 12% 단축, KCI 제1저자 게재");
     expect(ko.evidence.get("record:smartfarm")!.status).toContain("실제 농장 아님");

@@ -110,7 +110,7 @@ export function projectBlocks(project: ProjectEntry, detail: Detail) {
   return blocks.filter(
     b =>
       /역할|성과|결과|비교|검증|한계/.test(b.heading ?? "") ||
-      /시뮬레|심사 중|Minor Revision|실제.*아님|탐색|제한/.test(b.text)
+      /시뮬레|게재|발표|실제.*아님|탐색|제한/.test(b.text)
   );
 }
 export function recommendationReason(project: ProjectEntry, purpose: Purpose) {
@@ -124,4 +124,4 @@ export function recommendationReason(project: ProjectEntry, purpose: Purpose) {
 }
 
 export const submissionIntroduction =
-  "믿고 쓸 수 있는 LLM, RAG, VLM, AI 에이전트를 연구부터 서비스 배포까지 책임집니다. 질문 유형별 RAG, 근거가 있을 때만 답하는 다중 시점 VLM, 센서 변화에 맞춰 답변을 고치는 선택적 수정을 연구했고, 운영자 승인 후에만 설비를 제어하는 MCP 서버와 웹 서비스를 구현했습니다.";
+  "믿고 쓸 수 있는 LLM, RAG, VLM, AI 에이전트를 연구부터 서비스 배포와 운영까지 이어 왔습니다. 질의 적응형 RAG, 근거가 있을 때만 답하는 다중 시점 VLM, 센서 변화에 맞춰 영향받은 문장만 고치는 부분 갱신을 연구했고, 운영자 승인 뒤에만 설비를 제어하는 MCP 서버와 공용 GPU 관리 대시보드를 구현했습니다.";

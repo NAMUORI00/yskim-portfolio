@@ -2,14 +2,19 @@
   {
     "type": "publication",
     "degree": "스마트팜 RAG를 위한 질의 적응형 검색 채널 제어",
-    "school": "한국정보기술학회논문지 · KCI 게재 · 제1저자",
-    "period": "2026",
+    "school": "한국정보기술학회논문지 24(6), 99-108 · KCI 게재 · 제1저자",
+    "period": "2026.06",
     "note": "키워드, 벡터, 그래프 검색을 질문 유형별로 미리 정한 가중치로 결합해 질문마다 LLM을 추가 호출하던 과정을 없앴습니다. 세 검색을 같은 비율로 결합한 방식보다 nDCG@10을 0.72에서 0.90으로 높였습니다.",
     "current": false,
     "status": "published",
     "highlight": true,
     "bullets": [],
-    "links": [],
+    "links": [
+      {
+        "label": "DOI 10.14801/jkiit.2026.24.6.99",
+        "href": "https://doi.org/10.14801/jkiit.2026.24.6.99"
+      }
+    ],
     "relatedProjects": [],
     "relatedSkills": [],
     "id": "paper:kci",
@@ -33,7 +38,7 @@
     "type": "publication",
     "degree": "근거 추적형 로컬 RAG 기반 온디바이스 의료 질의응답 시스템",
     "school": "한국정보기술학회 하계종합학술대회 · 발표 · 제1저자",
-    "period": "2026",
+    "period": "2026.06",
     "note": "외부 서버 없이 안드로이드 기기 안에서 의료 문답 검색과 답변 생성, 근거 표시를 수행하는 온디바이스 질의응답 시스템을 다뤘습니다. 답변에 사용한 문서 근거를 추적할 수 있도록 구성한 로컬 RAG 연구입니다.",
     "current": false,
     "status": "published",
@@ -75,14 +80,19 @@
   {
     "type": "publication",
     "degree": "Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance",
-    "school": "IEEE Access · Minor Revision · 제1저자",
-    "period": "2026.08",
-    "note": "CCTV 영상에서 화면 선택, 답변 가능 여부 판단, 답변 공개 여부를 단계별로 분리하고 VLM을 LoRA로 미세조정했습니다. 실험 전에 평가 문항과 비교 조건을 고정해 보류 지시만 준 같은 모델 대비 오답을 27건에서 0건으로 줄이고 정답을 140건에서 247건으로 늘렸습니다.",
+    "school": "IEEE Access(SCIE) · 게재 · 제1저자",
+    "period": "2026.11",
+    "note": "CCTV 영상에서 화면 선택, 답변 가능 여부 판단, 답변 공개 여부를 단계별로 분리하고 VLM을 LoRA로 미세조정했습니다. 실험 전에 평가 문항과 비교 조건을 고정해 보류 지시만 준 같은 모델 대비 오답을 27건에서 0건으로 줄이고 정답을 140건에서 247건으로 늘렸습니다. 2026년 11월 Early Access로 온라인 게재되었습니다.",
     "current": false,
     "status": "published",
     "highlight": true,
     "bullets": [],
-    "links": [],
+    "links": [
+      {
+        "label": "DOI 10.1109/ACCESS.2026.3752095",
+        "href": "https://doi.org/10.1109/ACCESS.2026.3752095"
+      }
+    ],
     "relatedProjects": [],
     "relatedSkills": [],
     "id": "paper:ieee",
@@ -125,17 +135,48 @@
     }
   },
   {
+    "type": "publication",
+    "degree": "센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법",
+    "school": "한국정보기술학회 추계종합학술대회 · 발표 · 제1저자",
+    "period": "2026.11",
+    "note": "센서와 장치 상태가 바뀌면 LLM 답변에서 영향받은 부분만 다시 생성하는 부분 갱신 기법을 다뤘습니다. 상태 변화 시나리오 110개에서 전체 재생성과 같은 응답-상태 일치(110/110)를 유지하면서 다시 생성하는 단위를 26.5% 줄였고, LLM이 생성한 답변 72개에서 출력 토큰을 22.4% 줄였습니다.",
+    "current": false,
+    "status": "published",
+    "highlight": true,
+    "bullets": [],
+    "links": [],
+    "relatedProjects": [],
+    "relatedSkills": [],
+    "id": "paper:kiit-autumn",
+    "knowledge": {
+      "claims": [
+        {
+          "node": "answer-revision",
+          "mode": "studied",
+          "quote": "센서와 장치 상태가 바뀌면 LLM 답변에서 영향받은 부분만 다시 생성하는 부분 갱신 기법을 다뤘습니다."
+        },
+        {
+          "node": "baseline-comparison",
+          "mode": "studied",
+          "quote": "전체 재생성과 같은 응답-상태 일치(110/110)를 유지하면서 다시 생성하는 단위를 26.5% 줄였고"
+        }
+      ],
+      "relations": []
+    }
+  },
+  {
     "type": "research",
     "degree": "석사과정 학생참여연구원",
     "school": "제주대학교 컴퓨터공학과 머신러닝연구실",
     "period": "2025.03 — 현재",
-    "note": "교육부 RISE 제주산업 AX 초거대 AI 최적화 연구 등 국가 연구과제 4건에 참여하며 RAG, VLM, 센서 연동 LLM 답변 수정 연구와 공용 GPU 서버 분할을 수행합니다.",
+    "note": "과기정통부, 교육부, 기후에너지환경부의 국가 연구과제 4건에 참여하며 RAG, VLM, 센서 연동 LLM 답변 부분 갱신 연구와 공용 GPU 서버 운영을 수행합니다.",
     "current": true,
     "status": "published",
     "highlight": true,
     "bullets": [
-      "제1저자 연구 3건(KCI 학술지 게재 1편, 국내 학술대회 발표 1편, 국제 학술지 Minor Revision 1편)과 석사학위논문(센서 상태 변화에 따른 LLM 답변의 선택적 수정) 작성",
-      "3개 연구실이 함께 쓰는 DGX H200 GPU 서버의 연구원별 작업 공간 분할 주도와 웹 포털 개발, 현재 3개 연구실이 사용",
+      "참여 과제: 과기정통부 순 부하 역전 시점 예측, 교육부 RISE 제주산업 AX 초거대 AI 최적화 연구, 기후에너지환경부 에너지 전문인력 양성, 과기정통부 그린수소 글로컬 선도연구센터",
+      "제1저자 논문 4편(IEEE Access SCIE 게재 1편, KCI 학술지 게재 1편, 국내 학술대회 발표 2편)과 석사학위논문 2026.11 심사 발표 완료",
+      "3개 연구실이 함께 쓰는 DGX H200 GPU 서버 운영과 관리 대시보드 Orvia 개발",
       "내부망 구성, 연구원들의 LLM 활용, 외국인 연구자 행정 지원"
     ],
     "links": [],
@@ -342,13 +383,14 @@
     "degree": "컴퓨터공학 석사과정",
     "school": "제주대학교 일반대학원",
     "period": "2025.03 — 2027.02 졸업 예정",
-    "note": "질문 유형별 RAG, 다중 시점 VLM, 센서 상태 변화에 따른 LLM 답변의 선택적 수정 연구.",
+    "note": "질문 유형별 RAG, 다중 시점 VLM, 센서 상태 변화에 따른 LLM 답변의 부분 갱신 연구. 석사학위논문에서는 질의 적응형 RAG, VLM 영상 모니터링, 센서 기반 답변 부분 갱신의 세 모듈과 승인 기반 MCP 서버를 하나의 스마트팜 작업 지원 시스템으로 통합했고, 기능 검증에서 시스템 요구사항 6개를 모두 충족했습니다.",
     "current": true,
     "status": "published",
     "highlight": true,
     "bullets": [
       "학점 4.49 / 4.5",
-      "국가 연구과제 4건 참여, 제1저자 연구 3건과 석사학위논문 작성 중"
+      "학위논문: AI 응답 신뢰성 향상을 위한 질의 적응형 RAG와 영상 및 센서 모니터링 기반 응답 처리 연구, 2026.11 심사 발표 완료",
+      "국가 연구과제 4건 참여, 제1저자 논문 4편"
     ],
     "links": [],
     "relatedProjects": [],
@@ -381,9 +423,9 @@
     "status": "published",
     "highlight": false,
     "bullets": [
-      "2023.06 연계 캡스톤 최우수상: 음악 연주 장갑 키트 회로와 펌웨어 구현, 팀장",
-      "2022.11 연계 캡스톤 우수상: Python, Flutter 음식 인식과 영양정보 앱, 팀장",
-      "2021.11 스마트관광 해커톤 장려상: Python 데이터 전처리와 시각화",
+      "2023.06 연계 캡스톤 최우수상: ESP32 음악 연주 장갑 키트의 회로와 Arduino 기반 C++ 펌웨어, 블루투스 연결 구현, 팀장",
+      "2022.11 연계 캡스톤 우수상: FastAPI 서버와 Flutter 앱을 연동한 음식 인식과 영양정보 앱, 팀장",
+      "2021.11 제주관광공사 2021 스마트 빅데이터 해커톤 장려상: Python 데이터 전처리와 시각화",
       "2017.11 컴퓨터공학과 전시회 기업체우수상: Arduino, PHP, MySQL 스마트홈 모니터링",
       "2017.08 AR, VR 해커톤 우수상: Unity 게임 팀 개발"
     ],

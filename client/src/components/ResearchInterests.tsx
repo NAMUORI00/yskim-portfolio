@@ -12,8 +12,8 @@ type InterestKind = "published" | "review" | "simulated" | "implemented" | "expl
  */
 const STATUS: Record<string, { kind: InterestKind; ko: string; en: string }> = {
   rag: { kind: "published", ko: "KCI 논문 게재", en: "Published · KCI" },
-  "video-qa": { kind: "review", ko: "IEEE Access Minor Revision", en: "Minor revision · IEEE Access" },
-  "sensor-operations": { kind: "simulated", ko: "시뮬레이터에서 검증", en: "Validated on a simulator" },
+  "video-qa": { kind: "published", ko: "IEEE Access(SCIE) 논문 게재", en: "Published · IEEE Access (SCIE)" },
+  "sensor-operations": { kind: "simulated", ko: "학술대회 발표, 시뮬레이터 검증", en: "Conference talk · simulator validation" },
   "edge-llm": { kind: "exploring", ko: "실행 환경 구성·탐색", en: "Setup and exploration" },
   "audio-voice": { kind: "implemented", ko: "학습 실험 · 웹 서비스 구현", en: "Training runs · web service" },
   "agentic-workflow": { kind: "implemented", ko: "설치·리뷰 도구 구현", en: "Setup and review tools built" },

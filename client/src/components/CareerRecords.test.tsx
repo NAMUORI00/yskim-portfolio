@@ -71,7 +71,7 @@ describe("CareerRecords (홈 논문·연구·경력)", () => {
     expect(research).toContain("연구 경험");
     expect(research).toContain("연구실 연구 참여");
     expect(research).toContain("석사과정 학생참여연구원");
-    expect(research).toContain("DGX H200 GPU 서버의 연구원별 작업 공간 분할 주도");
+    expect(research).toContain("DGX H200 GPU 서버 운영과 관리 대시보드 Orvia 개발");
     expect(employment).not.toContain("학생연구원");
     expect(employment).not.toContain("머신러닝연구실");
 
@@ -87,25 +87,27 @@ describe("CareerRecords (홈 논문·연구·경력)", () => {
     expect(groupMarkup(english, "employment")).not.toContain("Paid positions");
   });
 
-  it("marks the KCI journal paper and the conference paper as published and the IEEE Access manuscript as in minor revision (a review-stage badge, not published) since its 2026.08 submission, all first author", () => {
+  it("marks the IEEE Access paper, the KCI journal paper and both conference papers as published or presented, all first author, with DOI links", () => {
     const publications = groupMarkup(render("ko"), "publications");
     expect(publications).toContain('class="career-status is-published">KCI 게재<');
     expect(publications).toContain('class="career-status is-published">발표<');
-    expect(publications).toContain('class="career-status is-review">Minor Revision<');
-    expect(publications).toContain("2026.08 투고");
-    expect(publications).toContain("IEEE Access");
+    expect(publications).toContain('class="career-status is-published">게재<');
+    expect(publications).toContain("IEEE Access(SCIE)");
+    expect(publications).toContain("https://doi.org/10.1109/ACCESS.2026.3752095");
+    expect(publications).toContain("https://doi.org/10.14801/jkiit.2026.24.6.99");
+    expect(publications).toContain("센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법");
     expect(publications).toContain("Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance");
-    expect(count(publications, "제1저자")).toBe(3);
-    // Minor Revision 단계의 논문을 게재로 표시하지 않습니다.
-    expect(count(publications, "is-published")).toBe(2);
-    expect(count(publications, "is-review")).toBe(1);
+    expect(count(publications, "제1저자")).toBe(4);
+    expect(count(publications, "is-published")).toBe(4);
+    expect(count(publications, "is-review")).toBe(0);
+    expect(publications).not.toContain("투고");
 
     const english = groupMarkup(render("en"), "publications");
     expect(english).toContain('class="career-status is-published">Published<');
     expect(english).toContain('class="career-status is-published">Presented<');
-    expect(english).toContain('class="career-status is-review">Minor revision<');
-    expect(english).toContain("Submitted 2026.08");
-    expect(count(english, "First author")).toBe(3);
+    expect(english).toContain("IEEE Access (SCIE)");
+    expect(english).not.toContain("Submitted");
+    expect(count(english, "First author")).toBe(4);
   });
 
   it("reads the status only from the parts after the venue name", () => {
@@ -113,9 +115,9 @@ describe("CareerRecords (홈 논문·연구·경력)", () => {
       venue: "한국정보기술학회 하계종합학술대회 · 제1저자",
       status: { label: "발표", kind: "published" },
     });
-    expect(splitPublicationSource("IEEE Access · Minor revision · First author")).toEqual({
-      venue: "IEEE Access · First author",
-      status: { label: "Minor revision", kind: "review" },
+    expect(splitPublicationSource("Example Journal · Under review · First author")).toEqual({
+      venue: "Example Journal · First author",
+      status: { label: "Under review", kind: "review" },
     });
     // 학술대회 이름에 '발표'가 들어 있어도 상태로 읽지 않고, 상태가 없으면 원문을 그대로 둡니다.
     expect(splitPublicationSource("학술발표대회 · 제1저자")).toEqual({ venue: "학술발표대회 · 제1저자" });

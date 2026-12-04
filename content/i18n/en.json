@@ -37,7 +37,7 @@
     "summary": [
       "Through hackathons and various projects, I have enjoyed making features work all the way from device firmware to web pages. During my internship at Kakao, picking public AI models and connecting them to the web got me interested in bringing AI into real services.",
       "In later research I came across agents that make AI answers more reliable by backing them with evidence. Building on that, I implemented several modules of a smart-farm operations system for an industry project: document-grounded RAG, monitoring that holds back answers when the video evidence is thin, answer updating that rewrites only the parts a sensor change affects, and equipment control that requires operator approval. I deploy these features with FastAPI and Docker, test them automatically with GitHub Actions, and also manage GPU servers and the internal network.",
-      "These days I build with coding agents such as pi, dsh, Claude Code and Codex, and connect several LLM APIs to Cursor through a proxy. I also make tools that cross-review agent results or plug in Notion as a memory store. Since reworking my first paper around the reviewers' comments and getting it published, I set evaluation criteria first and validate with comparative experiments. Having worked from research and development through service deployment and operations, I am ready to take on any AI-related role and contribute actively."
+      "Once I have a design, I ask several coding agents and AI models such as Claude Code and Codex to argue against it to find gaps, and I check the remaining objections again with experiments. I also make tools that cross-review agent results or plug in Notion as a memory store. Since reworking my first paper around the reviewers' comments and getting it published, I set evaluation criteria first and validate with comparative experiments. Having worked from research and development through service deployment and operations, I am ready to take on any AI-related role and contribute actively."
     ],
     "contacts": {
       "email": {
@@ -57,30 +57,37 @@
   "education": [
     {
       "degree": "스마트팜 RAG를 위한 질의 적응형 검색 채널 제어",
-      "school": "Journal of KIIT · Published · First author",
-      "period": "2026",
+      "school": "Journal of KIIT 24(6), 99-108 · Published · First author",
+      "period": "2026.06",
       "note": "Combined keyword, vector and graph retrieval with weights fixed per question type, removing the extra LLM call per question. Raised nDCG@10 from 0.72 to 0.90 over combining the three retrievers in equal proportion."
     },
     {
       "degree": "근거 추적형 로컬 RAG 기반 온디바이스 의료 질의응답 시스템",
       "school": "KIIT Summer Conference · Presented · First author",
-      "period": "2026",
+      "period": "2026.06",
       "note": "Covers an on-device question-answering system that searches medical Q&A data, generates answers and shows evidence inside an Android device without an external server. A local RAG study built so the documents behind each answer can be traced."
     },
     {
       "degree": "Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance",
-      "school": "IEEE Access · Minor revision · First author",
-      "period": "2026.08",
-      "note": "Separated view selection, answerability and answer release in CCTV video into stages and fine-tuned a VLM with LoRA. With evaluation items and comparison conditions fixed before the experiments, it cut wrong answers from 27 to 0 and raised correct answers from 140 to 247 over the same model given only an abstention instruction."
+      "school": "IEEE Access (SCIE) · Published · First author",
+      "period": "2026.11",
+      "note": "Separated view selection, answerability and answer release in CCTV video into stages and fine-tuned a VLM with LoRA. With evaluation items and comparison conditions fixed before the experiments, it cut wrong answers from 27 to 0 and raised correct answers from 140 to 247 over the same model given only an abstention instruction. Published online as Early Access in November 2026."
+    },
+    {
+      "degree": "센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법",
+      "school": "KIIT Autumn Conference · Presented · First author",
+      "period": "2026.11",
+      "note": "Covers a partial-update method that regenerates only the parts of an LLM answer affected when sensor or device states change. Across 110 state-change scenarios it kept the same response-state agreement as full regeneration (110/110) while regenerating 26.5% fewer units, and on 72 LLM-generated answers it cut output tokens by 22.4%."
     },
     {
       "degree": "Graduate Research Assistant",
       "school": "Machine Learning Lab, Jeju National University",
       "period": "Mar 2025 — present",
-      "note": "Takes part in four national research projects, including the Ministry of Education's RISE Jeju Industry AX large-scale AI optimization project, researching RAG, VLMs and sensor-aware revision of LLM answers, and partitioning a shared GPU server.",
+      "note": "Takes part in four national research projects funded by the Ministry of Science and ICT, the Ministry of Education and the Ministry of Climate, Energy and Environment, researching RAG, VLMs and partial updating of LLM answers on sensor change, and operating a shared GPU server.",
       "bullets": [
-        "Three first-author studies (one KCI journal paper, one domestic conference presentation, one international journal paper in minor revision) and a master's thesis in progress on selectively revising LLM answers when sensor states change",
-        "Led the partitioning of a DGX H200 GPU server shared by three labs into per-researcher workspaces and built its web portal, now used by all three labs",
+        "Projects: net-load reversal timing prediction (Ministry of Science and ICT), RISE Jeju Industry AX large-scale AI optimization (Ministry of Education), energy workforce training (Ministry of Climate, Energy and Environment), and the green hydrogen glocal leading research center (Ministry of Science and ICT)",
+        "Four first-author papers (one IEEE Access SCIE paper, one KCI journal paper, two domestic conference presentations) and the master's thesis defense presentation completed in November 2026",
+        "Operates a DGX H200 GPU server shared by three labs and built Orvia, its management dashboard",
         "Support for internal network configuration, researchers' LLM use, and administration for international researchers"
       ]
     },
@@ -118,10 +125,11 @@
       "degree": "M.S. in Computer Engineering",
       "school": "Jeju National University",
       "period": "Mar 2025 — Feb 2027 (expected)",
-      "note": "Research in question-type-adaptive RAG, multi-view VLMs, and selective revision of LLM answers when sensor states change.",
+      "note": "Research in question-type-adaptive RAG, multi-view VLMs, and partial updating of LLM answers when sensor states change. The master's thesis integrates three modules, query-adaptive RAG, VLM video monitoring and sensor-based partial answer updating, together with an approval-gated MCP server into one smart-farm work support system, which met all six system requirements in functional verification.",
       "bullets": [
         "GPA: 4.49 / 4.5",
-        "Four national research projects, three first-author studies, and a master's thesis in progress"
+        "Thesis: AI 응답 신뢰성 향상을 위한 질의 적응형 RAG와 영상 및 센서 모니터링 기반 응답 처리 연구 (Improving AI response reliability with query-adaptive RAG and video and sensor monitoring based response handling); defense presentation completed November 2026",
+        "Four national research projects and four first-author papers"
       ]
     },
     {
@@ -140,9 +148,9 @@
       "period": "2017 — 2023",
       "note": "Awards for team projects at capstones, hackathons and an exhibition.",
       "bullets": [
-        "Jun 2023 capstone top excellence award: music glove circuitry and firmware; team lead",
-        "Nov 2022 capstone excellence award: Python and Flutter food recognition and nutrition app; team lead",
-        "Nov 2021 tourism data hackathon encouragement award: Python preprocessing and visualization",
+        "Jun 2023 capstone top excellence award: ESP32 music glove kit circuitry, Arduino-based C++ firmware and Bluetooth link; team lead",
+        "Nov 2022 capstone excellence award: food recognition and nutrition app linking a FastAPI server with a Flutter app; team lead",
+        "Nov 2021 Jeju Tourism Organization 2021 Smart Big Data Hackathon encouragement award: Python preprocessing and visualization",
         "Nov 2017 CS exhibition corporate excellence award: Arduino, PHP and MySQL smart-home monitoring",
         "Aug 2017 AR/VR hackathon excellence award: Unity game team project"
       ]
@@ -157,27 +165,27 @@
     "edge-llm": {
       "title": "On-device AI and Shared GPU Server Workspaces",
       "desc": "I work on on-device AI that runs inside a device without an external server, and on splitting a GPU server shared by several labs into per-researcher workspaces. My experience includes local execution with llama.cpp and quantized models, PyTorch and CUDA training environments, and experiment management through configuration files.",
-      "body": "I work on on-device AI that runs inside a device without an external server, and on splitting a GPU server shared by several labs into per-researcher workspaces. My experience includes local execution with llama.cpp and quantized models, PyTorch and CUDA training environments, and experiment management through configuration files.\n\n## Running models and dividing workspaces\n\nI led the partitioning of a DGX H200 GPU server shared by three labs into per-researcher workspaces and built its web portal; all three labs now use the server this way. On device, I built a medical question-answering app that runs without internet permission on a Pixel 7-based Android emulator.\n\n## What I want to explore next\n\nRefining quantized-model execution to fit device memory limits, and automating workspace management on the shared GPU server.\n\n## Related project\n\n[Implementation and my role](/projects/ondevice-medical-qa)"
+      "body": "I work on on-device AI that runs inside a device without an external server, and on splitting a GPU server shared by several labs into per-researcher workspaces. My experience includes local execution with llama.cpp and quantized models, PyTorch and CUDA training environments, and experiment management through configuration files.\n\n## Running models and dividing workspaces\n\nI operate a DGX H200 GPU server shared by three labs, divided it into per-researcher workspaces and built Orvia, its management dashboard; all three labs now use the server this way. On device, I built a medical question-answering app that runs without internet permission on a Pixel 7-based Android emulator.\n\n## What I want to explore next\n\nRefining quantized-model execution to fit device memory limits, and automating workspace management on the shared GPU server.\n\n## Related project\n\n[Implementation and my role](/projects/ondevice-medical-qa)"
     },
     "audio-voice": {
       "title": "Connecting Separation and Transcription Models to User Features",
       "desc": "I compare models that separate vocals and instruments or transcribe audio into piano scores, and connect their results to features people use directly on the web.",
-      "body": "I compare models that separate vocals and instruments or transcribe audio into piano scores, and connect their results to features people use directly on the web.\n\n## From model experiments to delivered results\n\nManaged audio-separation training experiments with PyTorch, CUDA and Hydra configuration. In an internship project I connected Spring Boot, FastAPI and Spleeter into a web service that uploads audio and returns five separated stems. At Kakao I compared public transcription models, chose ByteDance's model, and completed Doremi Sketch, which turns audio and YouTube links into piano-score PDFs.\n\n## What I want to explore next\n\nComparing processing progress and separation and transcription quality on consistent criteria, and reducing response delays in web services.\n\n## Related project\n\n[Implementation and my role](/projects/music-splitter-web)"
+      "body": "I compare models that separate vocals and instruments or transcribe audio into piano scores, and connect their results to features people use directly on the web.\n\n## From model experiments to delivered results\n\nManaged audio-separation training experiments with PyTorch, CUDA and Hydra configuration. At the Kakao Track hackathon taught by Kakao I connected Spring Boot, FastAPI and Spleeter into a web service that uploads audio and returns five separated stems. At Kakao I compared public transcription models, chose ByteDance's model, and completed Doremi Sketch, which turns audio and YouTube links into piano-score PDFs.\n\n## What I want to explore next\n\nComparing processing progress and separation and transcription quality on consistent criteria, and reducing response delays in web services.\n\n## Related project\n\n[Implementation and my role](/projects/music-splitter-web)"
     },
     "agentic-workflow": {
       "title": "Coding-agent Harnesses and Approval-based Development Automation",
-      "desc": "I work with coding agents such as pi, dsh, Claude Code, Codex and a Cursor proxy, and build harness tools that let a person review and approve what the agents do.",
-      "body": "I work with coding agents such as pi, dsh, Claude Code, Codex and a Cursor proxy, and build harness tools that let a person review and approve what the agents do.\n\n## Harness tools and automation\n\nBuilt a Codex plugin that exchanges external AI reviews under human approval, an MCP server that uses Notion as an agent memory store, and an installer script for a video streaming server. This portfolio also manages content and code in Git and deploys through Cloudflare.\n\n## What I want to explore next\n\nRefining how agents divide roles and store working context, and recording automation runs and change rationale so the points for human review stay clear.\n\n## Related project\n\n[Implementation and my role](/projects/cross-review-bridge)"
+      "desc": "I work with coding agents such as Claude Code and Codex, and build harness tools that let a person review and approve what the agents do.",
+      "body": "I work with coding agents such as Claude Code and Codex, and build harness tools that let a person review and approve what the agents do.\n\n## Harness tools and automation\n\nBuilt a Codex plugin that exchanges external AI reviews under human approval, an MCP server that uses Notion as an agent memory store, and an installer script for a video streaming server. This portfolio also manages content and code in Git and deploys through Cloudflare.\n\n## What I want to explore next\n\nRefining how agents divide roles and store working context, and recording automation runs and change rationale so the points for human review stay clear.\n\n## Related project\n\n[Implementation and my role](/projects/cross-review-bridge)"
     },
     "video-qa": {
       "title": "Video-grounded Answers and Abstention",
       "desc": "I study VLMs that split view selection, answerability and answer release for multi-view CCTV video into stages, answering only with evidence and abstaining otherwise. Fine-tuning a VLM with LoRA cut wrong answers from 27 to 0 and raised correct answers from 140 to 247 over the same model given only an abstention instruction.",
-      "body": "I study VLMs that split view selection, answerability and answer release for multi-view CCTV video into stages, answering only with evidence and abstaining otherwise. Fine-tuning a VLM with LoRA cut wrong answers from 27 to 0 and raised correct answers from 140 to 247 over the same model given only an abstention instruction.\n\n## Separating view selection from response decisions\n\nFixed evaluation items and comparison conditions before the experiments to test the stage split and fine-tuning. The first-author manuscript, from research design to writing, received a minor revision decision at IEEE Access (submitted August 2026).\n\n## What I want to explore next\n\nBreaking down evidence-poor conditions, such as videos where the part needed to judge an action is occluded, to make selective responses more reliable.\n\n## Related project\n\n[Implementation and my role](/projects/mv-evirag)"
+      "body": "I study VLMs that split view selection, answerability and answer release for multi-view CCTV video into stages, answering only with evidence and abstaining otherwise. Fine-tuning a VLM with LoRA cut wrong answers from 27 to 0 and raised correct answers from 140 to 247 over the same model given only an abstention instruction.\n\n## Separating view selection from response decisions\n\nFixed evaluation items and comparison conditions before the experiments to test the stage split and fine-tuning. The first-author paper, from research design to writing, was published in IEEE Access (SCIE) in November 2026.\n\n## What I want to explore next\n\nBreaking down evidence-poor conditions, such as videos where the part needed to judge an action is occluded, to make selective responses more reliable.\n\n## Related project\n\n[Implementation and my role](/projects/mv-evirag)"
     },
     "sensor-operations": {
-      "title": "Answer Revision on Sensor Change and Approval-based Operations",
+      "title": "Partial Answer Updates on Sensor Change and Approval-based Operations",
       "desc": "I research operations support that links answer sentences to the sensor values they depend on, rewrites only the affected answer units when values change, and controls equipment only after operator approval.",
-      "body": "I research operations support that links answer sentences to the sensor values they depend on, rewrites only the affected answer units when values change, and controls equipment only after operator approval.\n\n## Operations that reflect the current state\n\nIn my master's thesis research, re-checking sensor state just before execution and revising only the affected answer units kept the same response-state consistency as full regeneration while rewriting 26.5% less. In the SmartFarm operations-support system I check the quality and change of observed values and execute only operator-approved adjustments through to a result check. Validation is limited to a simulator and does not represent real farm-control performance.\n\n## What I want to explore next\n\nLowering the cost of updating dependencies when sensor values change continuously, and showing the evidence behind judgements and the action history in a way users can follow.\n\n## Related project\n\n[Implementation and my role](/projects/llm-selective-revision)"
+      "body": "I research operations support that links answer sentences to the sensor values they depend on, rewrites only the affected answer units when values change, and controls equipment only after operator approval.\n\n## Operations that reflect the current state\n\nIn the partial-update study, re-checking sensor state just before execution and regenerating only the affected answer units kept the same response-state agreement as full regeneration while regenerating 26.5% fewer units. I presented this study at the KIIT Autumn Conference in November 2026 and integrated it into my master's thesis as one module of the smart-farm work support system. In the SmartFarm operations-support system I check the quality and change of observed values and execute only operator-approved adjustments through to a result check. Validation is limited to a simulator and does not represent real farm-control performance.\n\n## What I want to explore next\n\nLowering the cost of updating dependencies when sensor values change continuously, and showing the evidence behind judgements and the action history in a way users can follow.\n\n## Related project\n\n[Implementation and my role](/projects/llm-selective-revision)"
     }
   },
   "projects": {
@@ -194,24 +202,24 @@
         "Docker",
         "GitHub Actions"
       ],
-      "body": "Combined keyword, vector and graph retrieval with weights fixed per question type, removing the extra LLM call per question, and built an MCP server for AI agents that executes control only after operator approval.\n\n## My role\n\nDesigned the research method, implemented retrieval and the MCP server, compared it with existing approaches, and wrote the first-author paper.\n\n## What I built\n\nCombined keyword, vector and graph retrieval with weights fixed per question type, removing the extra LLM call per question. When graph evidence is weak or configuration validation fails, retrieval falls back to a safe mode.\n\nThe MCP server for AI agents separates read and control tools, executes control only after operator approval, and logs every request.\n\n## Comparison and operations validation\n\nEvidence: nDCG@10 0.72→0.90, about 12% faster edge responses, KCI first-author paper\n\nCompared with combining the three retrievers in equal proportion, nDCG@10 rose from 0.72 to 0.90, and edge-device response time fell by about 12% compared with choosing weights with an LLM for every question. The operations-support system connects observations, document evidence, AI explanations, operator approval and execution-result checks; this operational flow was validated in simulation.\n\n## Technologies\n\nPython, RAG, MCP, FastAPI, Docker, GitHub Actions"
+      "body": "Combined keyword, vector and graph retrieval with weights fixed per question type, removing the extra LLM call per question, and built an MCP server for AI agents that executes control only after operator approval.\n\n## My role\n\nDesigned the research method, implemented retrieval and the MCP server, compared it with existing approaches, and wrote the first-author paper.\n\n## What I built\n\nCombined keyword, vector and graph retrieval with weights fixed per question type, removing the extra LLM call per question. When graph evidence is weak or configuration validation fails, retrieval falls back to a safe mode.\n\nThe MCP server for AI agents separates read and control tools, executes control only after operator approval, and logs every request.\n\nThe RAGAS evaluation runs automatically in GitHub Actions on every code change.\n\n## Comparison and operations validation\n\nEvidence: nDCG@10 0.72→0.90, about 12% faster edge responses, KCI first-author paper\n\nCompared with combining the three retrievers in equal proportion, nDCG@10 rose from 0.72 to 0.90, and edge-device response time fell by about 12% compared with choosing weights with an LLM for every question. The operations-support system connects observations, document evidence, AI explanations, operator approval and execution-result checks; this operational flow was validated in simulation.\n\n## Technologies\n\nPython, RAG, MCP, FastAPI, Docker, GitHub Actions"
     },
     "mv-evirag": {
       "name": "Selective Response for Multi-View Video Question Answering",
       "period": "Graduate research",
       "desc": "Separated view selection, answerability and answer release for multi-view CCTV video into stages, and fine-tuned a VLM with LoRA to answer when evidence is present and abstain when it is not.",
-      "metric": "Wrong answers 27→0 and correct answers 140→247 over the same model given only an abstention instruction; first-author international journal paper in minor revision",
+      "metric": "Wrong answers 27→0 and correct answers 140→247 over the same model given only an abstention instruction; first-author paper published in IEEE Access (SCIE)",
       "tags": [
         "Python",
         "PyTorch",
         "LoRA",
         "RAG"
       ],
-      "body": "Separated view selection, answerability and answer release for multi-view CCTV video into stages, and fine-tuned a VLM with LoRA to answer when evidence is present and abstain when it is not.\n\n## My role\n\nLed research design, model training and implementation, comparative experiments, and first-author writing.\n\n## View selection and response decisions\n\nA relevant person may appear in a video while the part needed to judge an action is occluded. Input selection and answerability were therefore handled as separate decisions, with the information available at each stage kept apart.\n\nTraining on both evidence-bearing and evidence-deficient inputs taught the model to answer when the video holds evidence and abstain when it does not. After generating an answer, response confidence decides whether to release it.\n\n## Evaluation and publication\n\nEvidence: Wrong answers 27→0 and correct answers 140→247 over the same model given only an abstention instruction; first-author international journal paper in minor revision\n\nEvaluation items and comparison conditions were fixed before the experiments, and answer coverage was evaluated together with errors. The same model given only an abstention instruction also abstained on answerable questions, while the fine-tuned model cut wrong answers from 27 to 0 and raised correct answers from 140 to 247.\n\nPaper: Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance (minor revision at IEEE Access, submitted August 2026, first author)\n\n## Technologies\n\nImplemented training and evaluation code in Python and PyTorch and fine-tuned the VLM with LoRA. Video evaluation used inputs with regions of interest and rule-defined information-availability conditions."
+      "body": "Separated view selection, answerability and answer release for multi-view CCTV video into stages, and fine-tuned a VLM with LoRA to answer when evidence is present and abstain when it is not.\n\n## My role\n\nLed research design, model training and implementation, comparative experiments, and first-author writing.\n\n## View selection and response decisions\n\nA relevant person may appear in a video while the part needed to judge an action is occluded. Input selection and answerability were therefore handled as separate decisions, with the information available at each stage kept apart.\n\nTraining on both evidence-bearing and evidence-deficient inputs taught the model to answer when the video holds evidence and abstain when it does not. After generating an answer, response confidence decides whether to release it.\n\n## Evaluation and publication\n\nEvidence: Wrong answers 27→0 and correct answers 140→247 over the same model given only an abstention instruction; first-author paper published in IEEE Access (SCIE)\n\nEvaluation items and comparison conditions were fixed before the experiments, and answer coverage was evaluated together with errors. The same model given only an abstention instruction also abstained on answerable questions, while the fine-tuned model cut wrong answers from 27 to 0 and raised correct answers from 140 to 247.\n\nPaper: Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance (IEEE Access, SCIE, published November 2026, first author, DOI 10.1109/ACCESS.2026.3752095)\n\n## Technologies\n\nImplemented training and evaluation code in Python and PyTorch and fine-tuned the VLM with LoRA. Video evaluation used inputs with regions of interest and rule-defined information-availability conditions."
     },
     "music-splitter-web": {
       "name": "AI Audio Separation Web Service",
-      "period": "Jun 2023 internship project",
+      "period": "Jun 2023 Kakao Track hackathon taught by Kakao",
       "desc": "Built a web service that accepts an audio upload, separates it into five stems, and lets users download the results.",
       "metric": "Implemented audio upload → AI separation → result download",
       "tags": [
@@ -222,7 +230,7 @@
         "FastAPI",
         "Spleeter"
       ],
-      "body": "Built a web service that accepts an audio upload, separates it into five stems, and lets users download the results.\n\n\n## My role\n\n\nDeveloped web-to-server API integration, AI audio separation integration, and signup/login functionality.\n\n\n## What I built\n\n\nConnected a Spring Boot web server to a Python FastAPI server, covering file upload, AI processing, and result download.\n\n\nUsed the existing Spleeter five-stem model and implemented signup/login with Spring Security.\n\n\n## Results and execution environment\n\n\nEvidence: Implemented audio upload → AI separation → result download\n\n\nBuilt during a one-month internship project in June 2023 as a locally run web service. Running separation inference on its own server, apart from the web server, kept web pages responsive during AI processing.\n\n\n## Technologies\n\n\nJava, Spring Boot, Spring Security, Python, FastAPI, Spleeter"
+      "body": "Built a web service that accepts an audio upload, separates it into five stems, and lets users download the results.\n\n\n## My role\n\n\nDeveloped web-to-server API integration, AI audio separation integration, and signup/login functionality.\n\n\n## What I built\n\n\nConnected a Spring Boot web server to a Python FastAPI server, covering file upload, AI processing, and result download.\n\n\nUsed the existing Spleeter five-stem model and implemented signup/login with Spring Security.\n\n\n## Results and execution environment\n\n\nEvidence: Implemented audio upload → AI separation → result download\n\n\nBuilt at the Kakao Track hackathon taught by Kakao in June 2023 as a locally run web service. Running separation inference on its own server, apart from the web server, kept web pages responsive during AI processing.\n\n\n## Technologies\n\n\nJava, Spring Boot, Spring Security, Python, FastAPI, Spleeter"
     },
     "golden-glove": {
       "name": "Music-playing Glove",
@@ -235,7 +243,7 @@
         "Circuitry",
         "Firmware"
       ],
-      "body": "A capstone project building a music-playing glove kit for children's coding education.\n\n\n## My role\n\n\nLed ideation, circuit implementation, firmware programming, and project coordination.\n\n\n## What I built\n\n\nImplemented circuitry and device firmware. The public repository contains Arduino code for both gloves and sensor/communication test code.\n\n\n## Results\n\n\nEvidence: Top excellence award, 2023 Andong–Jeju joint capstone\n\n\n## Technologies\n\n\nArduino, C++, 회로, 펌웨어"
+      "body": "A capstone project building a music-playing glove kit for children's coding education.\n\n\n## My role\n\n\nLed ideation, circuit implementation, firmware programming, and project coordination.\n\n\n## What I built\n\n\nImplemented circuitry and device firmware. The firmware was written in Arduino-based C++ running on an ESP32 and connected the device over Bluetooth. The public repository contains Arduino code for both gloves and sensor/communication test code.\n\n\n## Results\n\n\nEvidence: Top excellence award, 2023 Andong–Jeju joint capstone\n\n\n## Technologies\n\n\nArduino, C++, 회로, 펌웨어"
     },
     "food-scan": {
       "name": "Food Photo Nutrition App",
@@ -249,19 +257,19 @@
         "Dart",
         "Google Vision API"
       ],
-      "body": "Developed a mobile app that identifies food from a photo and displays matching nutritional information.\n\n\n## My role\n\n\nLed ideation, core development, and coordination, connecting a Python backend to a Flutter interface.\n\n\n## What I built\n\n\nConnected photo upload, food recognition, selection, and retrieval of nutrition information from a database. The linked repository is a retained fork of the team project.\n\n\n## Results\n\n\nEvidence: Excellence award, 2022 Andong–Jeju joint capstone\n\n\n## Technologies\n\n\nPython, FastAPI, Flutter, Dart, Google Vision API"
+      "body": "Developed a mobile app that identifies food from a photo and displays matching nutritional information.\n\n\n## My role\n\n\nLed ideation, core development, and coordination, integrating a Python FastAPI server with the Flutter app.\n\n\n## What I built\n\n\nConnected photo upload, food recognition, selection, and retrieval of nutrition information from a database. The linked repository is a retained fork of the team project.\n\n\n## Results\n\n\nEvidence: Excellence award, 2022 Andong–Jeju joint capstone\n\n\n## Technologies\n\n\nPython, FastAPI, Flutter, Dart, Google Vision API"
     },
     "tourism-data": {
       "name": "Tourism Data for Mobility Placement",
       "period": "2021.11",
       "desc": "A team project proposing mobility placement using tourism and spending data.",
-      "metric": "Encouragement award, 2021 Smart Tourism Big Data Hackathon",
+      "metric": "Encouragement award, Jeju Tourism Organization 2021 Smart Big Data Hackathon",
       "tags": [
         "Python",
         "Data preprocessing",
         "Visualization"
       ],
-      "body": "A team project proposing mobility placement using tourism and spending data.\n\n\n## My role\n\n\nHandled Python data preprocessing and visualization and organized team findings into a proposal.\n\n\n## What I built\n\n\nPrepared and visualized tourism/spending data for the team's analysis and placement proposal. Clustering and forecasting were handled by teammates.\n\n\n## Results\n\n\nEvidence: Encouragement award, 2021 Smart Tourism Big Data Hackathon\n\n\n## Technologies\n\n\nPython, 데이터 전처리, 시각화"
+      "body": "A team project proposing mobility placement using tourism and spending data.\n\n\n## My role\n\n\nHandled Python data preprocessing and visualization and organized team findings into a proposal.\n\n\n## What I built\n\n\nPrepared and visualized tourism/spending data for the team's analysis and placement proposal. Clustering and forecasting were handled by teammates.\n\n\n## Results\n\n\nEvidence: Encouragement award, Jeju Tourism Organization 2021 Smart Big Data Hackathon\n\n\n## Technologies\n\n\nPython, 데이터 전처리, 시각화"
     },
     "smart-home-2017": {
       "name": "Sensor-to-Web Smart Home Monitoring",
@@ -394,17 +402,17 @@
       "body": "A web community board with member management and create, read, update, and delete operations for posts and comments, using Spring Boot and JPA.\n\n\n## Overview\n\n\nA Spring Boot-based CRUD board with member, post, and comment features.\n\n\n## Implementation\n\n- Metric: Implemented member, post, and comment CRUD with Spring Boot and JPA"
     },
     "llm-selective-revision": {
-      "name": "Selective Revision of LLM Answers on Sensor Change",
-      "period": "Master's thesis research",
-      "desc": "Researched and implemented a method that links answer sentences to the sensor values they depend on and rewrites only the affected answer units when those values change.",
-      "metric": "Rewrites 26.5% less while keeping the same response-state consistency as full regeneration",
+      "name": "Partial Update of LLM Answers on Sensor and Device State Change",
+      "period": "2026.07 ~ 2026.11",
+      "desc": "Researched and implemented a partial-update method that links answer sentences to the sensor values and device states they depend on and regenerates only the affected answer units when those states change.",
+      "metric": "Same response-state agreement as full regeneration (110/110) with 26.5% fewer regenerated units and 22.4% fewer output tokens",
       "tags": [
         "Python",
         "LLM",
         "pytest",
         "GitHub Actions"
       ],
-      "body": "Researched and implemented a method that links answer sentences to the sensor values they depend on and rewrites only the affected answer units when those values change.\n\n## My role\n\nResearch design, implementation of the selective-revision structure, comparison with full regeneration, and writing the master's thesis.\n\n## What I built\n\nEach answer sentence is linked to the sensor values it depends on, and when a value changes only the affected answer units are rewritten. Sensor state is checked again just before the answer is used for an action, so the answer does not drift from the current state.\n\n## Results\n\nEvidence: Rewrites 26.5% less while keeping the same response-state consistency as full regeneration\n\nCompared with regenerating the whole answer whenever a sensor value changes, it keeps the same response-state consistency while rewriting 26.5% less.\n\n## Technologies\n\nPython, pytest, GitHub Actions"
+      "body": "Researched and implemented a partial-update method that links answer sentences to the sensor values and device states they depend on and regenerates only the affected answer units when those states change.\n\n## My role\n\nResearch design, implementation of the partial-update structure, comparison with full regeneration, and writing the first-author conference paper. This method is one of the three modules integrated into one system in my master's thesis.\n\n## What I built\n\nEach answer sentence is linked to the sensor values and device states it depends on, and when a state changes only the affected answer units are regenerated. The state is checked again just before the answer is used for an action, so the answer does not drift from the current state.\n\n## Results\n\nEvidence: Same response-state agreement as full regeneration (110/110) with 26.5% fewer regenerated units and 22.4% fewer output tokens\n\nAcross 110 state-change scenarios, compared with regenerating the whole answer, it kept the same response-state agreement (110/110) while regenerating 26.5% fewer units. On 72 LLM-generated answers it cut output tokens by 22.4%.\n\nPaper: 센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법 (KIIT Autumn Conference, presented November 2026, first author)\n\n## Technologies\n\nPython, pytest, GitHub Actions"
     },
     "ondevice-medical-qa": {
       "name": "Evidence-traced On-device Medical QA App",
@@ -423,16 +431,19 @@
       "body": "Developed an on-device question-answering app that searches medical Q&A data, generates answers and shows the evidence inside an Android device without an external server.\n\n## My role\n\nSystem design, app implementation, answer-quality evaluation design, and the first-author conference talk.\n\n## What I built\n\nGenerates answers on the device with LiteRT-LM and Gemma 4 E2B, searches medical Q&A data stored on the device, and shows the evidence used with each answer.\n\n## Results and validation scope\n\nEvidence: RAGAS answer relevancy 0.52→0.69 (PC development path), first-author domestic conference talk\n\nChecked on a Pixel 7-based Android emulator, without internet permission, from evidence search to answer generation. Adding medical Q&A retrieval to the same model raised mean RAGAS answer relevancy from 0.52 to 0.69; this comparison was run on the PC development path (Ollama).\n\n## Technologies\n\nAndroid, Kotlin, LiteRT-LM, Gemma 4 E2B, Python, Ollama, RAGAS"
     },
     "gpu-server-portal": {
-      "name": "Workspaces and Web Portal for a GPU Server Shared by Three Labs",
-      "period": "Graduate lab work",
-      "desc": "Led the partitioning of a DGX H200 GPU server shared by three labs into per-researcher workspaces and built its web portal.",
-      "metric": "All three labs now share the server this way",
+      "name": "Operating a DGX H200 GPU Server Shared by Three Labs and Building the Orvia Dashboard",
+      "period": "2025.06 ~ present",
+      "desc": "Operate a DGX H200 GPU server shared by three labs, divide it into per-researcher workspaces, and built Orvia, the dashboard that manages them.",
+      "metric": "Verified account creation, environment replacement, resource-limit changes and rollback on the live H200 server",
       "tags": [
         "DGX H200",
-        "GPU server",
-        "Web portal"
+        "Flask",
+        "Docker",
+        "NVIDIA Container Toolkit",
+        "systemd",
+        "Linux"
       ],
-      "body": "Led the partitioning of a DGX H200 GPU server shared by three labs into per-researcher workspaces and built its web portal.\n\n## My role\n\nLed the partitioning design and the web portal, and wrote Korean and English guides so Korean and international researchers can use the server through the same procedure.\n\n## Results\n\nEvidence: All three labs now share the server this way\n\nPer-researcher workspaces became the way three labs use the server. I also supported the internal network configuration and researchers' use of LLMs."
+      "body": "Operate a DGX H200 GPU server shared by three labs, divide it into per-researcher workspaces, and built Orvia, the dashboard that manages them.\n\n## My role\n\nI run the server, designed how it is divided into workspaces, and built the Orvia management dashboard. I also wrote Korean and English access guides so Korean and international researchers can use the server through the same procedure.\n\n## What I built\n\nOrvia covers lab creation and account containers, GPU reassignment, CPU and memory limits, storage analysis, monitoring, backups, and generating Korean and English access-guide PDFs.\n\nOperations that need root run in a separate broker process, and every change checks the lab and GPU allowlists and goes through a confirmation step before it is applied.\n\n## Results\n\nEvidence: Verified account creation, environment replacement, resource-limit changes and rollback on the live H200 server\n\nIt was installed without restarting the containers researchers were using, and account creation, environment replacement, resource-limit changes and rollback were verified on the live H200 server. Per-researcher workspaces became the way three labs use the server, and I also supported the internal network configuration and researchers' use of LLMs.\n\n## Technologies\n\nFlask, Docker, NVIDIA Container Toolkit, systemd, Linux (Ubuntu 22.04)"
     },
     "doremi-sketch": {
       "name": "Doremi Sketch: Piano Scores from Audio and YouTube Links",
