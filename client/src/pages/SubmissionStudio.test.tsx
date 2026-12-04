@@ -90,4 +90,20 @@ describe("submission editor", () => {
     expect(button("PDF 미리보기 생성").disabled).toBe(false);
     expect(container.querySelectorAll('input[type="checkbox"]:checked').length).toBe(16);
   });
+  it("offers normal and blind print editions inside the format choice and hands the blind choice to /print", () => {
+    const radio = (name: string) =>
+      Array.from(container.querySelectorAll<HTMLLabelElement>(".submission-format-options label")).find(label =>
+        label.textContent?.startsWith(name)
+      )!.querySelector("input")!;
+    expect(container.querySelector('[aria-label="개인 정보 표기"]')).toBeNull();
+    act(() => radio("디자인 포트폴리오 인쇄본").click());
+    expect(container.querySelector('[aria-label="개인 정보 표기"]')).not.toBeNull();
+    expect(radio("일반").checked).toBe(true);
+    act(() => radio("블라인드").click());
+    act(() => button("인쇄본 열기").click());
+    expect(JSON.parse(sessionStorage.getItem("namuori:print-handoff")!).blind).toBe(true);
+    expect(window.location.pathname + window.location.search).toBe("/print?blind=1");
+    sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
+  });
 });

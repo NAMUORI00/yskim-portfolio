@@ -261,6 +261,11 @@
   border-color: var(--primary);
   background: var(--accent);
 }
+/* 인쇄본을 고르면 바로 아래에 일반 판과 블라인드 판 선택이 붙습니다. */
+.submission-format-options + .submission-format-options {
+  margin-top: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
 .submission-format-options small {
   display: block;
   color: var(--muted-foreground);
