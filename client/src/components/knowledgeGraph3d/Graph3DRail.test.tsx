@@ -179,7 +179,7 @@ describe("whole view → opened field", () => {
     expect(control.getAttribute("aria-pressed")).toBe("true");
     expect(panel().getAttribute("aria-label")).toBe("질의 적응형 검색 채널 제어");
     const text = panel().textContent ?? "";
-    for (const part of ["무엇인가요", "직접 한 일", "한국정보기술학회논문지 · KCI 게재 · 제1저자"]) expect(text).toContain(part);
+    for (const part of ["무엇인가요", "직접 한 일", "한국정보기술학회논문지 24(6), 99-108 · KCI 게재 · 제1저자"]) expect(text).toContain(part);
     expect(text).not.toMatch(/content\/|\.mdx|\.json/);
     expect(container.querySelectorAll(".kg3-dv .km-plane")).toHaveLength(3);
     // 다른 분야로 이어진 지식은 설명 칸에 분야 이름과 함께 나옵니다.
