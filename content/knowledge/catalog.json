@@ -1387,16 +1387,16 @@
       "kind": "method",
       "domain": "device",
       "label": {
-        "ko": "선택적 답변 수정",
-        "en": "Answer revision"
+        "ko": "답변 부분 갱신",
+        "en": "Partial answer update"
       },
       "title": {
-        "ko": "센서 변화에 따른 답변의 선택적 수정",
-        "en": "Selective answer revision on sensor change"
+        "ko": "센서와 장치 상태 변화에 따른 답변의 부분 갱신",
+        "en": "Partial answer update on sensor and device change"
       },
       "what": {
-        "ko": "답변의 각 문장이 의존하는 센서 값을 연결해 두고, 값이 바뀌면 영향받은 부분만 다시 쓰는 방법입니다.",
-        "en": "Linking each answer sentence to the sensor values it depends on and rewriting only the affected parts when those values change."
+        "ko": "답변의 각 문장이 의존하는 센서 값과 장치 상태를 연결해 두고, 상태가 바뀌면 영향받은 부분만 다시 생성하는 방법입니다.",
+        "en": "Linking each answer sentence to the sensor values and device states it depends on and regenerating only the affected parts when they change."
       }
     },
     {
@@ -1683,8 +1683,21 @@
       ],
       "ref": "Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance",
       "short": {
-        "ko": "IEEE 원고 · Minor Revision",
-        "en": "IEEE draft · minor revision"
+        "ko": "IEEE Access 게재",
+        "en": "IEEE Access paper"
+      },
+      "href": "/cv"
+    },
+    {
+      "id": "paper:kiit-autumn",
+      "kind": "paper",
+      "files": [
+        "content/education.json"
+      ],
+      "ref": "센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법",
+      "short": {
+        "ko": "추계 학술대회 발표",
+        "en": "Autumn conference talk"
       },
       "href": "/cv"
     },

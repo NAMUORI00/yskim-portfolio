@@ -1,7 +1,7 @@
 ---
-knowledge: {"claims":[{"node":"sensor-quality","mode":"built","quote":"관측 값의 품질과 변화 여부를 확인하고"},{"node":"operations-flow","mode":"built","quote":"운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다."},{"node":"operations-flow","mode":"built","quote":"검증 범위는 시뮬레이터이며 실제 농장 제어 성능을 뜻하지 않습니다."},{"node":"answer-revision","mode":"studied","quote":"영향받은 답변 단위만 수정해, 전체 재생성과 같은 응답-상태 일치율을 유지하면서 다시 쓰는 분량을 26.5% 줄였습니다."},{"node":"action-history","mode":"interest","quote":"판단 근거와 조작 이력을 사용자가 이해하기 쉽게 보여 주는 방법을 다룹니다."}],"relations":[{"from":"sensor-quality","to":"operations-flow","relation":"supports","quote":"관측 값의 품질과 변화 여부를 확인하고, 운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다."},{"from":"operations-flow","to":"action-history","relation":"prerequisite","quote":"판단 근거와 조작 이력을 사용자가 이해하기 쉽게 보여 주는 방법을 다룹니다."}]}
+knowledge: {"claims":[{"node":"sensor-quality","mode":"built","quote":"관측 값의 품질과 변화 여부를 확인하고"},{"node":"operations-flow","mode":"built","quote":"운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다."},{"node":"operations-flow","mode":"built","quote":"검증 범위는 시뮬레이터이며 실제 농장 제어 성능을 뜻하지 않습니다."},{"node":"answer-revision","mode":"studied","quote":"영향받은 답변 단위만 다시 생성해, 전체 재생성과 같은 응답-상태 일치를 유지하면서 다시 생성하는 단위를 26.5% 줄였습니다."},{"node":"action-history","mode":"interest","quote":"판단 근거와 조작 이력을 사용자가 이해하기 쉽게 보여 주는 방법을 다룹니다."}],"relations":[{"from":"sensor-quality","to":"operations-flow","relation":"supports","quote":"관측 값의 품질과 변화 여부를 확인하고, 운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다."},{"from":"operations-flow","to":"action-history","relation":"prerequisite","quote":"판단 근거와 조작 이력을 사용자가 이해하기 쉽게 보여 주는 방법을 다룹니다."}]}
 slug: sensor-operations
-title: 센서 상태 변화에 따른 답변 수정과 승인 기반 운영
+title: 센서 상태 변화에 따른 답변 부분 갱신과 승인 기반 운영
 status: published
 desc: 답변 문장이 의존하는 센서 값을 연결해 두고 값이 바뀌면 영향받은 답변 단위만 다시 작성하며, 운영자 승인 후에만 설비를 제어하는 운영 지원 시스템을 연구합니다.
 showDiagram: false
@@ -12,7 +12,7 @@ showDiagram: false
 
 ## 현재 상태를 반영하는 운영 흐름
 
-석사학위논문 연구에서 실행 직전에 센서 상태를 다시 확인하고 영향받은 답변 단위만 수정해, 전체 재생성과 같은 응답-상태 일치율을 유지하면서 다시 쓰는 분량을 26.5% 줄였습니다. 스마트팜 운영 지원 시스템에서는 관측 값의 품질과 변화 여부를 확인하고, 운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다. 검증 범위는 시뮬레이터이며 실제 농장 제어 성능을 뜻하지 않습니다.
+부분 갱신 연구에서 실행 직전에 센서 상태를 다시 확인하고 영향받은 답변 단위만 다시 생성해, 전체 재생성과 같은 응답-상태 일치를 유지하면서 다시 생성하는 단위를 26.5% 줄였습니다. 이 연구는 2026년 11월 한국정보기술학회 추계종합학술대회에서 발표했고, 석사학위논문에서 스마트팜 작업 지원 시스템의 한 모듈로 통합했습니다. 스마트팜 운영 지원 시스템에서는 관측 값의 품질과 변화 여부를 확인하고, 운영자가 승인한 조정안만 실행해 결과까지 확인하는 흐름을 구현했습니다. 검증 범위는 시뮬레이터이며 실제 농장 제어 성능을 뜻하지 않습니다.
 
 
 ## 더 탐구하고 싶은 내용

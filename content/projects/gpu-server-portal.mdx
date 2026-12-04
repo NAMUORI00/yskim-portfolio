@@ -1,33 +1,48 @@
 ---
-knowledge: {"claims":[{"node":"web-ui","mode":"built","quote":"웹 포털을 개발했습니다."}],"relations":[]}
+knowledge: {"claims":[{"node":"web-ui","mode":"built","quote":"관리 대시보드 Orvia를 개발했습니다."},{"node":"docker","mode":"built","quote":"Flask, Docker, NVIDIA Container Toolkit, systemd, Linux(Ubuntu 22.04)"},{"node":"linux","mode":"built","quote":"Flask, Docker, NVIDIA Container Toolkit, systemd, Linux(Ubuntu 22.04)"}],"relations":[]}
 slug: gpu-server-portal
-name: 3개 연구실 공용 GPU 서버의 작업 공간 분할과 웹 포털
-period: 석사과정 연구실 업무
+name: 세 연구실 공용 DGX H200 GPU 서버 운영과 관리 대시보드 Orvia 개발
+period: 2025.06 ~ 현재
 status: published
-desc: 3개 연구실이 함께 쓰는 DGX H200 GPU 서버를 연구원별 작업 공간으로 나누는 일을 주도하고 웹 포털을 개발했습니다.
-metric: 현재 3개 연구실이 이 방식으로 서버를 나눠 사용
+desc: 3개 연구실이 함께 쓰는 DGX H200 GPU 서버를 운영하며 연구원별 작업 공간을 나누고, 이를 관리하는 대시보드 Orvia를 개발했습니다.
+metric: 운영 중인 H200 서버에서 계정 생성, 환경 교체, 자원 제한 변경과 되돌리기 검증
 category: career
 focus: tool
 proofLevel: supporting
 tags:
   - DGX H200
-  - GPU 서버
-  - 웹 포털
-link: ""
+  - Flask
+  - Docker
+  - NVIDIA Container Toolkit
+  - systemd
+  - Linux
+link: https://github.com/NAMUORI00/orvia
 highlight: false
 private: false
 ---
 
-3개 연구실이 함께 쓰는 DGX H200 GPU 서버를 연구원별 작업 공간으로 나누는 일을 주도하고 웹 포털을 개발했습니다.
+3개 연구실이 함께 쓰는 DGX H200 GPU 서버를 운영하며 연구원별 작업 공간을 나누고, 이를 관리하는 대시보드 Orvia를 개발했습니다.
 
 
 ## 맡은 역할
 
-분할 방식 설계와 웹 포털 개발을 주도하고, 한국인과 외국인 연구원이 같은 절차로 서버를 쓸 수 있도록 한국어와 영어 운영 설명서를 만들었습니다.
+서버 운영과 작업 공간 분할 방식 설계를 맡고 관리 대시보드 Orvia를 개발했습니다. 한국인과 외국인 연구원이 같은 절차로 서버를 쓸 수 있도록 한국어와 영어 접속 안내서도 만들었습니다.
+
+
+## 구현한 기능
+
+Orvia는 연구실 생성과 계정 컨테이너 관리, GPU 재배정, CPU와 메모리 제한, 저장 공간 분석, 모니터링, 백업, 한국어와 영어 접속 안내서 PDF 생성을 제공합니다.
+
+root 권한이 필요한 작업은 별도 브로커 프로세스에서 실행하고, 모든 변경은 연구실과 GPU 허용 목록을 확인한 뒤 확인 단계를 거쳐 적용합니다.
 
 
 ## 결과
 
-성과: 현재 3개 연구실이 이 방식으로 서버를 나눠 사용
+성과: 운영 중인 H200 서버에서 계정 생성, 환경 교체, 자원 제한 변경과 되돌리기 검증
 
-연구원마다 작업 공간을 나눠 쓰는 방식이 3개 연구실에 자리 잡았습니다. 내부망 구성과 연구원들의 LLM 활용도 함께 지원했습니다.
+연구원들이 쓰고 있는 컨테이너를 재시작하지 않고 설치했고, 운영 중인 H200 서버에서 계정 생성, 환경 교체, 자원 제한 변경과 되돌리기를 검증했습니다. 연구원마다 작업 공간을 나눠 쓰는 방식이 3개 연구실에 자리 잡았고, 내부망 구성과 연구원들의 LLM 활용도 함께 지원했습니다.
+
+
+## 사용 기술
+
+Flask, Docker, NVIDIA Container Toolkit, systemd, Linux(Ubuntu 22.04)
