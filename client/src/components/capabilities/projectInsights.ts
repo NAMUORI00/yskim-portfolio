@@ -133,7 +133,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
       "여러 카메라 영상으로 질문에 답할 때, 근거가 보일 가능성이 높은 화면부터 살피고 근거가 부족하면 답하지 않고 보류합니다.",
       "When answering questions from several camera views, it looks first at the view most likely to show the evidence and abstains instead of answering when the evidence falls short.",
     ),
-    status: [{ kind: "review", text: t("IEEE Access · 2026.08 투고 · 제1저자", "IEEE Access · submitted 2026.08 · first author") }],
+    status: [{ kind: "published", text: t("IEEE Access(SCIE), 2026.11 게재, 제1저자", "IEEE Access (SCIE), published 2026.11, first author") }],
     modules: [
       {
         name: t("가용성 점수", "Availability score"),
@@ -177,8 +177,8 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
           ),
         },
         note: t(
-          "실제 비교 실험의 기준과 결과는 IEEE Access에 투고해 Minor Revision 판정을 받은 논문에 있으며, 이 페이지에는 수치를 옮기지 않았습니다.",
-          "The baselines and results of the actual experiments are in the paper in minor revision at IEEE Access; no figures are copied here.",
+          "실제 비교 실험의 기준과 결과는 IEEE Access(SCIE)에 게재된 논문에 있으며, 이 페이지에는 수치를 옮기지 않았습니다.",
+          "The baselines and results of the actual experiments are in the paper published in IEEE Access (SCIE); no figures are copied here.",
         ),
       },
     ],
@@ -190,7 +190,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
       "웹 화면에서 음원 파일을 올리면 보컬·드럼·베이스·피아노·나머지 다섯 개 음원으로 나누어, 바로 들어 보고 내려받을 수 있게 합니다.",
       "Upload an audio file on a web page and get it split into five stems — vocals, drums, bass, piano and other — ready to play and download.",
     ),
-    status: [{ kind: "implemented", text: t("인턴 실습 프로젝트, 로컬 실행", "Internship practice project · run locally") }],
+    status: [{ kind: "implemented", text: t("카카오트랙 카카오 직강 해커톤, 로컬 실행", "Kakao Track hackathon taught by Kakao · run locally") }],
     modules: [
       {
         name: t("로그인·업로드 화면", "Login and upload page"),
@@ -513,7 +513,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
       "관광·소비 데이터를 정리하고 시각화해, 팀이 모빌리티 배치를 제안하는 근거로 쓸 수 있게 했습니다.",
       "Cleaned and visualised tourism and spending data so the team could base its mobility-placement proposal on it.",
     ),
-    status: [{ kind: "award", text: t("2021 빅데이터 스마트관광 해커톤 장려상", "2021 Smart Tourism Big Data Hackathon encouragement award") }],
+    status: [{ kind: "award", text: t("제주관광공사 2021 스마트 빅데이터 해커톤 장려상", "Encouragement award, Jeju Tourism Organization 2021 Smart Big Data Hackathon") }],
     modules: [
       {
         name: t("데이터 전처리", "Preprocessing"),
@@ -700,10 +700,13 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
   "llm-selective-revision": {
     slug: "llm-selective-revision",
     enables: t(
-      "센서 값이 바뀌어도 답변 전체를 새로 쓰지 않고, 영향받은 문장만 고쳐 답변을 현재 상태에 맞춥니다.",
-      "Keeps an answer in line with the current state by rewriting only the sentences a sensor change affects, instead of the whole answer.",
+      "센서 값이나 장치 상태가 바뀌어도 답변 전체를 새로 쓰지 않고, 영향받은 부분만 다시 생성해 답변을 현재 상태에 맞춥니다.",
+      "Keeps an answer in line with the current state by regenerating only the parts a sensor or device change affects, instead of the whole answer.",
     ),
-    status: [{ kind: "implemented", text: t("석사학위논문 연구, 작성 중", "Master's thesis research · in progress") }],
+    status: [
+      { kind: "published", text: t("추계종합학술대회 발표, 제1저자", "Autumn conference talk · first author") },
+      { kind: "implemented", text: t("석사학위논문의 한 모듈", "One module of the master's thesis") },
+    ],
     modules: [
       {
         name: t("문장별 센서 의존 연결", "Sentence-to-sensor links"),
@@ -727,12 +730,12 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
           text: t("센서 값이 바뀔 때마다 답변 전체를 다시 생성합니다.", "The whole answer is generated again whenever a sensor value changes."),
         },
         after: {
-          title: t("선택적 수정", "Selective revision"),
+          title: t("부분 갱신", "Partial update"),
           text: t("영향받은 답변 단위만 다시 작성하고 나머지 문장은 그대로 둡니다.", "Only the affected answer units are rewritten; the other sentences stay as they are."),
         },
         note: t(
-          "두 방식을 비교한 결과 수치는 프로젝트 기록과 학위논문에 있으며 여기에는 옮기지 않았습니다.",
-          "The measured comparison of the two approaches is in the project record and the thesis and is not repeated here.",
+          "두 방식을 비교한 결과 수치는 프로젝트 기록과 학술대회 논문에 있으며 여기에는 옮기지 않았습니다.",
+          "The measured comparison of the two approaches is in the project record and the conference paper and is not repeated here.",
         ),
       },
     ],
@@ -823,8 +826,8 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
   "gpu-server-portal": {
     slug: "gpu-server-portal",
     enables: t(
-      "여러 연구실이 GPU 서버 한 대를 연구원별 작업 공간으로 나눠 같은 절차로 씁니다.",
-      "Lets several labs share one GPU server as per-researcher workspaces, following the same procedure.",
+      "여러 연구실이 GPU 서버 한 대를 연구원별 작업 공간으로 나눠 같은 절차로 쓰고, 관리 대시보드 Orvia로 계정과 자원을 관리합니다.",
+      "Lets several labs share one GPU server as per-researcher workspaces, following the same procedure, with accounts and resources managed in the Orvia dashboard.",
     ),
     status: [{ kind: "implemented", text: t("3개 연구실 사용 중", "In use by three labs") }],
     modules: [
@@ -833,11 +836,11 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
         role: t("공용 DGX H200 서버를 연구원별 작업 공간으로 나누는 규칙", "Rules for dividing the shared DGX H200 server into per-researcher workspaces"),
       },
       {
-        name: t("웹 포털", "Web portal"),
-        role: t("연구원들이 나눈 서버를 쓰도록 만든 웹 화면", "A web page built so researchers can use the divided server"),
+        name: t("관리 대시보드 Orvia", "Orvia management dashboard"),
+        role: t("계정 컨테이너, GPU 재배정, CPU와 메모리 제한, 백업을 허용 목록 확인과 확인 단계를 거쳐 처리", "Handles account containers, GPU reassignment, CPU and memory limits and backups after allowlist checks and a confirmation step"),
       },
       {
-        name: t("한국어와 영어 운영 설명서", "Korean and English guides"),
+        name: t("한국어와 영어 접속 안내서", "Korean and English access guides"),
         role: t("한국인과 외국인 연구원이 같은 절차로 서버를 쓰도록 안내", "Guides Korean and international researchers through the same procedure"),
       },
     ],
@@ -851,7 +854,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
         },
         after: {
           title: t("연구원별 작업 공간", "Per-researcher workspaces"),
-          text: t("연구원마다 나눈 작업 공간을 웹 포털과 두 언어 설명서에 따라 같은 절차로 씁니다.", "Each researcher uses a divided workspace through the web portal and bilingual guides, following the same procedure."),
+          text: t("연구원마다 나눈 작업 공간을 관리 대시보드 Orvia와 두 언어 안내서에 따라 같은 절차로 씁니다.", "Each researcher uses a divided workspace through the Orvia dashboard and bilingual guides, following the same procedure."),
         },
       },
     ],

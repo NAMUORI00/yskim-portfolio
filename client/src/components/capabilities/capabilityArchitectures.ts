@@ -282,7 +282,7 @@ export const ARCHITECTURES: Record<string, ProjectArchitecture> = {
     slug: "music-splitter-web",
     purpose: t("음원 업로드 → AI 5개 음원 분리 → 다운로드 웹 서비스", "Upload audio → AI five-stem separation → download"),
     scope: "detailed",
-    note: t("인턴 실습 프로젝트로 로컬 환경에서 실행하는 웹 서비스입니다.", "An internship practice project run in a local environment."),
+    note: t("카카오트랙 카카오 직강 해커톤에서 만든, 로컬 환경에서 실행하는 웹 서비스입니다.", "Built at the Kakao Track hackathon taught by Kakao and run in a local environment."),
     diagrams: [
       {
         lanes: ["user", "server", "ai"],
@@ -534,9 +534,9 @@ export const ARCHITECTURES: Record<string, ProjectArchitecture> = {
 
   "llm-selective-revision": {
     slug: "llm-selective-revision",
-    purpose: t("센서 변화에 맞춰 답변의 필요한 부분만 고치는 선택적 수정", "Selective revision that fixes only the needed parts of an answer when sensors change"),
+    purpose: t("센서와 장치 상태 변화에 맞춰 답변의 필요한 부분만 다시 생성하는 부분 갱신", "Partial update that regenerates only the needed parts of an answer when sensor or device state changes"),
     scope: "overview",
-    note: t("비공개 연구 저장소와 학위논문 원고에 적은 구조의 개요입니다.", "An overview of the structure described in the private research repository and the thesis manuscript."),
+    note: t("비공개 연구 저장소와 학술대회 논문에 적은 구조의 개요입니다.", "An overview of the structure described in the private research repository and the conference paper."),
     diagrams: [
       {
         lanes: ["field", "data", "ai", "outcome"],
@@ -591,16 +591,16 @@ export const ARCHITECTURES: Record<string, ProjectArchitecture> = {
 
   "gpu-server-portal": {
     slug: "gpu-server-portal",
-    purpose: t("공용 GPU 서버를 연구원별 작업 공간으로 나눠 쓰는 체계", "Sharing one GPU server as per-researcher workspaces"),
+    purpose: t("공용 GPU 서버를 연구원별 작업 공간으로 나눠 쓰고 관리 대시보드 Orvia로 관리하는 체계", "Sharing one GPU server as per-researcher workspaces managed with the Orvia dashboard"),
     scope: "overview",
-    note: t("저장소가 공개되지 않아 이력 기록을 바탕으로 적은 개요입니다.", "No public repository; this overview follows the career record."),
+    note: t("공개 저장소 NAMUORI00/orvia와 이력 기록을 바탕으로 적은 개요입니다.", "An overview based on the public repository NAMUORI00/orvia and the career record."),
     diagrams: [
       {
         lanes: ["server", "tool", "user"],
         nodes: [
           { id: "shared", lane: "server", label: t("3개 연구실 공용 DGX H200", "DGX H200 shared by three labs"), box: t("공용 DGX H200", "Shared DGX H200"), detail: t("3개 연구실이 함께 쓰는 GPU 서버입니다.", "The GPU server shared by three labs.") },
           { id: "split", lane: "tool", label: t("연구원별 작업 공간 분할", "Per-researcher workspaces"), box: t("작업 공간 분할", "Workspaces"), detail: t("서버를 연구원마다 작업 공간으로 나눕니다.", "The server is divided into a workspace for each researcher.") },
-          { id: "portal", lane: "user", label: t("웹 포털과 두 언어 설명서", "Web portal and bilingual guides"), box: t("웹 포털", "Web portal"), detail: t("연구원들이 웹 포털과 한국어, 영어 설명서에 따라 같은 절차로 서버를 씁니다.", "Researchers use the server through the web portal and Korean and English guides, following the same procedure.") },
+          { id: "portal", lane: "user", label: t("관리 대시보드 Orvia와 두 언어 안내서", "Orvia dashboard and bilingual guides"), box: t("Orvia", "Orvia"), detail: t("연구원들이 관리 대시보드 Orvia와 한국어, 영어 접속 안내서에 따라 같은 절차로 서버를 씁니다.", "Researchers use the server through the Orvia dashboard and Korean and English access guides, following the same procedure.") },
         ],
         edges: [t("공용 서버", "shared server"), t("나눈 작업 공간", "divided workspaces")],
       },
