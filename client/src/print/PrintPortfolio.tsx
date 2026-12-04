@@ -1,4 +1,4 @@
-import { createContext, Fragment, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import type { ProjectEntry } from "@/content/types";
 import { projectBlocks, submissionIntroduction } from "@/submission/model";
@@ -36,7 +36,28 @@ const ItemsContext = createContext<PrintItem[]>(printItems());
 const SourceContext = createContext<PrintSource>(normalSource);
 const useSource = () => useContext(SourceContext);
 const pad = (n: number) => String(n).padStart(2, "0");
-const repoName = (url: string) => url.replace(/\/$/, "").split("/").pop() ?? url;
+
+/** 한 줄에 남겨야 하는 고유명사와 수치 묶음 (중간에서 줄을 바꾸지 않음) */
+const KEEP_TOGETHER =
+  /GitHub Actions|Gemma 4 E2B|Google Vision API|Hugging ?Face|LiteRT-LM|NVIDIA Container Toolkit|Spring Boot|Spring Security|Container Toolkit|IEEE Access\(SCIE\)|nDCG@10|DOI \S+|10\.\d{4,}\/[^\s,]+|\d+(?:\.\d+)? \/ \d+(?:\.\d+)?|\d+\/\d+|\d{4}\.\d{2} (?:~|—) (?:\d{4}\.\d{2}(?: 졸업 예정)?|현재)|\d+(?:\.\d+)?(?:%|건|편|개|쪽)/g;
+
+/** 글 안의 고유명사와 수치 묶음을 줄바꿈 없는 조각으로 감쌉니다. 글자 자체는 바꾸지 않습니다. */
+function T({ children }: { children: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of Array.from(children.matchAll(KEEP_TOGETHER))) {
+    const start = match.index ?? 0;
+    if (start > last) parts.push(children.slice(last, start));
+    parts.push(
+      <span className="pp-nw" key={start}>
+        {match[0]}
+      </span>
+    );
+    last = start + match[0].length;
+  }
+  if (last < children.length) parts.push(children.slice(last));
+  return <>{parts}</>;
+}
 /** 논문 링크 가운데 DOI 주소에서 DOI 번호만 꺼냅니다. */
 const doiOf = (links: { href: string }[]) =>
   links.find(link => /^https:\/\/doi\.org\//.test(link.href))?.href.replace(/^https:\/\/doi\.org\//, "") ?? "";
@@ -81,28 +102,68 @@ function Node({ title, sub, highlight }: { title: string; sub?: string; highligh
   );
 }
 
+/** 우회 상자에서 다음 상자로 돌아오는 점선 화살표. 그려진 상자의 자리를 재서 잇습니다. */
+function useReturnPath(active: boolean) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const fromRef = useRef<HTMLDivElement>(null);
+  const toRef = useRef<HTMLDivElement>(null);
+  const [path, setPath] = useState("");
+  useLayoutEffect(() => {
+    if (!active) return;
+    const measure = () => {
+      const row = rowRef.current?.getBoundingClientRect();
+      const from = fromRef.current?.getBoundingClientRect();
+      const to = toRef.current?.getBoundingClientRect();
+      if (!row || !from || !to || to.width === 0) return;
+      const x = to.left + to.width / 2 - row.left;
+      const top = to.bottom - row.top + 1.5;
+      if (from.right - row.left >= x - 4) {
+        setPath(`M ${x} ${from.top - row.top} V ${top}`);
+      } else {
+        const y = from.top + from.height / 2 - row.top;
+        setPath(`M ${from.right - row.left} ${y} H ${x} V ${top}`);
+      }
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+  }, [active]);
+  return { rowRef, fromRef, toRef, path };
+}
+
 function Flow({ figure }: { figure: PrintProject["figure"] }) {
+  const fallback = figure.fallback;
+  const back = useReturnPath(Boolean(fallback));
   const rows = figure.rows.map((row: FlowRow, r) => (
     <div className="pp-flow-row" key={r}>
       {row.label && <div className="pp-flow-label">{row.label}</div>}
-      <div className="pp-flow">
+      <div className="pp-flow" ref={fallback?.row === r ? back.rowRef : undefined}>
         {row.nodes.map((node, i) => (
           <Fragment key={i}>
             {i > 0 && <span className="pp-arrow" aria-hidden="true" />}
-            <div className="pp-node-wrap">
+            <div className="pp-node-wrap" ref={fallback?.row === r && fallback.node + 1 === i ? back.toRef : undefined}>
               <Node {...node} />
-              {figure.fallback && figure.fallback.row === r && figure.fallback.node === i && (
+              {fallback && fallback.row === r && fallback.node === i && (
                 <div className="pp-fallback">
                   <span className="pp-down" aria-hidden="true" />
-                  <div>
-                    <b>{figure.fallback.title}</b>
-                    <small>{figure.fallback.text}</small>
+                  <div ref={back.fromRef}>
+                    <b>{fallback.title}</b>
+                    <small>{fallback.text}</small>
                   </div>
                 </div>
               )}
             </div>
           </Fragment>
         ))}
+        {fallback?.row === r && back.path && (
+          <svg className="pp-return" aria-hidden="true">
+            <defs>
+              <marker id="pp-return-head" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M0,0 L6,3 L0,6 z" />
+              </marker>
+            </defs>
+            <path d={back.path} markerEnd="url(#pp-return-head)" />
+          </svg>
+        )}
         {figure.outcomes && r === figure.rows.length - 1 && (
           <>
             <span className="pp-arrow" aria-hidden="true" />
@@ -147,27 +208,41 @@ function Example({ example }: { example: NonNullable<PrintProject["figure"]["exa
           return (
             <tr key={sentence.sensor}>
               <td className="pp-when">{sentence.sensor}</td>
-              <td className="is-rewritten">{next}</td>
-              <td className={changed ? "is-rewritten" : "is-kept"}>{changed ? next : sentence.before}</td>
+              <td className="is-rewritten">
+                {next} <span className="pp-mark">(다시 생성)</span>
+              </td>
+              <td className={changed ? "is-rewritten" : "is-kept"}>
+                {changed ? next : sentence.before} <span className="pp-mark">{changed ? "(다시 생성)" : "(유지)"}</span>
+              </td>
             </tr>
           );
         })}
       </tbody>
       <caption>
-        예시. {example.changed} 값이 바뀐 경우. 굵게 표시한 문장이 다시 쓴 문장이고, 부분 갱신은 {example.changed} 문장만 다시 씁니다.
+        예시. {example.changed} 값이 바뀐 경우. 부분 갱신은 {example.changed} 문장만 다시 생성하고 나머지 문장은 유지합니다.
       </caption>
     </table>
   );
 }
 
 function Results({ project, no }: { project: PrintProject; no: number }) {
+  // 모든 행의 비교 기준이 같으면 표 제목으로 올리고 비교 기준 칸은 두지 않습니다.
+  const baselines = project.results.some(row => row.baseline);
   return (
-    <table className="pp-table pp-results">
-      <caption>표 {no}. 결과</caption>
+    <table className={`pp-table pp-results${baselines ? "" : " is-titled"}`}>
+      <caption>
+        표 {no}. {project.resultsTitle ?? "결과"}
+      </caption>
+      <colgroup>
+        <col className="pp-col-metric" />
+        {baselines && <col className="pp-col-base" />}
+        <col className="pp-col-num" />
+        <col className="pp-col-num" />
+      </colgroup>
       <thead>
         <tr>
           <th>지표</th>
-          <th>비교 기준</th>
+          {baselines && <th>비교 기준</th>}
           <th className="pp-num-col">기존</th>
           <th className="pp-num-col">결과</th>
         </tr>
@@ -176,8 +251,12 @@ function Results({ project, no }: { project: PrintProject; no: number }) {
         {project.results.map(row => (
           <tr key={row.metric}>
             <td>{row.metric}</td>
-            <td>{row.baseline}</td>
-            <td className="pp-num-col">{row.before ?? ""}</td>
+            {baselines && (
+              <td>
+                <T>{row.baseline}</T>
+              </td>
+            )}
+            <td className="pp-num-col">{row.before ?? "기준"}</td>
             <td className="pp-num-col pp-result">{row.after}</td>
           </tr>
         ))}
@@ -192,37 +271,38 @@ function ProjectHead({ index, title, status, summary }: { index: number; title: 
       <div className="pp-kicker">프로젝트 {index + 1}</div>
       <h1 className="pp-title">{title}</h1>
       <p className="pp-status">{status}</p>
-      <p className="pp-lead">{summary}</p>
+      <p className="pp-lead">
+        <T>{summary}</T>
+      </p>
     </>
   );
 }
 
-function Meta({ period, role, tags, repo, privateRepo }: { period?: string; role?: string; tags: string[]; repo?: string; privateRepo?: boolean }) {
+/** 프로젝트 쪽 왼쪽 메타. 공개 저장소는 쪽 아래 한 곳에만 적고, 비공개일 때만 여기에 밝힙니다. */
+function Meta({ period, role, tags, privateRepo }: { period?: string; role?: string; tags: string[]; privateRepo?: boolean }) {
   return (
     <aside className="pp-meta">
       {period && (
         <dl>
           <dt>기간</dt>
-          <dd>{period}</dd>
+          <dd className="pp-nw">{period}</dd>
         </dl>
       )}
       {role && (
         <dl>
           <dt>맡은 역할</dt>
-          <dd>{role}</dd>
+          <dd>
+            <T>{role}</T>
+          </dd>
         </dl>
       )}
       <dl>
         <dt>사용 기술</dt>
-        <dd>{tags.join(", ")}</dd>
+        <dd>
+          <T>{tags.join(", ")}</T>
+        </dd>
       </dl>
-      {repo && (
-        <dl>
-          <dt>GitHub 저장소</dt>
-          <dd className="pp-url">{repoName(repo)}</dd>
-        </dl>
-      )}
-      {!repo && privateRepo && (
+      {privateRepo && (
         <dl>
           <dt>GitHub 저장소</dt>
           <dd>비공개</dd>
@@ -235,19 +315,23 @@ function Meta({ period, role, tags, repo, privateRepo }: { period?: string; role
 function ProjectSheet({ project, index }: { project: PrintProject; index: number }) {
   const src = useSource();
   const source = projectBySlug(project.slug, src);
-  const role = source ? sectionText(source.body, "맡은 역할") : "";
+  const role = project.role ?? (source ? sectionText(source.body, "맡은 역할") : "");
   const repo = repoUrl(project, src);
   const fig = index + 2;
   return (
     <Sheet id={`project-${index + 1}`} section={`프로젝트 ${index + 1}`}>
       <ProjectHead index={index} title={project.title} status={project.status} summary={project.summary} />
       <div className="pp-cols">
-        <Meta period={source?.period} role={role} tags={source?.tags ?? []} repo={repo} privateRepo={!src.blind && source?.private} />
+        <Meta period={project.period ?? source?.period} role={role} tags={source?.tags ?? []} privateRepo={!src.blind && source?.private} />
         <div className="pp-main">
           <h3>문제</h3>
-          <p>{project.problem}</p>
+          <p>
+            <T>{project.problem}</T>
+          </p>
           <h3>접근</h3>
-          <p>{project.approach}</p>
+          <p>
+            <T>{project.approach}</T>
+          </p>
         </div>
       </div>
       <figure className="pp-figure">
@@ -285,7 +369,9 @@ function ProjectSheet({ project, index }: { project: PrintProject; index: number
             {project.checks.map(row => (
               <tr key={row.title}>
                 <td className="pp-label-col">{row.title}</td>
-                <td>{row.env}</td>
+                <td>
+                  <T>{row.env}</T>
+                </td>
                 <td>{row.text}</td>
               </tr>
             ))}
@@ -300,7 +386,7 @@ function ProjectSheet({ project, index }: { project: PrintProject; index: number
         )}
         {project.paper && (
           <p>
-            <b>논문</b> {project.paper}
+            <b>논문</b> <T>{project.paper}</T>
           </p>
         )}
         {repo && (
@@ -330,7 +416,7 @@ function GenericProjectSheet({ project, index }: { project: ProjectEntry; index:
     <Sheet id={`project-${index + 1}`} section={`프로젝트 ${index + 1}`}>
       <ProjectHead index={index} title={project.name} status={project.period} summary={project.desc} />
       <div className="pp-cols">
-        <Meta role={role} tags={project.tags} repo={project.link} />
+        <Meta role={role} tags={project.tags} />
         <div className="pp-main">
           {Array.from(sections).map(([heading, texts]) => (
             <Fragment key={heading}>
@@ -381,7 +467,9 @@ function Cover() {
       {!blind && <p className="pp-roman">{profile.romanizedName}</p>}
       <p className="pp-role">{print.cover.role}</p>
       <p className="pp-aff">{print.cover.affiliation}</p>
-      <p className="pp-cover-intro">{introduction || profile.summaryLead}</p>
+      <p className="pp-cover-intro">
+        <T>{introduction || profile.summaryLead}</T>
+      </p>
       <div className="pp-facts">
         {print.cover.facts.map(fact => (
           <div key={fact.label}>
@@ -390,13 +478,16 @@ function Cover() {
               <small>{fact.unit}</small>
             </div>
             <b>{fact.label}</b>
-            <span>{fact.note}</span>
+            <span>
+              <T>{fact.note}</T>
+            </span>
           </div>
         ))}
       </div>
       <div className="pp-toc">
         <h2>차례</h2>
-        <ol>
+        {/* 열 우선 순서: 왼쪽 열을 먼저 채우고 오른쪽 열로 넘어갑니다. */}
+        <ol style={{ gridTemplateRows: `repeat(${Math.ceil((list.length - 1) / 2)}, auto)` }}>
           {list.slice(1).map(sheet => (
             <li key={sheet.id}>
               <span>{sheet.title}</span>
@@ -445,7 +536,9 @@ function About() {
       <div className="pp-about">
         <div className="pp-about-text">
           {aboutParagraphs(src).map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
+            <p key={i}>
+              <T>{paragraph}</T>
+            </p>
           ))}
         </div>
         <aside className="pp-principles">
@@ -467,7 +560,9 @@ function About() {
               <td>
                 <b>{item.what}</b>
               </td>
-              <td>{item.detail}</td>
+              <td>
+                <T>{item.detail}</T>
+              </td>
             </tr>
           ))}
         </tbody>
@@ -479,11 +574,19 @@ function About() {
 function Research() {
   const r = useSource().print.research;
   const items = useContext(ItemsContext);
+  const { pageOf } = usePages();
   const projectNo = (slug: string) => items.findIndex(item => item.slug === slug) + 1;
+  /** 그 밖의 영역이 자세히 나오는 쪽: 프로젝트 쪽에 있으면 그 쪽, 아니면 개발 경험 쪽 */
+  const areaPage = (slug: string) => {
+    const n = projectNo(slug);
+    return pad(pageOf(n > 0 ? `project-${n}` : "engineering"));
+  };
   return (
     <Sheet id="research" section={r.title}>
       <h1 className="pp-title">{r.title}</h1>
-      <p className="pp-lead">{r.lead}</p>
+      <p className="pp-lead">
+        <T>{r.lead}</T>
+      </p>
       <figure className="pp-figure">
         <div className="pp-sys">
           <div className="pp-sys-q">
@@ -492,6 +595,7 @@ function Research() {
           </div>
           <div className="pp-sys-h is-in">입력</div>
           <div className="pp-sys-h is-mod">답을 만드는 모듈</div>
+          <span className="pp-down pp-sys-qdown" aria-hidden="true" />
           <div className="pp-sys-h is-out">실행</div>
           {r.lanes.map((lane, k) => {
             const n = projectNo(lane.module.project);
@@ -531,6 +635,7 @@ function Research() {
         {r.areas.map(area => (
           <li key={area.title}>
             <b>{area.title}</b>
+            <span className="pp-ref">{areaPage(area.slug)}쪽</span>
             <p>{area.text}</p>
           </li>
         ))}
@@ -550,10 +655,14 @@ function Engineering() {
           .filter(item => !shown.has(item.slug))
           .map(item => (
             <article className="pp-entry" key={item.slug}>
-              <aside className="pp-entry-meta">{item.meta}</aside>
+              <aside className="pp-entry-meta">
+                <T>{item.meta}</T>
+              </aside>
               <div>
                 <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <p>
+                  <T>{item.text}</T>
+                </p>
                 {item.steps.length > 0 && (
                   <p className="pp-steps">
                     {item.steps.map((step, i) => (
@@ -578,9 +687,17 @@ function Undergraduate() {
   return (
     <Sheet id="undergraduate" section={u.title}>
       <h1 className="pp-title">{u.title}</h1>
-      <p className="pp-lead">{u.lead}</p>
+      <p className="pp-lead">
+        <T>{u.lead}</T>
+      </p>
       <h2 className="pp-h2">수상</h2>
       <table className="pp-table pp-awards">
+        <colgroup>
+          <col style={{ width: "12%" }} />
+          <col style={{ width: "25%" }} />
+          <col style={{ width: "41%" }} />
+          <col style={{ width: "22%" }} />
+        </colgroup>
         <thead>
           <tr>
             <th>연월</th>
@@ -601,23 +718,44 @@ function Undergraduate() {
                 <b>{award.title}</b>
                 <small>{award.role}</small>
               </td>
-              <td className="pp-tech">{award.tech}</td>
+              <td className="pp-tech">
+                <T>{award.tech}</T>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
       <h2 className="pp-h2">그 밖의 프로젝트</h2>
-      <div className="pp-others">
-        {u.others
-          .filter(item => !shown.has(item.slug))
-          .map(item => (
-            <div key={item.title}>
-              <b>{item.title}</b>
-              <p>{item.text}</p>
-              <span className="pp-tech">{item.tech}</span>
-            </div>
-          ))}
-      </div>
+      <table className="pp-table pp-others">
+        <colgroup>
+          <col style={{ width: "12%" }} />
+          <col style={{ width: "66%" }} />
+          <col style={{ width: "22%" }} />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>연도</th>
+            <th>프로젝트와 내용</th>
+            <th>기술</th>
+          </tr>
+        </thead>
+        <tbody>
+          {u.others
+            .filter(item => !shown.has(item.slug))
+            .map(item => (
+              <tr key={item.title}>
+                <td className="pp-when">{item.when}</td>
+                <td>
+                  <b>{item.title}</b>
+                  <small>{item.text}</small>
+                </td>
+                <td className="pp-tech">
+                  <T>{item.tech}</T>
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
     </Sheet>
   );
 }
@@ -625,27 +763,59 @@ function Undergraduate() {
 function Records() {
   const src = useSource();
   const rec = src.print.records;
+  const items = useContext(ItemsContext);
+  const { pageOf } = usePages();
+  const papers = rec.papers.flatMap(item => {
+    const paper = publications(src).find(entry => entry.id === item.id);
+    return paper ? [{ ...item, paper }] : [];
+  });
+  /** 논문 내용이 인쇄본의 프로젝트 쪽에 있으면 그 쪽 번호 */
+  const pageFor = (slug: string) => {
+    const n = items.findIndex(item => item.slug === slug) + 1;
+    return n > 0 ? `${pad(pageOf(`project-${n}`))}쪽` : "";
+  };
+  const skillRows = Array.from({ length: Math.ceil(rec.skills.length / 2) }, (_, i) => rec.skills.slice(i * 2, i * 2 + 2));
   return (
     <Sheet id="records" section="논문, 경력, 학력, 기술" className="pp-records">
       <h1 className="pp-title">논문, 경력, 학력, 기술</h1>
       <h2 className="pp-h2">논문 (모두 제1저자)</h2>
-      <ol className="pp-papers">
-        {publications(src).map(paper => (
-          <li key={paper.degree}>
-            <b>{paper.degree}</b>
-            <span>
-              {plain(paper.school).replace(/, 제1저자$/, "")}, {paper.period}
-              {doiOf(paper.links) && `, DOI ${doiOf(paper.links)}`}
-            </span>
-          </li>
-        ))}
-        <li>
-          <b>{rec.thesis.title}</b>
-          <span>
-            {rec.thesis.venue}, {rec.thesis.status}
-          </span>
-        </li>
-      </ol>
+      <table className="pp-table pp-papers">
+        <tbody>
+          {papers.map(({ paper, kind, project }) => (
+            <tr key={paper.degree}>
+              <td className="pp-when">
+                {kind}
+                <small>{paper.period}</small>
+              </td>
+              <td>
+                <b>{paper.degree}</b>
+                <small>
+                  <T>{plain(paper.school).replace(/, 제1저자$/, "")}</T>
+                  {doiOf(paper.links) && (
+                    <>
+                      , <span className="pp-nw">DOI {doiOf(paper.links)}</span>
+                    </>
+                  )}
+                </small>
+              </td>
+              <td className="pp-ref">{pageFor(project)}</td>
+            </tr>
+          ))}
+          <tr>
+            <td className="pp-when">
+              {rec.thesis.kind}
+              <small>{rec.thesis.period}</small>
+            </td>
+            <td>
+              <b>{rec.thesis.title}</b>
+              <small>
+                <T>{rec.thesis.status}</T>
+              </small>
+            </td>
+            <td className="pp-ref" />
+          </tr>
+        </tbody>
+      </table>
       <div className="pp-two">
         <div>
           <h2 className="pp-h2">경력</h2>
@@ -653,7 +823,9 @@ function Records() {
             <tbody>
               {careers(src).map(row => (
                 <tr key={row.role + row.period}>
-                  <td className="pp-when">{row.period}</td>
+                  <td className="pp-when">
+                    <T>{row.period}</T>
+                  </td>
                   <td>
                     <b>{row.org}</b>
                     <small>{row.role}</small>
@@ -667,21 +839,28 @@ function Records() {
           <h2 className="pp-h2">학력과 어학</h2>
           <table className="pp-table pp-compact">
             <tbody>
-              {degrees(src).map(entry => (
-                <tr key={entry.degree}>
-                  <td className="pp-when">{entry.period.replace(" — ", " ~ ")}</td>
-                  <td>
-                    <b>
-                      {entry.school}, {entry.degree}
-                    </b>
-                    <small>
-                      {[entry.note.match(/[^,.]*복수전공/)?.[0].trim(), ...entry.bullets.filter(b => b.startsWith("학점"))]
-                        .filter(Boolean)
-                        .join(", ")}
-                    </small>
-                  </td>
-                </tr>
-              ))}
+              {degrees(src).map(entry => {
+                const expected = /졸업 예정/.test(entry.period);
+                return (
+                  <tr key={entry.degree}>
+                    <td className="pp-when">
+                      <T>{entry.period.replace(" — ", " ~ ").replace(/\s*졸업 예정/, "")}</T>
+                    </td>
+                    <td>
+                      <b>
+                        {entry.school} {entry.degree}
+                      </b>
+                      <small>
+                        <T>
+                          {[expected ? "졸업 예정" : "", entry.note.match(/[^,.]*복수전공/)?.[0].trim(), ...entry.bullets.filter(b => b.startsWith("학점"))]
+                            .filter(Boolean)
+                            .join(", ")}
+                        </T>
+                      </small>
+                    </td>
+                  </tr>
+                );
+              })}
               <tr>
                 <td className="pp-when">어학</td>
                 <td>
@@ -690,21 +869,28 @@ function Records() {
               </tr>
             </tbody>
           </table>
-          <h2 className="pp-h2">기술</h2>
-          <table className="pp-table pp-compact pp-skills">
-            <tbody>
-              {rec.skills.map(group => (
-                <tr key={group.label}>
-                  <td>
-                    <b>{group.label}</b>
-                  </td>
-                  <td className="pp-tech">{group.items.join(", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </div>
+      <h2 className="pp-h2">기술</h2>
+      <table className="pp-table pp-compact pp-skills">
+        <tbody>
+          {skillRows.map(row => (
+            <tr key={row.map(group => group.label).join()}>
+              {row.map(group => (
+                <Fragment key={group.label}>
+                  <td className="pp-skill-label">
+                    <b>{group.label}</b>
+                  </td>
+                  <td className="pp-tech">
+                    <T>{group.items.join(", ")}</T>
+                  </td>
+                </Fragment>
+              ))}
+              {row.length < 2 && <td colSpan={2} />}
+            </tr>
+          ))}
+        </tbody>
+      </table>
       {!src.blind && (
         <div className="pp-repos-wrap">
           <div>

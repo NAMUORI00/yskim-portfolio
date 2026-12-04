@@ -24,6 +24,13 @@ export interface ResultRow {
 export interface PrintProject {
   slug: string;
   title: string;
+  /** 차례에 쓰는 짧은 제목 */
+  tocTitle?: string;
+  /** 인쇄본 왼쪽 메타의 기간과 맡은 역할 (없으면 사이트 원문) */
+  period?: string;
+  role?: string;
+  /** 결과 표의 행이 모두 같은 비교 기준이면 그 기준을 표 제목으로 씁니다. */
+  resultsTitle?: string;
   status: string;
   summary: string;
   problem: string;
@@ -164,7 +171,7 @@ export function printItems(order?: string[], src: PrintSource = normalSource): P
     const curated = src.print.projects.find(p => p.slug === slug);
     if (curated)
       return [
-        { kind: "curated", slug, title: curated.title, project: curated },
+        { kind: "curated", slug, title: curated.tocTitle ?? curated.title, project: curated },
       ];
     const source = projectBySlug(slug, src);
     return source && source.status === "published"
