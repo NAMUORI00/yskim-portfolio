@@ -1,6 +1,7 @@
 import printData from "@content/print.json";
 import { portfolioContent } from "@/content";
-import type { EducationEntry, ProjectEntry } from "@/content/types";
+import type { EducationEntry, PortfolioContent, ProjectEntry } from "@/content/types";
+import { blindContent, blindDeep, blindText } from "./blind";
 
 export interface FlowNode {
   title: string;
@@ -51,6 +52,30 @@ export type PrintData = Omit<typeof printData, "projects"> & { projects: PrintPr
 
 export const print = printData as unknown as PrintData;
 
+/** 인쇄본이 읽는 자료. 블라인드 판은 개인 정보를 뺀 사본을 씁니다. */
+export interface PrintSource {
+  content: PortfolioContent;
+  print: PrintData;
+  blind: boolean;
+}
+
+export const normalSource: PrintSource = { content: portfolioContent, print, blind: false };
+
+let blindCache: PrintSource | null = null;
+export function blindSource(): PrintSource {
+  blindCache ??= { content: blindContent(portfolioContent), print: blindDeep(print), blind: true };
+  return blindCache;
+}
+
+export function printSource(blind: boolean): PrintSource {
+  return blind ? blindSource() : normalSource;
+}
+
+/** 제출 편집기에서 넘어온 소개 문구도 블라인드 판에서는 같은 규칙으로 가립니다. */
+export function sourceText(text: string, src: PrintSource = normalSource): string {
+  return src.blind ? blindText(text) : text;
+}
+
 /** 사이트 문구의 가운뎃점 구분을 인쇄본에서는 쉼표로 바꿉니다. */
 export function plain(text: string): string {
   return text.replace(/\s*·\s*/g, ", ");
@@ -69,21 +94,22 @@ export function sectionText(body: string, heading: string): string {
   return out.join(" ");
 }
 
-export function projectBySlug(slug: string): ProjectEntry | undefined {
-  return portfolioContent.projects.find(project => project.slug === slug);
+export function projectBySlug(slug: string, src: PrintSource = normalSource): ProjectEntry | undefined {
+  return src.content.projects.find(project => project.slug === slug);
 }
 
 /** 사이트에서 비공개로 둔 프로젝트는 인쇄본에도 저장소를 적지 않습니다. */
-export function repoUrl(project: PrintProject): string {
-  const source = projectBySlug(project.slug);
+export function repoUrl(project: PrintProject, src: PrintSource = normalSource): string {
+  if (src.blind) return "";
+  const source = projectBySlug(project.slug, src);
   if (source?.private) return "";
   return project.repo ?? source?.link ?? "";
 }
 
 /** 사이트 자기소개를 그대로 쓰되, print.json에서 인쇄본에서만 뺄 문장으로 정한 것은 덜어 냅니다. */
-export function aboutParagraphs(): string[] {
-  return portfolioContent.profile.summary
-    .map(paragraph => print.about.omitSentences.reduce((text, sentence) => text.replace(sentence, ""), paragraph).trim())
+export function aboutParagraphs(src: PrintSource = normalSource): string[] {
+  return src.content.profile.summary
+    .map(paragraph => src.print.about.omitSentences.reduce((text, sentence) => text.replace(sentence, ""), paragraph).trim())
     .filter(Boolean);
 }
 
@@ -91,12 +117,12 @@ export function shortUrl(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-const byType = (types: EducationEntry["type"][]) =>
-  portfolioContent.education.filter(
+const byType = (types: EducationEntry["type"][], src: PrintSource) =>
+  src.content.education.filter(
     entry => types.includes(entry.type) && entry.status === "published"
   );
 
-export const publications = () => byType(["publication"]);
+export const publications = (src: PrintSource = normalSource) => byType(["publication"], src);
 export interface CareerRow {
   period: string;
   org: string;
@@ -104,9 +130,9 @@ export interface CareerRow {
 }
 
 /** 경력 줄. 같은 역할의 단기 활동(코딩교육 보조강사)은 한 줄로 묶습니다. */
-export function careers(): CareerRow[] {
+export function careers(src: PrintSource = normalSource): CareerRow[] {
   const rows: CareerRow[] = [];
-  for (const entry of byType(["research", "work"])) {
+  for (const entry of byType(["research", "work"], src)) {
     const role = entry.degree.replace(/\s*\(단기\)$/, "");
     const same = rows.find(row => row.role === role && /보조강사/.test(role));
     if (same) {
@@ -122,25 +148,25 @@ export function careers(): CareerRow[] {
   }
   return rows;
 }
-export const degrees = () => byType(["education"]);
+export const degrees = (src: PrintSource = normalSource) => byType(["education"], src);
 
 /** 인쇄본의 프로젝트 쪽. print.json에 정리한 프로젝트는 그 문구로, 나머지는 사이트 원문으로 그립니다. */
 export type PrintItem =
   | { kind: "curated"; slug: string; title: string; project: PrintProject }
   | { kind: "generic"; slug: string; title: string; project: ProjectEntry };
 
-export function printItems(order?: string[]): PrintItem[] {
+export function printItems(order?: string[], src: PrintSource = normalSource): PrintItem[] {
   const slugs =
     order && order.length > 0
       ? Array.from(new Set(order))
-      : print.projects.map(p => p.slug);
+      : src.print.projects.map(p => p.slug);
   return slugs.flatMap((slug): PrintItem[] => {
-    const curated = print.projects.find(p => p.slug === slug);
+    const curated = src.print.projects.find(p => p.slug === slug);
     if (curated)
       return [
         { kind: "curated", slug, title: curated.title, project: curated },
       ];
-    const source = projectBySlug(slug);
+    const source = projectBySlug(slug, src);
     return source && source.status === "published"
       ? [{ kind: "generic", slug, title: source.name, project: source }]
       : [];
@@ -168,6 +194,8 @@ export const PRINT_HANDOFF_KEY = "namuori:print-handoff";
 export interface PrintHandoff {
   projects: string[];
   introduction: string;
+  /** 블라인드 채용용 판 (개인 정보를 뺀 판) */
+  blind?: boolean;
 }
 
 export function writeHandoff(handoff: PrintHandoff): void {
@@ -187,6 +215,7 @@ export function readHandoff(): PrintHandoff | null {
       projects: Array.isArray(data.projects) ? data.projects.map(String) : [],
       introduction:
         typeof data.introduction === "string" ? data.introduction : "",
+      blind: data.blind === true,
     };
   } catch {
     return null;
@@ -199,17 +228,24 @@ export interface Sheet {
 }
 
 /** 쪽 순서. 목차와 쪽 번호가 이 목록을 따릅니다. */
-export function sheets(items: PrintItem[] = printItems()): Sheet[] {
+export function sheets(items: PrintItem[] = printItems(), src: PrintSource = normalSource): Sheet[] {
   return [
     { id: "cover", title: "표지" },
     { id: "about", title: "자기소개와 이력" },
-    { id: "research", title: print.research.title },
+    { id: "research", title: src.print.research.title },
     ...items.map((item, index) => ({
       id: `project-${index + 1}`,
       title: item.title,
     })),
-    { id: "engineering", title: print.engineering.title },
-    { id: "undergraduate", title: print.undergraduate.title },
+    { id: "engineering", title: src.print.engineering.title },
+    { id: "undergraduate", title: src.print.undergraduate.title },
     { id: "records", title: "논문, 경력, 학력, 기술" },
   ];
+}
+
+/** 주소의 blind 값(1이면 블라인드, 0이면 일반)이 있으면 그것을, 없으면 편집기에서 넘어온 선택을 따릅니다. */
+export function isBlindRequest(search: string, handoff: PrintHandoff | null): boolean {
+  const value = new URLSearchParams(search).get("blind");
+  if (value !== null) return value === "1" || value === "true";
+  return handoff?.blind === true;
 }

@@ -1,16 +1,18 @@
-import { createContext, Fragment, useContext, useMemo, type ReactNode } from "react";
-import { Link } from "wouter";
-import { portfolioContent as content } from "@/content";
+import { createContext, Fragment, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { Link, useSearch } from "wouter";
 import type { ProjectEntry } from "@/content/types";
 import { projectBlocks, submissionIntroduction } from "@/submission/model";
 import { projectDiagram } from "@/submission/presentation";
+import { BLIND_NOTICE, BLIND_TITLE } from "./blind";
 import {
   aboutParagraphs,
   careers,
   degrees,
+  isBlindRequest,
+  normalSource,
   plain,
-  print,
   printItems,
+  printSource,
   projectBySlug,
   publications,
   readHandoff,
@@ -18,9 +20,11 @@ import {
   sectionText,
   sheets,
   shortUrl,
+  sourceText,
   type FlowRow,
   type PrintItem,
   type PrintProject,
+  type PrintSource,
   type Sheet as SheetInfo,
 } from "./printModel";
 import "./PrintPortfolio.css";
@@ -28,6 +32,9 @@ import "./PrintPortfolio.css";
 const SheetsContext = createContext<SheetInfo[]>(sheets());
 const IntroContext = createContext(submissionIntroduction);
 const ItemsContext = createContext<PrintItem[]>(printItems());
+/** 일반 판과 블라인드 판이 읽는 자료 */
+const SourceContext = createContext<PrintSource>(normalSource);
+const useSource = () => useContext(SourceContext);
 const pad = (n: number) => String(n).padStart(2, "0");
 const repoName = (url: string) => url.replace(/\/$/, "").split("/").pop() ?? url;
 /** 논문 링크 가운데 DOI 주소에서 DOI 번호만 꺼냅니다. */
@@ -41,20 +48,21 @@ function usePages() {
 
 function Sheet({ id, section, children, className = "" }: { id: string; section: string; children: ReactNode; className?: string }) {
   const { pageOf, total } = usePages();
+  const { content, blind } = useSource();
   const n = pageOf(id);
   const cover = id === "cover";
   return (
     <section className={`pp-sheet ${className}`} id={`pp-${id}`} aria-label={`${n}쪽 ${section}`}>
       {!cover && (
         <header className="pp-run">
-          <span>{content.profile.name} 포트폴리오</span>
+          <span>{blind ? "포트폴리오" : `${content.profile.name} 포트폴리오`}</span>
           <span>{section}</span>
         </header>
       )}
       <div className="pp-body">{children}</div>
       {!cover && (
         <footer className="pp-foot">
-          <span>{shortUrl(content.site.url)}</span>
+          <span>{blind ? "" : shortUrl(content.site.url)}</span>
           <span className="pp-num">
             {pad(n)} / {pad(total)}
           </span>
@@ -225,15 +233,16 @@ function Meta({ period, role, tags, repo, privateRepo }: { period?: string; role
 }
 
 function ProjectSheet({ project, index }: { project: PrintProject; index: number }) {
-  const source = projectBySlug(project.slug);
+  const src = useSource();
+  const source = projectBySlug(project.slug, src);
   const role = source ? sectionText(source.body, "맡은 역할") : "";
-  const repo = repoUrl(project);
+  const repo = repoUrl(project, src);
   const fig = index + 2;
   return (
     <Sheet id={`project-${index + 1}`} section={`프로젝트 ${index + 1}`}>
       <ProjectHead index={index} title={project.title} status={project.status} summary={project.summary} />
       <div className="pp-cols">
-        <Meta period={source?.period} role={role} tags={source?.tags ?? []} repo={repo} privateRepo={source?.private} />
+        <Meta period={source?.period} role={role} tags={source?.tags ?? []} repo={repo} privateRepo={!src.blind && source?.private} />
         <div className="pp-main">
           <h3>문제</h3>
           <p>{project.problem}</p>
@@ -358,6 +367,7 @@ function GenericProjectSheet({ project, index }: { project: ProjectEntry; index:
 }
 
 function Cover() {
+  const { content, print, blind } = useSource();
   const { profile } = content;
   const { list, pageOf } = usePages();
   const introduction = useContext(IntroContext);
@@ -367,8 +377,8 @@ function Cover() {
         <span>포트폴리오</span>
         <span>{print.edition}</span>
       </div>
-      <h1 className="pp-name">{profile.name}</h1>
-      <p className="pp-roman">{profile.romanizedName}</p>
+      <h1 className="pp-name">{blind ? BLIND_TITLE : profile.name}</h1>
+      {!blind && <p className="pp-roman">{profile.romanizedName}</p>}
       <p className="pp-role">{print.cover.role}</p>
       <p className="pp-aff">{print.cover.affiliation}</p>
       <p className="pp-cover-intro">{introduction || profile.summaryLead}</p>
@@ -396,37 +406,45 @@ function Cover() {
           ))}
         </ol>
       </div>
-      <div className="pp-cover-bottom">
-        <div>
-          <ul className="pp-contacts">
-            {profile.contacts.map(contact => (
-              <li key={contact.id}>{contact.label}</li>
-            ))}
-          </ul>
-          <p className="pp-cover-note">웹사이트 {shortUrl(content.site.url)}의 내용을 인쇄용으로 정리했습니다.</p>
+      {blind ? (
+        <div className="pp-cover-bottom">
+          <p className="pp-cover-note">{BLIND_NOTICE}</p>
         </div>
-        <div className="pp-qrs">
-          <figure>
-            <img src="/print/qr-site.svg" alt="namuori.net QR 코드" />
-            <figcaption>웹사이트</figcaption>
-          </figure>
-          <figure>
-            <img src="/print/qr-github.svg" alt="GitHub QR 코드" />
-            <figcaption>GitHub</figcaption>
-          </figure>
+      ) : (
+        <div className="pp-cover-bottom">
+          <div>
+            <ul className="pp-contacts">
+              {profile.contacts.map(contact => (
+                <li key={contact.id}>{contact.label}</li>
+              ))}
+            </ul>
+            <p className="pp-cover-note">웹사이트 {shortUrl(content.site.url)}의 내용을 인쇄용으로 정리했습니다.</p>
+          </div>
+          <div className="pp-qrs">
+            <figure>
+              <img src="/print/qr-site.svg" alt="namuori.net QR 코드" />
+              <figcaption>웹사이트</figcaption>
+            </figure>
+            <figure>
+              <img src="/print/qr-github.svg" alt="GitHub QR 코드" />
+              <figcaption>GitHub</figcaption>
+            </figure>
+          </div>
         </div>
-      </div>
+      )}
     </Sheet>
   );
 }
 
 function About() {
+  const src = useSource();
+  const { print } = src;
   return (
     <Sheet id="about" section="자기소개와 이력">
       <h1 className="pp-title">자기소개</h1>
       <div className="pp-about">
         <div className="pp-about-text">
-          {aboutParagraphs().map((paragraph, i) => (
+          {aboutParagraphs(src).map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
         </div>
@@ -459,7 +477,7 @@ function About() {
 }
 
 function Research() {
-  const r = print.research;
+  const r = useSource().print.research;
   const items = useContext(ItemsContext);
   const projectNo = (slug: string) => items.findIndex(item => item.slug === slug) + 1;
   return (
@@ -522,7 +540,7 @@ function Research() {
 }
 
 function Engineering() {
-  const e = print.engineering;
+  const e = useSource().print.engineering;
   const shown = new Set(useContext(ItemsContext).map(item => item.slug));
   return (
     <Sheet id="engineering" section={e.title}>
@@ -555,7 +573,7 @@ function Engineering() {
 }
 
 function Undergraduate() {
-  const u = print.undergraduate;
+  const u = useSource().print.undergraduate;
   const shown = new Set(useContext(ItemsContext).map(item => item.slug));
   return (
     <Sheet id="undergraduate" section={u.title}>
@@ -605,13 +623,14 @@ function Undergraduate() {
 }
 
 function Records() {
-  const rec = print.records;
+  const src = useSource();
+  const rec = src.print.records;
   return (
     <Sheet id="records" section="논문, 경력, 학력, 기술" className="pp-records">
       <h1 className="pp-title">논문, 경력, 학력, 기술</h1>
       <h2 className="pp-h2">논문 (모두 제1저자)</h2>
       <ol className="pp-papers">
-        {publications().map(paper => (
+        {publications(src).map(paper => (
           <li key={paper.degree}>
             <b>{paper.degree}</b>
             <span>
@@ -632,7 +651,7 @@ function Records() {
           <h2 className="pp-h2">경력</h2>
           <table className="pp-table pp-compact">
             <tbody>
-              {careers().map(row => (
+              {careers(src).map(row => (
                 <tr key={row.role + row.period}>
                   <td className="pp-when">{row.period}</td>
                   <td>
@@ -648,7 +667,7 @@ function Records() {
           <h2 className="pp-h2">학력과 어학</h2>
           <table className="pp-table pp-compact">
             <tbody>
-              {degrees().map(entry => (
+              {degrees(src).map(entry => (
                 <tr key={entry.degree}>
                   <td className="pp-when">{entry.period.replace(" — ", " ~ ")}</td>
                   <td>
@@ -686,48 +705,64 @@ function Records() {
           </table>
         </div>
       </div>
-      <div className="pp-repos-wrap">
-        <div>
-          <h2 className="pp-h2">공개 저장소 (github.com/NAMUORI00)</h2>
-          <ul className="pp-repos">
-            {rec.repos.map(repo => (
-              <li key={repo.name}>
-                <span className="pp-url">{repo.name}</span>
-                <span>{repo.text}</span>
-              </li>
-            ))}
-          </ul>
+      {!src.blind && (
+        <div className="pp-repos-wrap">
+          <div>
+            <h2 className="pp-h2">공개 저장소 (github.com/NAMUORI00)</h2>
+            <ul className="pp-repos">
+              {rec.repos.map(repo => (
+                <li key={repo.name}>
+                  <span className="pp-url">{repo.name}</span>
+                  <span>{repo.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="pp-qrs">
+            <figure>
+              <img src="/print/qr-github.svg" alt="GitHub QR 코드" />
+              <figcaption>GitHub</figcaption>
+            </figure>
+          </div>
         </div>
-        <div className="pp-qrs">
-          <figure>
-            <img src="/print/qr-github.svg" alt="GitHub QR 코드" />
-            <figcaption>GitHub</figcaption>
-          </figure>
-        </div>
-      </div>
+      )}
     </Sheet>
   );
 }
 
 export default function PrintPortfolio() {
   const handoff = useMemo(() => readHandoff(), []);
-  const items: PrintItem[] = useMemo(() => printItems(handoff?.projects), [handoff]);
-  const list = useMemo(() => sheets(items), [items]);
-  const introduction = handoff?.introduction ?? submissionIntroduction;
+  const search = useSearch();
+  const blind = isBlindRequest(search, handoff);
+  const src = printSource(blind);
+  const items: PrintItem[] = useMemo(() => printItems(handoff?.projects, src), [handoff, src]);
+  const list = useMemo(() => sheets(items, src), [items, src]);
+  const introduction = sourceText(handoff?.introduction ?? submissionIntroduction, src);
+  // 블라인드 판은 PDF 제목에도 이름을 쓰지 않습니다.
+  useEffect(() => {
+    if (!blind) return;
+    const previous = document.title;
+    document.title = BLIND_TITLE;
+    return () => {
+      document.title = previous;
+    };
+  }, [blind]);
   return (
+    <SourceContext.Provider value={src}>
     <SheetsContext.Provider value={list}>
       <IntroContext.Provider value={introduction}>
         <ItemsContext.Provider value={items}>
           <div className="pp-root">
             <div className="pp-toolbar">
               <div>
-                <b>디자인 포트폴리오 인쇄본</b>
+                <b>디자인 포트폴리오 인쇄본{blind ? ", 블라인드 판" : ""}</b>
                 <span>
                   A4 {list.length}쪽. {handoff ? "제출용 편집기에서 고른 프로젝트 순서와 소개 문구를 따릅니다." : "기본 구성입니다."} 인쇄
                   창에서 PDF로 저장, 여백 없음, 배경 그래픽 켬으로 저장하면 인터넷 없이도 볼 수 있습니다.
                 </span>
               </div>
               <div className="pp-toolbar-actions">
+                <Link href={blind ? "/print?blind=0" : "/print?blind=1"}>{blind ? "일반 판으로 보기" : "블라인드 판으로 보기"}</Link>
                 <Link href="/insights">제출용 편집기에서 구성 바꾸기</Link>
                 <Link href="/">사이트로 돌아가기</Link>
                 <button type="button" onClick={() => window.print()}>
@@ -754,5 +789,6 @@ export default function PrintPortfolio() {
         </ItemsContext.Provider>
       </IntroContext.Provider>
     </SheetsContext.Provider>
+    </SourceContext.Provider>
   );
 }
