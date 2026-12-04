@@ -30,6 +30,9 @@ const IntroContext = createContext(submissionIntroduction);
 const ItemsContext = createContext<PrintItem[]>(printItems());
 const pad = (n: number) => String(n).padStart(2, "0");
 const repoName = (url: string) => url.replace(/\/$/, "").split("/").pop() ?? url;
+/** 논문 링크 가운데 DOI 주소에서 DOI 번호만 꺼냅니다. */
+const doiOf = (links: { href: string }[]) =>
+  links.find(link => /^https:\/\/doi\.org\//.test(link.href))?.href.replace(/^https:\/\/doi\.org\//, "") ?? "";
 
 function usePages() {
   const list = useContext(SheetsContext);
@@ -126,7 +129,7 @@ function Example({ example }: { example: NonNullable<PrintProject["figure"]["exa
         <tr>
           <th>센서</th>
           <th>전체 재생성</th>
-          <th>선택적 수정</th>
+          <th>부분 갱신</th>
         </tr>
       </thead>
       <tbody>
@@ -143,7 +146,7 @@ function Example({ example }: { example: NonNullable<PrintProject["figure"]["exa
         })}
       </tbody>
       <caption>
-        예시. {example.changed} 값이 바뀐 경우. 굵게 표시한 문장이 다시 쓴 문장이고, 선택적 수정은 {example.changed} 문장만 다시 씁니다.
+        예시. {example.changed} 값이 바뀐 경우. 굵게 표시한 문장이 다시 쓴 문장이고, 부분 갱신은 {example.changed} 문장만 다시 씁니다.
       </caption>
     </table>
   );
@@ -613,6 +616,7 @@ function Records() {
             <b>{paper.degree}</b>
             <span>
               {plain(paper.school).replace(/, 제1저자$/, "")}, {paper.period}
+              {doiOf(paper.links) && `, DOI ${doiOf(paper.links)}`}
             </span>
           </li>
         ))}
