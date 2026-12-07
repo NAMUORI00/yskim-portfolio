@@ -35,3 +35,21 @@ GitHub 공개 스타 목록의 최근 6개를 매일 07:23 KST에 갱신합니�
 ## 이전 Notion 연동
 
 2026-10-01부터 Notion 자동 동기화와 미디어 프록시를 제거했습니다. 기존 포트폴리오 관리 페이지는 전체 백업 후 휴지통으로 이동했으며, 블로그용 Notion 페이지는 유지합니다. `content/`는 캐시가 아닌 정식 원본이며 자동 가져오기로 덮어쓰지 않습니다. 이전에 내려받은 정적 이미지도 Git에서 계속 관리합니다. [전환 기록](notion-cms.md)
+
+## 포트폴리오 보기와 편집 화면
+
+`/portfolio`는 PDF 포트폴리오(`/print`)와 같은 원본인 `content/print.json`을 웹에서 읽는 화면입니다. 구조도의 상자를 누르면 나오는 설명은 상자마다 `note`에 적습니다. 영어 화면의 문장은 한국어 문장을 열쇠로 쓰는 사전 `content/i18n/print.en.json`에서 가져오며, 한국어 문장을 고치면 그 문장만 한국어로 나옵니다.
+
+`pnpm dev`를 실행하고 `http://localhost:3000/admin`을 열면 `content/`의 파일을 폼으로 고칠 수 있습니다. 저장은 이 컴퓨터에서 실행한 개발 서버에서만 되고, 배포판의 `/admin`은 안내만 보여 줍니다. 저장한 뒤에는 Git diff로 확인하고 커밋합니다.
+
+| 탭 | 하는 일 | 저장하는 파일 |
+|---|---|---|
+| 기술 | 기술 추가와 삭제, 묶음과 순서, 근거 문장 추가, PDF 기술 표 | `content/knowledge/catalog.json`, `content/skills.json`, `content/print.json`, 근거를 다는 글(`content/projects/*.mdx`, `content/research/*.mdx`, `content/education.json`, `content/knowledge/supplemental.json`) |
+| 포트폴리오와 PDF | 표지, 소개, 연구 개요, 대표 프로젝트, 논문과 기록 | `content/print.json` |
+| 프로필과 이력 | 프로필, 논문과 학력과 경력, 표시 순서 | `content/profile.json`, `content/education.json`, `content/order.json` |
+| 번역 점검 | 영어가 없는 문장과 원문이 바뀐 항목 확인 | `content/i18n/print.en.json`, `content/i18n/source-revisions.json` |
+| 원본 편집 | 파일의 글을 그대로 수정, 새 프로젝트 글 만들기 | 고른 파일, 새 글은 `content/projects/<slug>.mdx`와 `content/order.json` |
+
+사이트 기술 스택에는 근거 문장이 있는 기술만 나옵니다. 기술을 추가할 때는 프로젝트, 연구 관심, 이력의 글에서 그 기술을 쓴 문장을 근거로 고르고, 문장이 아직 없으면 원본 편집에서 글에 먼저 적거나 기술 목록에만 올립니다. 빌드와 같은 검사(콘텐츠 형식, 지식 근거, PDF 참조)를 통과해야 저장됩니다. 파일 삭제는 편집 화면에서 하지 않고 Git으로 합니다.
+
+PDF 포트폴리오에 나오는 글을 고치면 `pnpm vitest run -u src/print/PrintPortfolio.regression.test.tsx`로 인쇄본 회귀 스냅숏을 갱신합니다. 대표 프로젝트 수를 바꾸면 쪽수가 달라지므로 `client/src/print/PrintPortfolio.test.tsx`의 쪽수도 함께 고칩니다.
