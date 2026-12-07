@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import { contentAdminPlugin } from "./server/contentAdminPlugin";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -210,6 +211,8 @@ const plugins = [
   process.env.NODE_ENV === "production" ? null : vitePluginManusRuntime(),
   vitePluginManusDebugCollector(),
   vitePluginStorageProxy(),
+  // 로컬 개발 서버에서만 켜지는 콘텐츠 편집 API (/admin). 빌드에는 들어가지 않습니다.
+  contentAdminPlugin(PROJECT_ROOT),
 ].filter((plugin): plugin is Plugin => Boolean(plugin));
 
 export default defineConfig({

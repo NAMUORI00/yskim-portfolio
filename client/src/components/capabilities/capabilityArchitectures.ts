@@ -591,16 +591,16 @@ export const ARCHITECTURES: Record<string, ProjectArchitecture> = {
 
   "gpu-server-portal": {
     slug: "gpu-server-portal",
-    purpose: t("공용 GPU 서버를 연구원별 작업 공간으로 나눠 쓰고 관리 대시보드 Orvia로 관리하는 체계", "Sharing one GPU server as per-researcher workspaces managed with the Orvia dashboard"),
+    purpose: t("공용 GPU 서버를 연구원별 작업 공간으로 나눠 쓰고 관리 대시보드로 관리하는 체계", "Sharing one GPU server as per-researcher workspaces managed with a dashboard"),
     scope: "overview",
-    note: t("공개 저장소 NAMUORI00/orvia와 이력 기록을 바탕으로 적은 개요입니다.", "An overview based on the public repository NAMUORI00/orvia and the career record."),
+    note: t("공개 저장소와 이력 기록을 바탕으로 적은 개요입니다.", "An overview based on the public repository and the career record."),
     diagrams: [
       {
         lanes: ["server", "tool", "user"],
         nodes: [
           { id: "shared", lane: "server", label: t("3개 연구실 공용 DGX H200", "DGX H200 shared by three labs"), box: t("공용 DGX H200", "Shared DGX H200"), detail: t("3개 연구실이 함께 쓰는 GPU 서버입니다.", "The GPU server shared by three labs.") },
           { id: "split", lane: "tool", label: t("연구원별 작업 공간 분할", "Per-researcher workspaces"), box: t("작업 공간 분할", "Workspaces"), detail: t("서버를 연구원마다 작업 공간으로 나눕니다.", "The server is divided into a workspace for each researcher.") },
-          { id: "portal", lane: "user", label: t("관리 대시보드 Orvia와 두 언어 안내서", "Orvia dashboard and bilingual guides"), box: t("Orvia", "Orvia"), detail: t("연구원들이 관리 대시보드 Orvia와 한국어, 영어 접속 안내서에 따라 같은 절차로 서버를 씁니다.", "Researchers use the server through the Orvia dashboard and Korean and English access guides, following the same procedure.") },
+          { id: "portal", lane: "user", label: t("관리 대시보드와 두 언어 안내서", "Management dashboard and bilingual guides"), box: t("관리 대시보드", "Dashboard"), detail: t("연구원들이 관리 대시보드와 한국어, 영어 접속 안내서에 따라 같은 절차로 서버를 씁니다.", "Researchers use the server through the management dashboard and Korean and English access guides, following the same procedure.") },
         ],
         edges: [t("공용 서버", "shared server"), t("나눈 작업 공간", "divided workspaces")],
       },

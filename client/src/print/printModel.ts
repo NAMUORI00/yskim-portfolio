@@ -7,6 +7,8 @@ export interface FlowNode {
   title: string;
   sub?: string;
   highlight?: boolean;
+  /** 포트폴리오 보기(/portfolio)에서 상자를 누르면 나오는 단계 설명. 인쇄본에는 싣지 않습니다. */
+  note?: string;
 }
 
 export interface FlowRow {
@@ -19,6 +21,19 @@ export interface ResultRow {
   baseline: string;
   before?: string;
   after: string;
+}
+
+export interface FlowFigure {
+  caption: string;
+  rows: FlowRow[];
+  boundary?: string;
+  /** 흐름 중간 상자에서 아래로 빠지는 우회 경로 */
+  fallback?: { row: number; node: number; title: string; text: string };
+  /** 흐름 끝에서 갈라지는 결과 (note는 포트폴리오 보기의 단계 설명) */
+  outcomes?: { title: string; text: string; note?: string }[];
+  outcomeLabel?: string;
+  /** 문장 단위 수정 예시 */
+  example?: { changed: string; sentences: { sensor: string; before: string; after?: string }[] };
 }
 
 export interface PrintProject {
@@ -35,18 +50,7 @@ export interface PrintProject {
   summary: string;
   problem: string;
   approach: string;
-  figure: {
-    caption: string;
-    rows: FlowRow[];
-    boundary?: string;
-    /** 흐름 중간 상자에서 아래로 빠지는 우회 경로 */
-    fallback?: { row: number; node: number; title: string; text: string };
-    /** 흐름 끝에서 갈라지는 결과 */
-    outcomes?: { title: string; text: string }[];
-    outcomeLabel?: string;
-    /** 문장 단위 수정 예시 */
-    example?: { changed: string; sentences: { sensor: string; before: string; after?: string }[] };
-  };
+  figure: FlowFigure;
   results: ResultRow[];
   scope?: string;
   paper?: string;
@@ -55,7 +59,21 @@ export interface PrintProject {
   checks?: { title: string; env: string; text: string }[];
 }
 
-export type PrintData = Omit<typeof printData, "projects"> & { projects: PrintProject[] };
+/** 연구 밖에서 만든 서비스와 도구 한 건 */
+export interface EngineeringItem {
+  slug: string;
+  title: string;
+  meta: string;
+  text: string;
+  steps: string[];
+  /** 포트폴리오 보기에서만 그리는 구조도. 인쇄본은 쓰지 않습니다. */
+  figure?: FlowFigure;
+}
+
+export type PrintData = Omit<typeof printData, "projects" | "engineering"> & {
+  projects: PrintProject[];
+  engineering: { title: string; items: EngineeringItem[] };
+};
 
 export const print = printData as unknown as PrintData;
 

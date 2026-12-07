@@ -150,14 +150,40 @@ function moduleSources(modules: Record<string, string>): string[] {
     .map(([, source]) => source);
 }
 
-const baseContent = validatePortfolioContent({
+/** content/ 폴더의 원본 묶음. JSON은 파싱한 값, 연구와 프로젝트는 mdx 원문입니다. */
+export interface RawContent {
+  site: unknown;
+  profile: unknown;
+  education: unknown;
+  skills: unknown;
+  starred: unknown;
+  order: { research: string[]; projects: string[] };
+  research: string[];
+  projects: string[];
+}
+
+/** 원본 묶음을 검사해 사이트 콘텐츠로 만듭니다. 편집 화면(/admin)이 저장 전 초안에도 같은 검사를 씁니다. */
+export function buildBaseContent(raw: RawContent) {
+  return validatePortfolioContent({
+    site: raw.site,
+    profile: raw.profile,
+    education: raw.education,
+    research: orderedBySlug(raw.research.map(parseResearch), raw.order.research),
+    projects: orderedBySlug(raw.projects.map(parseProject), raw.order.projects),
+    skills: raw.skills,
+    starred: raw.starred,
+  });
+}
+
+const baseContent = buildBaseContent({
   site,
   profile,
   education,
-  research: orderedBySlug(moduleSources(researchModules).map(parseResearch), order.research),
-  projects: orderedBySlug(moduleSources(projectModules).map(parseProject), order.projects),
   skills,
   starred,
+  order,
+  research: moduleSources(researchModules),
+  projects: moduleSources(projectModules),
 });
 
 export const portfolioContent = { ...baseContent, skills: knowledgeSkills(baseContent) };
