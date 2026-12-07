@@ -266,11 +266,14 @@ function AddTech({ draft, reference, check, layout, printGroups, setDraft }: Pic
                 {candidates.length === 0 ? (
                   <span className="ad-warn">이 출처의 글에 "{label}" 이(가) 없습니다. 원본 편집에서 글에 먼저 적거나, 다른 출처를 고르세요. 이름이 들어 있지 않은 문장을 근거로 쓰려면 아래 칸에 직접 적습니다.</span>
                 ) : (
-                  candidates.map(line => (
-                    <button type="button" key={line} title={line} onClick={() => setQuote(line)}>
-                      {line}
-                    </button>
-                  ))
+                  <>
+                    <small>이 출처의 글에서 찾은 문장입니다. 누르면 아래 칸에 들어갑니다.</small>
+                    {candidates.map(line => (
+                      <button type="button" key={line} title={line} aria-pressed={quote === line} onClick={() => setQuote(line)}>
+                        {line}
+                      </button>
+                    ))}
+                  </>
                 )}
               </div>
             )}
