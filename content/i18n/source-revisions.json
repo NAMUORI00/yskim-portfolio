@@ -19,14 +19,14 @@
   "research:rag": "6056dd29",
   "research:video-qa": "cd27e922",
   "research:sensor-operations": "e5ae4692",
-  "research:edge-llm": "66b5f6ff",
+  "research:edge-llm": "43b05760",
   "research:audio-voice": "e7cce82",
   "research:agentic-workflow": "69cc8289",
   "paper:kci": "1b2cb953",
   "paper:kiit": "303b332a",
   "paper:ieee": "12027757",
   "paper:kiit-autumn": "c81dd7f1",
-  "work:ml-lab": "e744b95e",
+  "work:ml-lab": "8547c413",
   "work:tilon-backend": "b006025c",
   "work:kakao": "b9d300ed",
   "work:tilon-frontend": "60a3ef28",
@@ -38,5 +38,5 @@
   "project:llm-selective-revision": "d407f1ba",
   "project:ondevice-medical-qa": "538d7e8b",
   "project:doremi-sketch": "5b8d5feb",
-  "project:gpu-server-portal": "6de38f0c"
+  "project:gpu-server-portal": "d1a0e043"
 }

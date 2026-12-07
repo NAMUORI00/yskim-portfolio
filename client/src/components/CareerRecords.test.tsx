@@ -71,7 +71,7 @@ describe("CareerRecords (홈 논문·연구·경력)", () => {
     expect(research).toContain("연구 경험");
     expect(research).toContain("연구실 연구 참여");
     expect(research).toContain("석사과정 학생참여연구원");
-    expect(research).toContain("DGX H200 GPU 서버 운영과 관리 대시보드 Orvia 개발");
+    expect(research).toContain("DGX H200 GPU 서버 운영과 관리 대시보드 개발");
     expect(employment).not.toContain("학생연구원");
     expect(employment).not.toContain("머신러닝연구실");
 

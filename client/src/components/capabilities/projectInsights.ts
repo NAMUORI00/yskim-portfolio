@@ -826,8 +826,8 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
   "gpu-server-portal": {
     slug: "gpu-server-portal",
     enables: t(
-      "여러 연구실이 GPU 서버 한 대를 연구원별 작업 공간으로 나눠 같은 절차로 쓰고, 관리 대시보드 Orvia로 계정과 자원을 관리합니다.",
-      "Lets several labs share one GPU server as per-researcher workspaces, following the same procedure, with accounts and resources managed in the Orvia dashboard.",
+      "여러 연구실이 GPU 서버 한 대를 연구원별 작업 공간으로 나눠 같은 절차로 쓰고, 관리 대시보드로 계정과 자원을 관리합니다.",
+      "Lets several labs share one GPU server as per-researcher workspaces, following the same procedure, with accounts and resources managed in a dashboard.",
     ),
     status: [{ kind: "implemented", text: t("3개 연구실 사용 중", "In use by three labs") }],
     modules: [
@@ -836,7 +836,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
         role: t("공용 DGX H200 서버를 연구원별 작업 공간으로 나누는 규칙", "Rules for dividing the shared DGX H200 server into per-researcher workspaces"),
       },
       {
-        name: t("관리 대시보드 Orvia", "Orvia management dashboard"),
+        name: t("관리 대시보드", "Management dashboard"),
         role: t("계정 컨테이너, GPU 재배정, CPU와 메모리 제한, 백업을 허용 목록 확인과 확인 단계를 거쳐 처리", "Handles account containers, GPU reassignment, CPU and memory limits and backups after allowlist checks and a confirmation step"),
       },
       {
@@ -854,7 +854,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
         },
         after: {
           title: t("연구원별 작업 공간", "Per-researcher workspaces"),
-          text: t("연구원마다 나눈 작업 공간을 관리 대시보드 Orvia와 두 언어 안내서에 따라 같은 절차로 씁니다.", "Each researcher uses a divided workspace through the Orvia dashboard and bilingual guides, following the same procedure."),
+          text: t("연구원마다 나눈 작업 공간을 관리 대시보드와 두 언어 안내서에 따라 같은 절차로 씁니다.", "Each researcher uses a divided workspace through the management dashboard and bilingual guides, following the same procedure."),
         },
       },
     ],
