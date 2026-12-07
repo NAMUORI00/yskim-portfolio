@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import printData from "@content/print.json";
 import { portfolioContent } from "@/content";
+import { sheets } from "./printModel";
 import { checkPrint, printSchema, printSheetCount } from "./printSchema";
 
 describe("print.json schema", () => {
-  it("accepts the current file and keeps the print edition at ten sheets", () => {
+  it("accepts the current file and counts the sheets the print edition lays out", () => {
     expect(checkPrint(printData, portfolioContent)).toEqual([]);
-    expect(printSheetCount(printSchema.parse(printData))).toBe(10);
+    expect(printSheetCount(printSchema.parse(printData))).toBe(sheets().length);
   });
 
   it("gives every diagram box of the portfolio view a step note", () => {

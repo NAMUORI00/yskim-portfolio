@@ -5,6 +5,7 @@
  */
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { printSheetCount } from "@/print/printSchema";
 import { readContentSnapshot } from "../../../server/contentAdminPlugin";
 import { readKnowledgeLine, replaceKnowledgeLine, serializeJson, usesCrlf } from "./contentFiles";
 import { changedPaths, checkDraft, knowledgeMessage, mdxPaths, PATHS, translationReport, type Files } from "./draft";
@@ -92,7 +93,7 @@ describe.each(CHECKOUTS)("content with %s", (_label, original, reference) => {
   }
 
   describe("draft check", () => {
-    it("passes the content, with the print edition at ten sheets", () => {
+    it("passes the content", () => {
       expect(baseline.errors).toEqual([]);
       expect(baseline.notes).toEqual([]);
       expect(baseline.content).not.toBeNull();
@@ -105,6 +106,17 @@ describe.each(CHECKOUTS)("content with %s", (_label, original, reference) => {
       expect(checkDraft({ ...original, [PATHS.order]: '{"projects":[]}\n' }, reference).errors.join("\n")).toContain(`${PATHS.order} research`);
       const { [PATHS.catalog]: _catalog, ...withoutCatalog } = original;
       expect(checkDraft(withoutCatalog, reference).errors).toContain(`${PATHS.catalog}: 파일이 없습니다`);
+    });
+
+    it("tells when a change moves the page count of the PDF portfolio", () => {
+      const print = JSON.parse(original[PATHS.print]) as { projects: unknown[] };
+      const sheets = printSheetCount(baseline.print!);
+      print.projects.pop();
+      const fewer = { ...original, [PATHS.print]: serializeJson(print, original[PATHS.print]) };
+      expect(checkDraft(fewer, reference, original).notes.join("\n")).toContain(`${sheets}쪽에서 ${sheets - 1}쪽으로`);
+      // 쪽수가 그대로면 알리지 않고, 저장된 글을 주지 않으면 비교하지 않습니다.
+      expect(checkDraft(original, reference, original).notes).toEqual([]);
+      expect(checkDraft(fewer, reference).notes).toEqual([]);
     });
 
     it("reports a project whose slug does not match its file name", () => {

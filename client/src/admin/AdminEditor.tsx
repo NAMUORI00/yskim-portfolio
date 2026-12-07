@@ -86,7 +86,7 @@ export default function AdminEditor({ store = localDevStore }: { store?: Content
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const check = useMemo<DraftCheck | null>(() => (loaded && checked ? checkDraft(checked, loaded.reference) : null), [loaded, checked]);
+  const check = useMemo<DraftCheck | null>(() => (loaded && checked ? checkDraft(checked, loaded.reference, loaded.original) : null), [loaded, checked]);
   const pending = checked !== draft;
   const changed = useMemo(() => (loaded ? changedPaths(loaded.original, draft) : []), [loaded, draft]);
 

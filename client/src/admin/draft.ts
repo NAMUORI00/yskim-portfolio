@@ -106,8 +106,21 @@ export function mdxPaths(files: Files, kind: "projects" | "research"): string[] 
     .sort();
 }
 
-/** 초안 글 전체를 검사합니다. reference 는 근거 문장을 찾을 때 읽는 저장소 파일입니다. */
-export function checkDraft(files: Files, reference: Files = {}): DraftCheck {
+/** print.json 으로 만들 PDF 포트폴리오의 쪽수. 읽을 수 없으면 null. */
+function printSheets(files: Files): number | null {
+  try {
+    const parsed = printSchema.safeParse(JSON.parse(files[PATHS.print]));
+    return parsed.success ? printSheetCount(parsed.data) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 초안 글 전체를 검사합니다. reference 는 근거 문장을 찾을 때 읽는 저장소 파일입니다.
+ * saved(저장되어 있는 글)를 주면 초안이 PDF 포트폴리오의 쪽수를 바꾸는지도 알려 줍니다.
+ */
+export function checkDraft(files: Files, reference: Files = {}, saved?: Files): DraftCheck {
   const errors: string[] = [];
   const notes: string[] = [];
   const failed: DraftCheck = { errors, notes, content: null, sources: null, print: null };
@@ -201,9 +214,13 @@ export function checkDraft(files: Files, reference: Files = {}): DraftCheck {
   errors.push(...checkPrint(printValue, shown));
   const parsedPrint = printSchema.safeParse(printValue);
   const print = parsedPrint.success ? parsedPrint.data : null;
-  if (print) {
+  if (print && saved) {
     const sheets = printSheetCount(print);
-    if (sheets !== 10) notes.push(`PDF 포트폴리오가 ${sheets}쪽이 됩니다 (대표 프로젝트 ${print.projects.length}건). 지금 기준은 10쪽입니다.`);
+    const before = printSheets(saved);
+    if (before !== null && before !== sheets)
+      notes.push(
+        `PDF 포트폴리오가 ${before}쪽에서 ${sheets}쪽으로 바뀝니다 (대표 프로젝트 ${print.projects.length}건). 인쇄본 테스트가 확인하는 쪽수(client/src/print/PrintPortfolio.test.tsx)도 함께 고쳐야 합니다.`
+      );
   }
   return { errors, notes, content: shown, sources, print };
 }
