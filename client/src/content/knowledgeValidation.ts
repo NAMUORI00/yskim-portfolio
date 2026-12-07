@@ -1,9 +1,10 @@
 import type { PortfolioContent } from './types';
-import { knowledgeCatalog, knowledgeRecords } from './knowledge';
+import { bundledKnowledge, knowledgeRecords, type KnowledgeSources } from './knowledge';
 import { RELATIONS } from './knowledgeTypes';
 
-export function validateKnowledge(content: PortfolioContent, read: (path:string)=>string): string[] {
+export function validateKnowledge(content: PortfolioContent, read: (path:string)=>string, sources: KnowledgeSources = bundledKnowledge): string[] {
  const errors:string[]=[];
+ const knowledgeCatalog=sources.catalog;
  const nodes=new Map(knowledgeCatalog.nodes.map(n=>[n.id,n]));
  if(nodes.size!==knowledgeCatalog.nodes.length) errors.push('Duplicate knowledge id');
  const names=new Set<string>();
@@ -12,7 +13,7 @@ export function validateKnowledge(content: PortfolioContent, read: (path:string)
   const name=(n.stack??n.label.ko).trim().toLowerCase();
   if(names.has(name)) errors.push(`Duplicate canonical name: ${name}`); names.add(name);
  }
- const records=knowledgeRecords(content,false);
+ const records=knowledgeRecords(content,false,sources);
  const timelineIds=content.education.flatMap(e=>e.id?[e.id]:[]);
  if(new Set(timelineIds).size!==timelineIds.length) errors.push('Duplicate timeline id');
  const textFor=(id:string):string=> {

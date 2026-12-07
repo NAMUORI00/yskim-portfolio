@@ -20,6 +20,8 @@ const SubmissionStudio = lazy(() => import("./pages/SubmissionStudio"));
 const PrintPortfolio = lazy(() => import("./print/PrintPortfolio"));
 // 포트폴리오 보기 — 인쇄본과 같은 콘텐츠를 웹에서 한 화면으로 읽습니다.
 const PortfolioView = lazy(() => import("./portfolio/PortfolioView"));
+// 콘텐츠 편집 화면 — 저장은 로컬 개발 서버(pnpm dev)에서만 됩니다.
+const Admin = lazy(() => import("./pages/Admin"));
 
 function Router() {
   return (
@@ -28,6 +30,7 @@ function Router() {
       <Route path="/insights"><Suspense fallback={<p>제출 문서를 불러오는 중…</p>}><SubmissionStudio /></Suspense></Route>
       <Route path="/print"><Suspense fallback={<p>인쇄용 포트폴리오를 불러오는 중…</p>}><PrintPortfolio /></Suspense></Route>
       <Route path="/portfolio"><Suspense fallback={<p>포트폴리오를 불러오는 중…</p>}><PortfolioView /></Suspense></Route>
+      <Route path="/admin"><Suspense fallback={<p>편집 화면을 불러오는 중…</p>}><Admin /></Suspense></Route>
       <Route path={"/cv"} component={CV} />
       <Route path={"/projects/:slug"} component={ProjectDetail} />
       <Route path={"/research/:slug"} component={ResearchDetail} />
