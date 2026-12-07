@@ -18,6 +18,8 @@ const KnowledgeGraph3DPreview = lazy(() => import("./pages/KnowledgeGraph3DPrevi
 const SubmissionStudio = lazy(() => import("./pages/SubmissionStudio"));
 // A4 인쇄용 포트폴리오 — 이 주소를 열 때만 불러옵니다.
 const PrintPortfolio = lazy(() => import("./print/PrintPortfolio"));
+// 포트폴리오 보기 — 인쇄본과 같은 콘텐츠를 웹에서 한 화면으로 읽습니다.
+const PortfolioView = lazy(() => import("./portfolio/PortfolioView"));
 
 function Router() {
   return (
@@ -25,6 +27,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path="/insights"><Suspense fallback={<p>제출 문서를 불러오는 중…</p>}><SubmissionStudio /></Suspense></Route>
       <Route path="/print"><Suspense fallback={<p>인쇄용 포트폴리오를 불러오는 중…</p>}><PrintPortfolio /></Suspense></Route>
+      <Route path="/portfolio"><Suspense fallback={<p>포트폴리오를 불러오는 중…</p>}><PortfolioView /></Suspense></Route>
       <Route path={"/cv"} component={CV} />
       <Route path={"/projects/:slug"} component={ProjectDetail} />
       <Route path={"/research/:slug"} component={ResearchDetail} />

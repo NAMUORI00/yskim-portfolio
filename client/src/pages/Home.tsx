@@ -568,6 +568,14 @@ export function HomeView({ renderKnowledgeGraph }: { renderKnowledgeGraph?: (slo
     setMobileMenuOpen(false);
   }, []);
 
+  // 다른 화면에서 /#projects 처럼 절을 가리켜 들어오면 그 절로 옮깁니다.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!/^[a-z][a-z0-9-]*$/.test(id)) return;
+    const frame = requestAnimationFrame(() => scrollTo(id));
+    return () => cancelAnimationFrame(frame);
+  }, [scrollTo]);
+
   return (
     <div
       style={{
@@ -674,6 +682,7 @@ export function HomeView({ renderKnowledgeGraph }: { renderKnowledgeGraph?: (slo
               marginBottom: "0.65rem",
             }}
           >
+            <a href="/portfolio" style={{ display: "block", color: T.green, fontSize: "0.8rem", marginBottom: "6px" }}>{locale === "en" ? "Portfolio view →" : "포트폴리오 보기 →"}</a>
             <a href="/insights" style={{ display: "block", color: T.green, fontSize: "0.8rem", marginBottom: "16px" }}>{locale === "en" ? "Submission PDFs →" : "인사이트 · 제출 문서 →"}</a>
             {label("contact", "CONTACT")}
           </div>
@@ -837,6 +846,7 @@ export function HomeView({ renderKnowledgeGraph }: { renderKnowledgeGraph?: (slo
             letterSpacing: "0.08em",
             marginBottom: "0.75rem",
           }}>
+            <a href="/portfolio" style={{ display: "block", color: T.green, fontSize: "0.8rem", marginBottom: "6px" }}>{locale === "en" ? "Portfolio view →" : "포트폴리오 보기 →"}</a>
             <a href="/insights" style={{ display: "block", color: T.green, fontSize: "0.8rem", marginBottom: "16px" }}>{locale === "en" ? "Submission PDFs →" : "인사이트 · 제출 문서 →"}</a>
             {label("contact", "CONTACT")}
           </div>
