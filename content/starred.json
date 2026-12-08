@@ -1,38 +1,38 @@
 [
   {
+    "name": "Minglink/dsh-jailbreak-workflow",
+    "href": "https://github.com/Minglink/dsh-jailbreak-workflow",
+    "stars": "2.4K",
+    "desc": "可视化破甲制作工作流---Visual soft-workflow plugin for DeepSeek Harness Codex Claude 反重力: canvas-to-plan-prompt engine paired with Minglink/dsh-workflows for LLM red-teaming & safety research."
+  },
+  {
     "name": "smartworldarafath/REA_Skill",
     "href": "https://github.com/smartworldarafath/REA_Skill",
-    "stars": "80",
+    "stars": "86",
     "desc": "REA (Reverse Engineer Anything) skills: 21 agent skills + 500 prompts for Claude Code, Codex, Cursor & Antigravity. Recover lost source code, decompile binaries/APKs, security audits."
   },
   {
     "name": "baidu/Unlimited-SVG",
     "href": "https://github.com/baidu/Unlimited-SVG",
-    "stars": "3.5K",
+    "stars": "4K",
     "desc": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything"
   },
   {
     "name": "lalipa2003-arch/JailbreakHub",
     "href": "https://github.com/lalipa2003-arch/JailbreakHub",
-    "stars": "935",
+    "stars": "954",
     "desc": "A Hub/research area, for jailbreaking LLM's, and breaking their safety filters."
   },
   {
     "name": "shinyobjectz/raea",
     "href": "https://github.com/shinyobjectz/raea",
-    "stars": "6K",
+    "stars": "6.1K",
     "desc": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows."
   },
   {
     "name": "togg53192-cmd/jailbreaks",
     "href": "https://github.com/togg53192-cmd/jailbreaks",
-    "stars": "25.8K",
+    "stars": "26.4K",
     "desc": "LIST OF ALL MY JAILBREAKS"
-  },
-  {
-    "name": "416rehman/DeepZero",
-    "href": "https://github.com/416rehman/DeepZero",
-    "stars": "787",
-    "desc": "Find zero-days while you sleep. DeepZero is an automated vulnerability research framework that parses, decompiles, and analyzes thousands of Windows kernel drivers for exploitable IOCTLs natively using AI agents."
   }
 ]
