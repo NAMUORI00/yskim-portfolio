@@ -131,10 +131,16 @@ export function repoUrl(project: PrintProject, src: PrintSource = normalSource):
   return project.repo ?? source?.link ?? "";
 }
 
-/** 사이트 자기소개를 그대로 쓰되, print.json에서 인쇄본에서만 뺄 문장으로 정한 것은 덜어 냅니다. */
+/** 사이트 자기소개를 그대로 쓰되, print.json에서 인쇄본에서만 뺄 문장으로 정한 것은 덜어 냅니다.
+ *  문단 가운데 문장을 덜어 내도 빈칸이 두 칸 남지 않게 합니다(영어 사전의 열쇠와 맞추기 위해). */
 export function aboutParagraphs(src: PrintSource = normalSource): string[] {
   return src.content.profile.summary
-    .map(paragraph => src.print.about.omitSentences.reduce((text, sentence) => text.replace(sentence, ""), paragraph).trim())
+    .map(paragraph =>
+      src.print.about.omitSentences
+        .reduce((text, sentence) => text.replace(sentence, ""), paragraph)
+        .replace(/\s{2,}/g, " ")
+        .trim()
+    )
     .filter(Boolean);
 }
 

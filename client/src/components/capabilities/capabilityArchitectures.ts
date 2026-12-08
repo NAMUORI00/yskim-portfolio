@@ -598,7 +598,7 @@ export const ARCHITECTURES: Record<string, ProjectArchitecture> = {
       {
         lanes: ["server", "tool", "user"],
         nodes: [
-          { id: "shared", lane: "server", label: t("3개 연구실 공용 DGX H200", "DGX H200 shared by three labs"), box: t("공용 DGX H200", "Shared DGX H200"), detail: t("3개 연구실이 함께 쓰는 GPU 서버입니다.", "The GPU server shared by three labs.") },
+          { id: "shared", lane: "server", label: t("4개 연구실 공용 DGX H200", "DGX H200 shared by four labs"), box: t("공용 DGX H200", "Shared DGX H200"), detail: t("4개 연구실이 함께 쓰는 GPU 서버입니다.", "The GPU server shared by four labs.") },
           { id: "split", lane: "tool", label: t("연구원별 작업 공간 분할", "Per-researcher workspaces"), box: t("작업 공간 분할", "Workspaces"), detail: t("서버를 연구원마다 작업 공간으로 나눕니다.", "The server is divided into a workspace for each researcher.") },
           { id: "portal", lane: "user", label: t("관리 대시보드와 두 언어 안내서", "Management dashboard and bilingual guides"), box: t("관리 대시보드", "Dashboard"), detail: t("연구원들이 관리 대시보드와 한국어, 영어 접속 안내서에 따라 같은 절차로 서버를 씁니다.", "Researchers use the server through the management dashboard and Korean and English access guides, following the same procedure.") },
         ],
