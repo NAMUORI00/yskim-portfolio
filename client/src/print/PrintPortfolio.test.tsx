@@ -138,6 +138,6 @@ describe("print portfolio", () => {
     expect(blindText("제주대학교 컴퓨터공학과 머신러닝연구실")).toBe("컴퓨터공학과 머신러닝연구실");
     expect(blindText("2023년 제3회 안동대, 제주대 연계 캡스톤 최우수상")).toBe("2023년 제3회 대학 연계 캡스톤 최우수상");
     expect(blindText("제주관광공사 2021 스마트 빅데이터 해커톤 장려상")).toBe("2021 스마트 빅데이터 해커톤(지역 관광공사 주관) 장려상");
-    expect(blindText("웹사이트 https://namuori.net 와 github.com/NAMUORI00/orvia")).toBe("웹사이트 와");
+    expect(blindText("웹사이트 https://namuori.net 와 github.com/NAMUORI00/gpu-server-portal")).toBe("웹사이트 와");
   });
 });
