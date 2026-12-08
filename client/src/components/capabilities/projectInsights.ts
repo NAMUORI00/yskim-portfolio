@@ -829,7 +829,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
       "여러 연구실이 GPU 서버 한 대를 연구원별 작업 공간으로 나눠 같은 절차로 쓰고, 관리 대시보드로 계정과 자원을 관리합니다.",
       "Lets several labs share one GPU server as per-researcher workspaces, following the same procedure, with accounts and resources managed in a dashboard.",
     ),
-    status: [{ kind: "implemented", text: t("3개 연구실 사용 중", "In use by three labs") }],
+    status: [{ kind: "implemented", text: t("4개 연구실 사용 중", "In use by four labs") }],
     modules: [
       {
         name: t("작업 공간 분할 방식", "Workspace partitioning"),
@@ -850,7 +850,7 @@ export const PROJECT_INSIGHTS: Record<string, ProjectInsight> = {
         topic: t("공용 GPU 서버를 쓰는 방식", "How the shared GPU server is used"),
         before: {
           title: t("한 대를 함께 쓰는 서버", "One shared server"),
-          text: t("3개 연구실이 DGX H200 서버 한 대를 함께 씁니다.", "Three labs share a single DGX H200 server."),
+          text: t("4개 연구실이 DGX H200 서버 한 대를 함께 씁니다.", "Four labs share a single DGX H200 server."),
         },
         after: {
           title: t("연구원별 작업 공간", "Per-researcher workspaces"),
