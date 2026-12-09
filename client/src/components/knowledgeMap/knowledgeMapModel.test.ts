@@ -68,7 +68,7 @@ describe("buildKnowledgeMap", () => {
     expect(en.byId.get("tech:회로")?.label).toBe("Circuitry");
     expect(en.byId.get("research:rag")?.title).toBe(englishTranslations.research?.rag?.title);
     expect(en.byId.get("project:smartfarm-rag")?.metric).toBe(englishTranslations.projects?.["smartfarm-rag"]?.metric);
-    expect(ko.byId.get("project:smartfarm-rag")?.metric).toBe("nDCG@10 0.72→0.90, 엣지 장비 응답 시간 약 12% 단축, KCI 제1저자 게재");
+    expect(ko.byId.get("project:smartfarm-rag")?.metric).toBe("nDCG@10 0.72→0.81, 엣지 장비 응답 시간 약 26% 단축, KCI 제1저자 게재");
   });
 
   it("gives every node a short, recognisable label and keeps the full name for reading", () => {

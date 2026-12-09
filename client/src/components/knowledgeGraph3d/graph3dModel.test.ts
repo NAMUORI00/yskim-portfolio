@@ -66,7 +66,7 @@ describe("buildKnowledgeGraph", () => {
     expect(ko.evidence.get("paper:kiit-autumn")!.status).toContain("한국정보기술학회 추계종합학술대회 · 발표 · 제1저자");
     expect(ko.evidence.get("paper:kci")!.status).toContain("한국정보기술학회논문지 24(6), 99-108 · KCI 게재 · 제1저자");
     expect(ko.evidence.get("paper:kiit")!.status).toContain("발표");
-    expect(ko.evidence.get("project:smartfarm-rag")!.status).toBe("nDCG@10 0.72→0.90, 엣지 장비 응답 시간 약 12% 단축, KCI 제1저자 게재");
+    expect(ko.evidence.get("project:smartfarm-rag")!.status).toBe("nDCG@10 0.72→0.81, 엣지 장비 응답 시간 약 26% 단축, KCI 제1저자 게재");
     expect(ko.evidence.get("record:smartfarm")!.status).toContain("실제 농장 아님");
     expect(ko.evidence.get("project:music-source-separation")!.status).toBe("Hydra 설정 기반 음원 분리 모델 학습 실험 관리");
     expect(en.evidence.get("research:rag")).toMatchObject({ title: "Question-adaptive Retrieval and Grounded Answers", href: "/research/rag" });
