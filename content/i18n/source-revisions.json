@@ -1,5 +1,5 @@
 {
-  "project:smartfarm-rag": "f8978f76",
+  "project:smartfarm-rag": "faa2e291",
   "project:mv-evirag": "7e85cc6e",
   "project:music-splitter-web": "c5307ff2",
   "project:golden-glove": "e15ce792",
@@ -16,13 +16,13 @@
   "project:mediamtx-installer": "6a20b7",
   "project:introduce-cv-page": "68c0732b",
   "project:spring-community-board": "4f968821",
-  "research:rag": "6056dd29",
+  "research:rag": "16db0727",
   "research:video-qa": "cd27e922",
   "research:sensor-operations": "76fa04ef",
   "research:edge-llm": "32a048c9",
   "research:audio-voice": "e7cce82",
   "research:agentic-workflow": "69cc8289",
-  "paper:kci": "1b2cb953",
+  "paper:kci": "d679db75",
   "paper:kiit": "303b332a",
   "paper:ieee": "12027757",
   "paper:kiit-autumn": "c81dd7f1",
@@ -38,5 +38,5 @@
   "project:llm-selective-revision": "4b39d632",
   "project:ondevice-medical-qa": "538d7e8b",
   "project:doremi-sketch": "5b8d5feb",
-  "project:gpu-server-portal": "7119bbd4"
+  "project:gpu-server-portal": "1836540"
 }
