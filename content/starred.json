@@ -1,27 +1,27 @@
 [
   {
+    "name": "JailbrokenAI/wallbreaker",
+    "href": "https://github.com/JailbrokenAI/wallbreaker",
+    "stars": "1.6K",
+    "desc": "JailbrokenAI/wallbreaker"
+  },
+  {
     "name": "Minglink/dsh-jailbreak-workflow",
     "href": "https://github.com/Minglink/dsh-jailbreak-workflow",
-    "stars": "2.7K",
+    "stars": "2.8K",
     "desc": "可视化破甲制作工作流---Visual soft-workflow plugin for DeepSeek Harness Codex Claude 反重力: canvas-to-plan-prompt engine paired with Minglink/dsh-workflows for LLM red-teaming & safety research."
   },
   {
     "name": "smartworldarafath/REA_Skill",
     "href": "https://github.com/smartworldarafath/REA_Skill",
-    "stars": "104",
+    "stars": "108",
     "desc": "REA (Reverse Engineer Anything) skills: 21 agent skills + 500 prompts for Claude Code, Codex, Cursor & Antigravity. Recover lost source code, decompile binaries/APKs, security audits."
   },
   {
     "name": "baidu/Unlimited-SVG",
     "href": "https://github.com/baidu/Unlimited-SVG",
-    "stars": "5K",
+    "stars": "5.1K",
     "desc": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything"
-  },
-  {
-    "name": "lalipa2003-arch/JailbreakHub",
-    "href": "https://github.com/lalipa2003-arch/JailbreakHub",
-    "stars": "1K",
-    "desc": "A Hub/research area, for jailbreaking LLM's, and breaking their safety filters."
   },
   {
     "name": "shinyobjectz/raea",
@@ -32,7 +32,7 @@
   {
     "name": "togg53192-cmd/jailbreaks",
     "href": "https://github.com/togg53192-cmd/jailbreaks",
-    "stars": "27.6K",
+    "stars": "27.9K",
     "desc": "LIST OF ALL MY JAILBREAKS"
   }
 ]
