@@ -151,7 +151,7 @@
     {
       "id": "project:doremi-sketch",
       "title": "음원과 유튜브 링크를 피아노 악보로 만드는 도레미 스케치",
-      "status": "3인 팀 팀장, 3주 만에 서비스 완성"
+      "status": "음원 처리 → AI 채보 → 악보 PDF 출력 구현"
     },
     {
       "id": "project:food-scan",
@@ -166,7 +166,7 @@
     {
       "id": "work:kakao",
       "title": "AI 개발 인턴 · 카카오, 카카오트랙 연계 현장실습",
-      "status": "카카오, 카카오트랙 연계 현장실습 · 2023.01 — 2023.02 · 3인 팀의 팀장으로 음원이나 유튜브 링크를 피아노 악보 PDF로 만드는 AI 웹 서비스 도레미 스케치를 3주 만에 완성했습니다. 공개 채보 모델들을 비교해 ByteDance 모델을 골라 개발 방향을 정했고, Python, PyTorch 기반 악보 전사와 Bootstrap 웹 화면을 개발했습니다."
+      "status": "카카오, 카카오트랙 연계 현장실습 · 2023.01 — 2023.02 · 3인 팀의 팀장으로 음원이나 유튜브 링크를 피아노 악보 PDF로 만드는 AI 웹 서비스 도레미 스케치를 구현했습니다. 공개 채보 모델들을 비교해 ByteDance 모델을 골랐고, Python, PyTorch 기반 악보 전사 기능과 Bootstrap 웹 화면을 개발했습니다."
     },
     {
       "id": "research:audio-voice",

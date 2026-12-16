@@ -28,7 +28,7 @@
   "paper:kiit-autumn": "c81dd7f1",
   "work:ml-lab": "16e0bfb1",
   "work:tilon-backend": "b006025c",
-  "work:kakao": "b9d300ed",
+  "work:kakao": "f90e2eb5",
   "work:tilon-frontend": "60a3ef28",
   "education:8": "f574c407",
   "education:9": "9cb90b99",
@@ -37,6 +37,6 @@
   "education:12": "322fd618",
   "project:llm-selective-revision": "4b39d632",
   "project:ondevice-medical-qa": "538d7e8b",
-  "project:doremi-sketch": "5b8d5feb",
+  "project:doremi-sketch": "56353681",
   "project:gpu-server-portal": "1836540"
 }
