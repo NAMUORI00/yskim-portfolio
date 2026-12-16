@@ -104,7 +104,7 @@
       "degree": "AI Development Intern",
       "school": "Kakao, Kakao Track field placement",
       "period": "2023.01 — 2023.02",
-      "note": "As team lead of three, completed Doremi Sketch, an AI web service that turns audio files or YouTube links into piano-score PDFs, in three weeks. Compared public transcription models and chose ByteDance's model to set the team's direction, and built the Python and PyTorch transcription and the Bootstrap web interface."
+      "note": "As team lead of three, developed Doremi Sketch, an AI web service that turns audio files or YouTube links into piano-score PDFs. Compared public transcription models, chose ByteDance's model, and built the score-transcription feature in Python and PyTorch along with the Bootstrap web interface."
     },
     {
       "degree": "Frontend Development Intern",
@@ -451,14 +451,14 @@
     "doremi-sketch": {
       "name": "Doremi Sketch: Piano Scores from Audio and YouTube Links",
       "period": "2023.01 — 2023.02",
-      "desc": "As team lead of three during the Kakao AI development internship, completed an AI web service that turns audio files or YouTube links into piano-score PDFs in three weeks.",
-      "metric": "Team lead of three, service completed in three weeks",
+      "desc": "As team lead of three during the Kakao AI development internship, developed an AI web service that turns audio files or YouTube links into piano-score PDFs.",
+      "metric": "Implemented audio processing → AI transcription → score-PDF output",
       "tags": [
         "Python",
         "PyTorch",
         "Bootstrap"
       ],
-      "body": "As team lead of three during the Kakao AI development internship, completed an AI web service that turns audio files or YouTube links into piano-score PDFs in three weeks.\n\n## My role\n\nAs team lead of three I set the development direction and took on YouTube audio fetching, processing status, output of AI results as score PDFs, the web pages, and fixing deployment errors.\n\n## What I built\n\nEarly on I compared public piano transcription models and chose ByteDance's model, which recognizes notes more accurately than the earlier leading model and also detects pedals. The service connects an audio file or YouTube link to a transcription delivered as a score PDF.\n\n## Results\n\nEvidence: Team lead of three, service completed in three weeks\n\n## Technologies\n\nPython, PyTorch, Bootstrap"
+      "body": "As team lead of three during the Kakao AI development internship, developed an AI web service that turns audio files or YouTube links into piano-score PDFs.\n\n## My role\n\nAs team lead of three I managed the schedule and took on YouTube audio fetching, processing status, output of AI results as score PDFs, the web pages, and fixing deployment errors.\n\n## What I built\n\nEarly on I compared public piano transcription models and chose ByteDance's model, which recognizes notes more accurately than the earlier leading model and also detects pedals. The service connects an audio file or YouTube link to a transcription delivered as a score PDF.\n\n## Results\n\nEvidence: Implemented audio processing → AI transcription → score-PDF output\n\n## Technologies\n\nPython, PyTorch, Bootstrap"
     }
   },
   "skills": {
