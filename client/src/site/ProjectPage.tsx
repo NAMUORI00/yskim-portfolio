@@ -109,7 +109,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
           </dl>
         </header>
         <div className="project-cover">
-          <ProjectFigure id={project.figure} locale={locale} eager />
+          <ProjectFigure id={project.figure} locale={locale} eager wide />
         </div>
         {project.scale && (
           <Part title={t.scale}>

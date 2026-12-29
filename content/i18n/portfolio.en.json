@@ -60,17 +60,17 @@
     },
     {
       "icon": "server",
-      "value": "4",
-      "label": "Labs on a shared GPU server",
-      "note": "NVIDIA DGX H200 with 8 GPUs, about KRW 700 million, 2025.06 to present",
-      "more": "Set up so labs share one server instead of each buying their own, with a web app I built for accounts and usage",
+      "value": "3",
+      "label": "GPU servers managed",
+      "note": "1 NVIDIA DGX H200 with 8 GPUs, about KRW 700 million, and 2 servers with 3 RTX A6000 GPUs each",
+      "more": "Four labs share the DGX H200 instead of each buying a server, with a web app I built to manage accounts and usage by lab",
       "to": "gpu-server-portal"
     },
     {
       "icon": "work",
       "value": "3",
       "label": "Developer internships",
-      "note": "1 at Kakao (AI), 2 at Tilonsoft (full-stack)",
+      "note": "1 at Kakao (SW/AI), 2 at Tilonsoft (full-stack)",
       "more": "AI web service for sheet music, Spring Boot message board, next-generation VDI design",
       "to": "careers"
     },
@@ -855,8 +855,8 @@
       "period": "2025.06 to present",
       "role": "Server operation, web and permission design, user guides",
       "problem": [
-        "Several labs share the server, so one wrong setting can stop another person’s work",
-        "Users include people new to servers and researchers from abroad"
+        "Other labs use the DGX H200 as well as mine, so it had to be managed lab by lab",
+        "One wrong setting can stop another person’s work, and users include people new to servers and researchers from abroad"
       ],
       "solution": [
         "Separates containers by lab and account and manages GPU, CPU and memory limits",
@@ -864,7 +864,11 @@
       ],
       "scale": [
         {
-          "name": "Hardware",
+          "name": "Servers managed",
+          "text": "1 DGX H200 and 2 servers with 3 RTX A6000 GPUs each"
+        },
+        {
+          "name": "Used on",
           "text": "1 NVIDIA DGX H200 with 8 H200 GPUs, 1,128 GB of GPU memory"
         },
         {
@@ -924,7 +928,7 @@
       ],
       "figure": "gpu",
       "detail": {
-        "problem": "Four labs in the department share one DGX H200. Someone’s training is always running, so a wrong setting can stop another person’s work, and users differ in language and in how familiar they are with servers.",
+        "problem": "I managed 3 GPU servers in my lab. Four labs in the department, including mine, share the DGX H200, so it needed a tool to manage each lab separately. Someone’s training is always running, so a wrong setting can stop another person’s work, and users differ in language and in how familiar they are with servers.",
         "steps": [
           {
             "title": "Separate containers",
@@ -1060,7 +1064,8 @@
       "items": [
         "Built a document search RAG and an MCP server for equipment control in a company project",
         "Took part in 4 government-funded projects, researching and building LLM, VLM and RAG",
-        "Run the shared GPU server of the department, built its admin web app and set up the lab network"
+        "Managed 3 GPU servers: 2 with 3 RTX A6000 GPUs each and 1 DGX H200 with 8 GPUs",
+        "Built the admin web app for the DGX H200, which several labs share, and set up the lab network"
       ]
     },
     {
@@ -1076,7 +1081,7 @@
     {
       "period": "2023.01 ~ 2023.02",
       "org": "Kakao (Kakao Track field placement)",
-      "role": "AI Development Intern",
+      "role": "SW/AI Development Intern",
       "items": [
         "Web service that turns audio files or YouTube links into piano score PDFs, leader of a team of 3",
         "Compared public transcription models and connected the chosen one to the web app and deployment"

@@ -41,15 +41,55 @@
   color-scheme: dark;
 }
 
-/* 글자. 본문은 14px, 옆 메뉴와 덧붙인 글은 13px 을 기준으로 합니다. */
+/* 글자 크기와 본문 폭. 화면 폭에 따라 여기에서만 바꿉니다. 인쇄본의 크기는 print.css 에 있습니다. */
 :root {
   --f-page: 21px;
   --f-section: 17px;
   --f-name: 16px;
-  --f-title: 14.5px;
+  --f-title: 15px;
   --f-body: 14px;
   --f-note: 13px;
   --f-mini: 12px;
+  --page: 920px;
+  /* 상세 화면에서 항목 이름을 두는 칸 */
+  --label: calc(var(--f-body) * 7.4);
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --f-page: 22px;
+    --f-section: 18px;
+    --f-name: 17px;
+    --f-body: 14.5px;
+    --f-note: 13.5px;
+    --f-mini: 12.5px;
+    --page: 960px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --f-page: 23px;
+    --f-section: 19px;
+    --f-name: 18px;
+    --f-title: 16px;
+    --f-body: 15px;
+    --f-note: 14px;
+    --f-mini: 13px;
+    --page: 1060px;
+  }
+}
+
+@media (max-width: 859px), (max-width: 1000px) and (max-height: 500px) {
+  :root {
+    --f-page: 22px;
+    --f-section: 19px;
+    --f-name: 18px;
+    --f-title: 16px;
+    --f-body: 15.5px;
+    --f-note: 14px;
+    --f-mini: 13px;
+  }
 }
 
 /* 바탕 */
@@ -59,14 +99,22 @@
   box-sizing: border-box;
 }
 
-html {
+/* 메뉴를 누르면 부드럽게 움직이고, 다른 화면에서 돌아올 때는 보던 자리에 놓습니다 */
+html:focus-within,
+.side-nav,
+.album-track {
   scroll-behavior: smooth;
+}
+
+html {
   scroll-padding-top: 28px;
   -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within,
+  .side-nav,
+  .album-track {
     scroll-behavior: auto;
   }
 }
@@ -179,7 +227,7 @@ p {
 /* 왼쪽 프로필 칸 */
 .site {
   display: grid;
-  grid-template-columns: clamp(244px, 19vw, 280px) minmax(0, 1fr);
+  grid-template-columns: clamp(244px, 19vw, 288px) minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -353,19 +401,30 @@ p {
   color: var(--muted);
 }
 
-.side-nav a:hover,
 .side-nav a[aria-current],
-.side-nav a:hover svg,
 .side-nav a[aria-current] svg {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .side-nav a:hover,
+  .side-nav a:hover svg {
+    color: var(--accent);
+  }
 }
 
 .side-nav a[aria-current] {
   font-weight: 600;
 }
 
-.side-nav > ul > li > a:is(:hover, [aria-current]) {
+.side-nav > ul > li > a[aria-current] {
   background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+  .side-nav > ul > li > a:hover {
+    background: var(--accent-soft);
+  }
 }
 
 .side-nav ul ul {
@@ -379,7 +438,7 @@ p {
   display: flex;
   min-height: 26px;
   padding: 3px 0 3px 4px;
-  font-size: 12.5px;
+  font-size: calc(var(--f-note) - 0.5px);
   color: var(--muted);
 }
 
@@ -395,17 +454,31 @@ p {
   color: var(--accent);
 }
 
-/* 창이 낮으면 프로젝트 목록은 프로젝트를 볼 때만 폅니다 */
-@media (max-height: 779px) {
+/* 창이 낮으면 줄 간격을 좁히고, 프로젝트 목록은 프로젝트를 볼 때만 폅니다 */
+@media (max-height: 919px) {
+  .side-nav a {
+    min-height: 27px;
+    padding-block: 2px;
+  }
+
+  .side-nav ul ul a {
+    min-height: 23px;
+    padding-block: 1px;
+  }
+
   .side-nav li:not(.is-open) > ul {
     display: none;
   }
 }
 
-@media (min-width: 768px) and (max-height: 700px) {
-  .side-nav > ul > li > a {
-    min-height: 27px;
-    padding-block: 3px;
+@media (max-height: 679px) {
+  .side-photo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .side-top {
+    margin-bottom: 4px;
   }
 }
 
@@ -441,16 +514,21 @@ p {
   color: var(--accent);
 }
 
+/* 좁은 화면의 아래쪽 연락처 */
+.foot {
+  display: none;
+}
+
 /* 본문 */
 main {
-  width: min(920px, 100% - clamp(48px, 7.4vw, 104px));
+  width: min(var(--page), 100% - clamp(48px, 7.4vw, 104px));
   margin-inline: auto;
   padding-block: clamp(28px, 4vw, 48px) 80px;
   container-type: inline-size;
 }
 
 main > section + section {
-  margin-top: 38px;
+  margin-top: calc(var(--f-body) * 2.8);
 }
 
 .section-title {
@@ -544,7 +622,7 @@ main > section + section {
 
 .highlights small {
   display: block;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   color: var(--muted);
 }
 
@@ -556,7 +634,7 @@ main > section + section {
 /* 이력: 왼쪽에 날짜, 오른쪽에 내용 */
 .rows > li {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-columns: calc(var(--f-note) * 9.9) minmax(0, 1fr);
   gap: 2px 20px;
   padding-block: 11px;
 }
@@ -610,7 +688,7 @@ main > section + section {
 .rows p,
 .rows .lines,
 .grants {
-  font-size: 13.5px;
+  font-size: var(--f-body);
 }
 
 .rows .row-note {
@@ -675,7 +753,7 @@ main > section + section {
 
 .grants li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px 128px;
+  grid-template-columns: minmax(0, 1fr) calc(var(--f-note) * 10.2) calc(var(--f-note) * 9.9);
   gap: 14px;
   padding-block: 4px;
   border-top: 1px solid var(--line);
@@ -761,7 +839,7 @@ main > section + section {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 16px;
-  font-size: 13.5px;
+  font-size: var(--f-body);
   line-height: 1.6;
 }
 
@@ -812,14 +890,60 @@ main > section + section {
 
 .result-list li > span {
   display: block;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   line-height: 1.5;
   color: var(--muted);
 }
 
-@container (min-width: 760px) {
+/* 본문이 넓으면 결과를 나란히 놓습니다 */
+@container (min-width: 640px) {
+  :is(.project, .part) .result-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    column-gap: 32px;
+  }
+
+  /* 값, 막대, 조건의 높이를 옆 칸과 맞춥니다 */
+  :is(.project, .part) .result-list li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin-top: 0;
+  }
+
+  :is(.project, .part) .result-list li:not(:has(.chart)) {
+    display: block;
+  }
+
+  :is(.project, .part) .result-list li:nth-child(3) {
+    margin-top: 16px;
+  }
+}
+
+/* 글이 한 줄에 들어갈 만큼 넓으면 그림 옆에 문제부터 구현까지 두고, 결과는 그 아래에 놓습니다. 글자가 커지면 기준 폭도 함께 넓어집니다 */
+@container (min-width: 58em) {
   .project-body {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    --fig: calc((100cqi - 28px) * 0.45);
+    grid-template-columns: var(--fig) minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .project-rows + .project-rows {
+    grid-column: 1 / -1;
+  }
+
+  /* 둘째 결과의 시작을 위쪽 글의 시작에 맞춥니다 */
+  .project .result-list {
+    grid-template-columns: calc(var(--fig) - 4px) minmax(0, 1fr);
+  }
+
+  :is(.project, .part) .result-list:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :is(.project, .part) .result-list li:nth-child(3) {
+    margin-top: 0;
   }
 }
 
@@ -846,7 +970,7 @@ main > section + section {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -870,7 +994,7 @@ main > section + section {
   flex: none;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
@@ -935,7 +1059,7 @@ main > section + section {
 
 .phones figcaption {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   text-align: center;
 }
 
@@ -994,7 +1118,7 @@ main > section + section {
 
 .fig figcaption {
   margin-top: 9px;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   color: var(--muted);
 }
 
@@ -1030,7 +1154,7 @@ main > section + section {
 
 .fig-verdict span {
   grid-column: 2;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   color: var(--muted);
 }
 
@@ -1046,7 +1170,7 @@ main > section + section {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
-  font-size: 12.5px;
+  font-size: var(--f-note);
   color: var(--muted);
 }
 
@@ -1092,7 +1216,7 @@ main > section + section {
 }
 
 .rag-row p span {
-  font-size: 12.5px;
+  font-size: var(--f-note);
   color: var(--muted);
 }
 
@@ -1161,7 +1285,7 @@ main > section + section {
 .fig-revision th {
   padding: 5px 8px;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 12.5px;
+  font-size: var(--f-note);
   font-weight: 600;
   text-align: left;
   color: var(--muted);
@@ -1389,7 +1513,7 @@ a.flow-box:hover strong {
 
 .flow-input {
   display: flex;
-  flex: 0 0 98px;
+  flex: 0 0 max(98px, var(--f-note) * 7.4);
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
@@ -1447,7 +1571,7 @@ a.flow-box:hover strong {
   margin-top: 12px;
   padding-block: 11px;
   border-block: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: var(--f-body);
 }
 
 .facts > div {
@@ -1479,7 +1603,7 @@ a.flow-box:hover strong {
 
 .part > h2 {
   margin-bottom: 6px;
-  font-size: 15px;
+  font-size: var(--f-title);
   font-weight: 700;
   line-height: 1.5;
   color: var(--accent);
@@ -1517,7 +1641,7 @@ ol.titled h3::before {
 
 .chart {
   margin-block: 4px 3px;
-  font-size: 12.5px;
+  font-size: var(--f-note);
 }
 
 .chart figcaption {
@@ -1530,7 +1654,7 @@ ol.titled h3::before {
 }
 
 .table-figure > figcaption {
-  font-size: 13.5px;
+  font-size: var(--f-body);
   font-weight: 600;
   color: var(--ink);
 }
@@ -1573,6 +1697,20 @@ ol.titled h3::before {
   align-items: center;
 }
 
+:is(.project, .part) .chart {
+  container: chart / inline-size;
+}
+
+@container chart (max-width: 300px) {
+  .bar-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bar-row + .bar-row {
+    margin-top: 4px;
+  }
+}
+
 .bar-track {
   display: flex;
   align-items: center;
@@ -1610,7 +1748,7 @@ ol.titled h3::before {
   width: 100%;
   margin-top: 6px;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: var(--f-body);
 }
 
 .table-figure th,
@@ -1672,9 +1810,10 @@ ol.titled h3::before {
 
 /* 넓은 본문에서는 항목 이름을 왼쪽에 둡니다 */
 @container (min-width: 760px) {
-  .part {
+  .part,
+  .facts {
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: var(--label) minmax(0, 1fr);
     column-gap: 24px;
   }
 
@@ -1684,9 +1823,33 @@ ol.titled h3::before {
     line-height: 1.65;
   }
 
-  .part p,
+  .part > div > p,
+  .part .titled p,
   .part .lines {
     max-width: 46em;
+  }
+
+  .project-cover {
+    margin-left: calc(var(--label) + 24px);
+  }
+
+  .project-cover > .fig {
+    max-width: 600px;
+  }
+}
+
+/* 이름, 건수, 내용을 한 줄에 두기에 좁으면 내용을 아래로 내립니다 */
+@container (width < 48em) {
+  .highlights {
+    grid-template-columns: auto max-content minmax(0, 1fr);
+  }
+
+  .highlights strong {
+    text-align: left;
+  }
+
+  .highlights span {
+    grid-column: 2 / -1;
   }
 }
 
@@ -1723,7 +1886,53 @@ ol.titled h3::before {
   }
 }
 
-@container (max-width: 480px) {
+/* 휴대전화 폭: 날짜와 항목 이름을 내용 위에 둡니다 */
+@container (max-width: 519px) {
+  .highlights {
+    grid-template-columns: auto minmax(0, 1fr) max-content;
+  }
+
+  .highlights strong {
+    padding: 0;
+  }
+
+  .rows > li,
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row-side span:not(.unbroken) {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  .project > header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-links {
+    order: 1;
+  }
+
+  .project-meta {
+    flex-direction: column;
+  }
+
+  .project-meta li::before {
+    display: none;
+  }
+
+  .project-rows,
+  .project-rows > div {
+    display: block;
+  }
+
+  .project-rows > div > dt {
+    margin-bottom: 1px;
+    font-size: var(--f-note);
+    font-weight: 600;
+  }
+
   .flow-next > .flow-box {
     grid-template-columns: 17px minmax(0, 1fr);
   }
@@ -1731,12 +1940,46 @@ ol.titled h3::before {
   .flow-next > .flow-box svg {
     grid-row: 1 / 3;
   }
+
+  .fig-ondevice {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .fig-ondevice .phone {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ondevice-cut {
+    flex-direction: column;
+    height: 50px;
+  }
+
+  .ondevice-cut i {
+    border-top: 0;
+    border-left: 1.5px dashed var(--line-strong);
+  }
 }
 
-/* 휴대전화 */
-@media screen and (max-width: 767px) {
+/* 휴대전화와 태블릿: 옆 칸은 본문 위로 올라가고, 메뉴는 화면 위에 붙어 옆으로 밀립니다 */
+@media screen and (max-width: 859px), screen and (max-width: 1000px) and (max-height: 500px) {
+  :root {
+    --edge: 18px;
+  }
+
   html {
-    scroll-padding-top: 56px;
+    scroll-padding-top: 62px;
+  }
+
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* 한 줄보다 긴 구절은 묶지 않고 줄 끝까지 채웁니다 */
+  .phrase.is-long:lang(ko) {
+    display: inline;
   }
 
   .site {
@@ -1745,19 +1988,16 @@ ol.titled h3::before {
     flex-direction: column;
   }
 
-  .side {
+  .side,
+  .side-top {
     display: contents;
   }
 
   .side-profile {
-    grid-template-columns: auto 1fr;
-    column-gap: 14px;
-    padding: 18px 18px 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 20px var(--edge) 0;
     background: var(--card);
-  }
-
-  .side-top {
-    display: contents;
   }
 
   .side-photo {
@@ -1765,52 +2005,95 @@ ol.titled h3::before {
     align-self: center;
   }
 
+  .side-profile > p {
+    grid-column: 2;
+  }
+
+  .side-photo img {
+    width: 72px;
+    height: 72px;
+  }
+
   .preferences {
     position: absolute;
     top: 14px;
-    right: 14px;
+    right: calc(var(--edge) - 4px);
+  }
+
+  .language {
+    width: 42px;
+    height: 42px;
+  }
+
+  .theme-switch button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .button {
+    min-height: 44px;
+    font-size: var(--f-body);
   }
 
   .side-profile .button {
     grid-column: 1 / -1;
-    margin-top: 14px;
+    margin-top: 16px;
   }
 
   .contacts {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
-    padding: 14px 18px;
+    gap: 0 20px;
+    padding: 8px var(--edge) 10px;
     border: 0;
     background: var(--card);
   }
 
   .contacts a {
-    gap: 6px;
+    min-height: 38px;
   }
 
   .side-nav {
     position: sticky;
     top: 0;
     z-index: 5;
+    display: flex;
     flex: none;
     order: 1;
     border-block: 1px solid var(--line);
     background: var(--card);
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
+    font-size: var(--f-body);
+  }
+
+  .side-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 오른쪽에 메뉴가 더 있으면 끝이 흐려집니다 */
+  .side-nav::after {
+    content: "";
+    position: sticky;
+    right: 0;
+    flex: none;
+    width: 28px;
+    margin-left: -28px;
+    background: linear-gradient(to right, transparent, var(--card));
+    pointer-events: none;
   }
 
   .side-nav > ul {
     display: flex;
-    width: max-content;
-    padding-inline: 10px;
+    flex: none;
+    padding-inline: calc(var(--edge) - 9px) 22px;
   }
 
   .side-nav > ul > li > a {
     display: block;
     min-height: 0;
-    padding: 10px 8px;
+    padding: 11px 9px;
     border-radius: 0;
     white-space: nowrap;
   }
@@ -1828,69 +2111,113 @@ ol.titled h3::before {
     display: none;
   }
 
-  main {
-    order: 2;
-    width: calc(100% - 36px);
-    padding-block: 22px 56px;
+  /* 프로젝트 화면에서는 이름만 남겨 내용이 먼저 보이게 합니다 */
+  .is-project .side-profile {
+    align-items: center;
+    column-gap: 11px;
+    padding-block: 8px;
   }
 
-  .highlights {
-    grid-template-columns: auto minmax(0, 1fr) max-content;
+  .is-project .side-photo {
+    grid-row: auto;
   }
 
-  .highlights span {
-    grid-column: 2 / -1;
+  .is-project .side-photo img {
+    width: 42px;
+    height: 42px;
   }
 
-  .highlights strong {
-    padding: 0;
+  .is-project .side-name {
+    font-size: 17px;
   }
 
-  .project > header {
-    grid-template-columns: 1fr;
+  .is-project .preferences {
+    top: 8px;
   }
 
-  .project-links {
-    order: 1;
-    margin-top: 5px;
-  }
-
-  .project-meta {
-    flex-direction: column;
-  }
-
-  .project-meta li::before {
+  .is-project :is(.side-role, .side-degree, .side-status),
+  .is-project .side > .contacts,
+  .is-project .side-profile .button {
     display: none;
   }
 
-  .fig-ondevice {
-    grid-template-columns: 1fr;
-    justify-items: center;
+  main {
+    order: 2;
+    width: calc(100% - 2 * var(--edge));
+    padding-block: 24px 52px;
   }
 
-  .fig-ondevice .phone {
-    width: 100%;
-    max-width: 260px;
+  .foot {
+    display: grid;
+    gap: 10px;
+    order: 3;
+    padding: 12px var(--edge) 28px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
   }
 
-  .ondevice-cut {
-    flex-direction: column;
-    height: 50px;
+  .foot .contacts {
+    padding: 0;
   }
 
-  .ondevice-cut i {
-    border-top: 0;
-    border-left: 1.5px dashed var(--line-strong);
+  .project > header > .project-links {
+    margin-top: 6px;
   }
 
-  .rows > li,
-  .skills {
-    grid-template-columns: 1fr;
+  /* 링크는 글줄 높이를 그대로 두고 누르는 자리만 넓힙니다 */
+  :is(.project-links, .row-title) .link {
+    margin-block: -9px;
+    padding-block: 9px;
   }
 
-  .row-side span:not(.unbroken) {
-    display: inline;
-    margin-left: 8px;
+  .project-links .link {
+    margin-right: -6px;
+    padding-right: 6px;
+  }
+
+  .row-title .link {
+    padding-left: 16px;
+  }
+
+  .back {
+    min-height: 42px;
+    margin: -12px 0 0;
+  }
+
+  .album figcaption {
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+
+  .album-steps {
+    gap: 0;
+  }
+
+  /* 밀거나 아래의 작은 그림을 눌러 넘기므로 화살표는 크게 볼 때만 둡니다 */
+  .album figcaption .album-steps button {
+    display: none;
+  }
+
+  /* 크게 보기: 화면을 다 쓰고, 컴퓨터 화면은 글자가 읽히는 크기로 두어 옆으로 밀며 봅니다 */
+  html:has(.viewer[open]) {
+    overflow: hidden;
+  }
+
+  .viewer,
+  .viewer:has(.is-phone) {
+    --bar: 52px;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .viewer-bar {
+    gap: 4px;
+    height: var(--bar);
+    padding: 0 6px 0 var(--edge);
+    font-size: var(--f-body);
   }
 
   .viewer-bar b {
@@ -1899,5 +2226,67 @@ ol.titled h3::before {
 
   .viewer-text {
     display: none;
+  }
+
+  .viewer-bar > button,
+  .viewer .album-steps button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .viewer-shot {
+    display: grid;
+    align-content: safe center;
+    height: calc(100% - var(--bar));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .viewer .shot {
+    width: clamp(100vw, (100dvh - var(--bar)) * 1.6, 1440px);
+    max-width: none;
+    max-height: none;
+    border: 0;
+  }
+
+  .viewer .shot.is-phone {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - var(--bar));
+  }
+}
+
+/* 휴대전화를 눕히면 그림 한 장이 화면 높이를 넘지 않게 하고, 앱 화면을 크게 볼 때는 폭을 지키고 아래로 밀며 봅니다 */
+@media screen and (max-width: 1000px) and (max-height: 500px) {
+  .project-body > :is(.fig, .album) {
+    max-width: calc((100dvh - 110px) * 1.6);
+  }
+
+  .viewer .shot.is-phone {
+    width: min(420px, 100%);
+    max-height: none;
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 859px), screen and (max-width: 1000px) and (max-height: 500px) {
+  :root {
+    --edge: 28px;
+  }
+
+  .side-profile {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .side-profile .button {
+    grid-area: 3 / 3 / 5 / 4;
+    align-self: end;
+    width: auto;
+    margin: 0;
+    padding-inline: 20px;
+  }
+
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 }

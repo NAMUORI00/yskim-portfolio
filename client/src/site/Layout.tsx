@@ -15,12 +15,12 @@ import {
   Sun,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { getContent } from "./content";
-import { COPY } from "./copy";
+import { COPY, type Copy } from "./copy";
 import type { Portfolio } from "./schema";
 import { GITHUB_PATH } from "./tech";
 import { useActiveSection } from "./useActiveSection";
@@ -72,6 +72,15 @@ function Contacts({ contacts }: { contacts: Portfolio["profile"]["contacts"] }) 
   );
 }
 
+function PdfButton({ t }: { t: Copy }) {
+  return (
+    <a className="button" href="/portfolio.pdf" download={t.pdfFile}>
+      <ArrowDownToLine size={15} strokeWidth={2} aria-hidden="true" />
+      {t.pdf}
+    </a>
+  );
+}
+
 function Preferences() {
   const { locale, toggleLocale } = useLanguage();
   const { theme, setTheme } = useTheme();
@@ -103,9 +112,10 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
   const passed = useActiveSection([...SECTIONS, ...slugs].sort((a, b) => order(a, slugs) - order(b, slugs)));
   const active = project ?? passed;
   const inProjects = active === "projects" || slugs.includes(active ?? "");
+  const menu = useMenuPosition(inProjects ? "projects" : active);
 
   return (
-    <div className="site">
+    <div className={project ? "site is-project" : "site"}>
       <header className="side">
         <div className="side-profile">
           <div className="side-top">
@@ -120,12 +130,9 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
           <p className="side-role">{profile.role}</p>
           <p className="side-degree">{profile.degree}</p>
           <p className="side-status">{profile.status}</p>
-          <a className="button" href="/portfolio.pdf" download={t.pdfFile}>
-            <ArrowDownToLine size={15} strokeWidth={2} aria-hidden="true" />
-            {t.pdf}
-          </a>
+          <PdfButton t={t} />
         </div>
-        <nav className="side-nav" aria-label={t.menu}>
+        <nav className="side-nav" aria-label={t.menu} ref={menu}>
           <ul>
             {SECTIONS.map(id => {
               const Icon = SECTION_ICONS[id];
@@ -155,8 +162,25 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
         <Contacts contacts={profile.contacts} />
       </header>
       <main>{children}</main>
+      {/* 옆 칸이 위로 올라가는 좁은 화면에서만 보입니다. */}
+      <footer className="foot">
+        <Contacts contacts={profile.contacts} />
+        <PdfButton t={t} />
+      </footer>
     </div>
   );
+}
+
+/** 가로로 미는 메뉴에서 지금 보는 구역의 이름을 가운데로 옮깁니다. */
+function useMenuPosition(current: string | undefined) {
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = menu.current;
+    const link = bar?.querySelector<HTMLElement>("a[aria-current]");
+    if (!bar || !link || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 });
+  }, [current]);
+  return menu;
 }
 
 /** 화면에 놓인 차례: 프로젝트 하나하나는 프로젝트 구역 안에 있습니다. */
