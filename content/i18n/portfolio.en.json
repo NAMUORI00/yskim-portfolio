@@ -1,0 +1,1206 @@
+{
+  "site": {
+    "title": "Kim Yuseok | AI Engineer Portfolio",
+    "description": "Portfolio of Kim Yuseok, an AI engineer who builds RAG, vision-language models and AI agents. 6 selected projects, 4 first-author papers, experience and skills.",
+    "url": "https://namuori.net"
+  },
+  "profile": {
+    "name": "Kim Yuseok",
+    "role": "AI Engineer",
+    "degree": "M.S. in Computer Engineering, 2027.02",
+    "status": "Open to work",
+    "avatar": "https://github.com/NAMUORI00.png?size=240",
+    "field": "LLM, RAG, VLM and AI agent development",
+    "intro": [
+      "I have built RAG that answers from documents, VLMs that answer from video, and AI agents that control equipment.",
+      "I have worked on a company project and government-funded research, and I run the shared GPU server of my department."
+    ],
+    "contacts": [
+      {
+        "type": "email",
+        "label": "namuori00@namuori.net",
+        "href": "mailto:namuori00@namuori.net"
+      },
+      {
+        "type": "github",
+        "label": "github.com/NAMUORI00",
+        "href": "https://github.com/NAMUORI00"
+      },
+      {
+        "type": "blog",
+        "label": "blog.namuori.net",
+        "href": "https://blog.namuori.net"
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "icon": "paper",
+      "value": "4",
+      "label": "First-author papers",
+      "note": "1 in IEEE Access (SCIE), 1 in a KCI journal, 2 at Korean conferences",
+      "more": "Video question answering, document search RAG, LLM answer updates and on-device AI",
+      "to": "papers"
+    },
+    {
+      "icon": "patent",
+      "value": "1",
+      "label": "Patent in preparation",
+      "note": "Document search method used in the smart farm RAG",
+      "more": "Invention disclosure and prior art search done, draft under review at a patent firm",
+      "to": "papers"
+    },
+    {
+      "icon": "grant",
+      "value": "5",
+      "label": "Funded research projects",
+      "note": "1 with a company, 4 government-funded",
+      "more": "Company interviews, design, development, deployment and quality evaluation in the company project",
+      "to": "grants"
+    },
+    {
+      "icon": "server",
+      "value": "4",
+      "label": "Labs on a shared GPU server",
+      "note": "NVIDIA DGX H200 with 8 GPUs, about KRW 700 million, 2025.06 to present",
+      "more": "Set up so labs share one server instead of each buying their own, with a web app I built for accounts and usage",
+      "to": "gpu-server-portal"
+    },
+    {
+      "icon": "work",
+      "value": "3",
+      "label": "Developer internships",
+      "note": "1 at Kakao (AI), 2 at Tilonsoft (full-stack)",
+      "more": "AI web service for sheet music, Spring Boot message board, next-generation VDI design",
+      "to": "careers"
+    },
+    {
+      "icon": "award",
+      "value": "5",
+      "label": "Awards",
+      "note": "Capstone top and excellence awards, hackathon excellence award and others",
+      "more": "Team lead in both capstones, app server and device firmware",
+      "to": "awards"
+    }
+  ],
+  "skills": [
+    {
+      "icon": "search",
+      "label": "RAG, MCP",
+      "items": [
+        "python",
+        "fastapi",
+        "mcp",
+        "qdrant",
+        "falkordb",
+        "langchain",
+        "ragas"
+      ]
+    },
+    {
+      "icon": "model",
+      "label": "Model training, serving",
+      "items": [
+        "pytorch",
+        "huggingface",
+        "qwen",
+        "lora",
+        "vllm",
+        "ollama",
+        "litert"
+      ]
+    },
+    {
+      "icon": "server",
+      "label": "Backend, infrastructure",
+      "items": [
+        "flask",
+        "java",
+        "springboot",
+        "mysql",
+        "docker",
+        "githubactions",
+        "linux",
+        "nvidia"
+      ]
+    },
+    {
+      "icon": "web",
+      "label": "Frontend, mobile",
+      "items": [
+        "typescript",
+        "react",
+        "threejs",
+        "vue",
+        "kotlin",
+        "android"
+      ]
+    },
+    {
+      "icon": "agent",
+      "label": "AI coding agents",
+      "items": [
+        "claudecode",
+        "codex",
+        "copilot",
+        "antigravity",
+        "opencode",
+        "pi",
+        "ohmypi"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "mv-evirag",
+      "name": "CCTV Video QA VLM",
+      "summary": "A video question answering model that answers when the evidence is visible and holds back when it is hidden",
+      "kind": "Published in IEEE Access (SCIE), first author",
+      "period": "2026.05 ~ 2026.10",
+      "role": "Research design, model training, experiments, paper writing",
+      "problem": [
+        "The model made up answers even when the part it needed was hidden",
+        "A prompt to hold back also blocked questions it could answer"
+      ],
+      "solution": [
+        "Split the task into view selection, an answerability check and an output decision",
+        "Trained on pairs, a correct answer for visible evidence and a hold for hidden evidence"
+      ],
+      "system": [
+        {
+          "name": "Model training",
+          "text": "Training data and code for Qwen3-VL-8B with LoRA"
+        },
+        {
+          "name": "View selection",
+          "text": "Picks the view likely to show the evidence with SigLIP2, Grounding DINO and DINOv2 features"
+        },
+        {
+          "name": "Evaluation",
+          "text": "Multi-GPU inference with Docker and vLLM, evaluation code that resumes where it stopped"
+        }
+      ],
+      "result": [
+        {
+          "value": "Wrong answers 27 → 0, correct answers 140 → 247",
+          "note": "260 questions, compared with the same model given only a prompt to hold back",
+          "chart": {
+            "type": "stack",
+            "title": "Answers to 260 questions",
+            "parts": [
+              "Correct",
+              "Wrong",
+              "Held back"
+            ],
+            "rows": [
+              {
+                "label": "Hold prompt only",
+                "values": [
+                  140,
+                  27,
+                  93
+                ]
+              },
+              {
+                "label": "Trained model",
+                "values": [
+                  247,
+                  0,
+                  13
+                ],
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Held back on 835 of 836 views without evidence",
+          "note": "All views in the same evaluation where the target is not visible, checked separately"
+        }
+      ],
+      "stack": [
+        "python",
+        "pytorch",
+        "qwen",
+        "lora",
+        "huggingface",
+        "vllm",
+        "docker"
+      ],
+      "links": [
+        {
+          "kind": "paper",
+          "href": "https://doi.org/10.1109/ACCESS.2026.3752095"
+        },
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/multiview-selective-vqa"
+        }
+      ],
+      "figure": "vlm",
+      "detail": {
+        "problem": "Several CCTV cameras can film the same scene, and in some views the part that matters, such as a hand or a car door, is hidden. The model made up answers from those views. With a prompt to hold back when unsure, it also held back on questions it could answer.",
+        "steps": [
+          {
+            "title": "View selection",
+            "text": "Scores the views with features from SigLIP2, Grounding DINO and DINOv2 and picks the one likely to show the target."
+          },
+          {
+            "title": "Answerability check",
+            "text": "Qwen3-VL-8B was trained with LoRA on pairs: the correct answer when the evidence is visible and a hold when it is hidden."
+          },
+          {
+            "title": "Output decision",
+            "text": "An answer is held back when its confidence is below a threshold fixed in advance."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Labels rebuilt",
+            "text": "I discarded the first labels because they could be guessed from position data without the video (AUROC 0.998 to 1.000). The new labels use the field of view of each camera to tell whether the target is really visible."
+          },
+          {
+            "title": "Evaluation rules fixed first",
+            "text": "The questions, confidence threshold and analysis rules were fixed before the experiment, and the evaluation was run once."
+          },
+          {
+            "title": "Limit of view selection",
+            "text": "View selection did better than picking by semantic similarity (150 correct answers), but tied at 247 with another selector fitted to the task, so the paper does not claim an advantage."
+          }
+        ],
+        "conditions": [
+          "260 events from the public MEVA dataset with no overlap with earlier evaluations",
+          "0 wrong answers in two more runs with other training seeds",
+          "1 selected view per event, with target positions taken from the dataset labels"
+        ]
+      }
+    },
+    {
+      "slug": "smartfarm-ai-system",
+      "name": "Smart Farm AI System",
+      "summary": "A greenhouse system that answers from growing guides, cameras and sensors and runs only approved equipment control",
+      "kind": "Master's thesis, defense presented 2026.11",
+      "period": "2025.11 ~ 2026.11",
+      "role": "System design, AI modules and MCP server, dashboard development",
+      "problem": [
+        "Checking one alarm meant looking up guides, sensors, cameras and equipment separately",
+        "When a sensor value changed during the answer, the advice and control command no longer matched"
+      ],
+      "solution": [
+        "Combined the published document search, video question answering and answer update into one system",
+        "Control commands run after operator approval and a second sensor check"
+      ],
+      "system": [
+        {
+          "name": "Search server",
+          "text": "API for document search and answers with sources"
+        },
+        {
+          "name": "Model server",
+          "text": "Qwen3-VL-8B (LoRA) for video answers, served with vLLM on a GPU server"
+        },
+        {
+          "name": "MCP server",
+          "text": "7 read tools and 3 control tools, with a request log"
+        },
+        {
+          "name": "Dashboard",
+          "text": "Greenhouse map, 3D view and AI chat"
+        },
+        {
+          "name": "Simulator",
+          "text": "Greenhouse simulator with 40 sensors and 16 devices"
+        }
+      ],
+      "result": [
+        {
+          "value": "Search accuracy (nDCG@10) 0.72 → 0.90",
+          "note": "Compared with merging keyword, vector and graph search at equal weight, no extra LLM call",
+          "chart": {
+            "type": "bar",
+            "title": "Search accuracy on farming questions (nDCG@10)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Equal weights",
+                "value": 0.72,
+                "display": "0.72"
+              },
+              {
+                "label": "Weights per question type",
+                "value": 0.81,
+                "display": "0.81"
+              },
+              {
+                "label": "Weights per question",
+                "value": 0.9,
+                "display": "0.90",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Met all 6 system requirements",
+          "note": "Functional tests in a smart farm simulator with sensors and devices"
+        }
+      ],
+      "stack": [
+        "python",
+        "fastapi",
+        "mcp",
+        "vllm",
+        "qdrant",
+        "falkordb",
+        "docker",
+        "react",
+        "typescript",
+        "threejs"
+      ],
+      "links": [
+        {
+          "kind": "demo",
+          "href": "https://namuori00.github.io/smartfarm-adaptive-rag/"
+        },
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/smartfarm-adaptive-rag"
+        }
+      ],
+      "figure": "farm",
+      "detail": {
+        "problem": "When a root temperature alarm goes off, the operator has to check the growing guide, the current temperature, whether the sensor is faulty and the state of the cooler. If the temperature returns to normal in the meantime, advice and commands written for the high temperature no longer fit.",
+        "steps": [
+          {
+            "title": "Document search",
+            "text": "Adjusts the weights of keyword, vector and graph search from the question type and the documents found. No extra LLM call is made."
+          },
+          {
+            "title": "Video check",
+            "text": "Picks a camera that shows the target, and says it cannot confirm when the target is not visible or confidence is low."
+          },
+          {
+            "title": "Sensor check",
+            "text": "Reads the sensors again before an answer goes out and rewrites only the sentences whose values changed."
+          },
+          {
+            "title": "Approval and execution",
+            "text": "Control commands run only after the operator approves. Conditions are checked again right before execution and every request is logged."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Read tools and control tools separated",
+            "text": "A person can filter out a wrong document while reading, but a wrong equipment action is hard to undo. The 10 MCP tools are split into 7 for reading and 3 for control (propose, approve, reject), and only approved commands run."
+          },
+          {
+            "title": "Simulated greenhouse",
+            "text": "Sensors and devices run in a simulator so the same alarms and changes can be tested many times. The greenhouse has 2 zones and 18 beds, based on a wasabi farm case."
+          }
+        ],
+        "table": {
+          "title": "Functional tests by requirement",
+          "columns": [
+            "Requirement",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sources and access limits",
+              "22 questions on 24 documents, all 12 metrics at 1.000, all 6 access rules kept"
+            ],
+            [
+              "Fallback on wrong search settings",
+              "Switched to basic search in all four error cases"
+            ],
+            [
+              "Output rule for video answers",
+              "Answers held back because precision (0.941) was below the 0.95 target"
+            ],
+            [
+              "Answer update on sensor change",
+              "Only changed sentences revised, and the old control command blocked"
+            ],
+            [
+              "Operator approval and repeats",
+              "Stopped when conditions changed after approval, repeated request run only once"
+            ],
+            [
+              "Confirming equipment control",
+              "Device responses and recovery of the environment logged separately"
+            ]
+          ]
+        },
+        "conditions": [
+          "All three methods on public farming Q&A data, three separate rounds of 160 test questions",
+          "Merging only vector and keyword search also reached 0.90 on farming questions, and the proposed method was 0.04 and 0.09 higher on 2 public multi-document question sets",
+          "Equipment control was checked in the farm simulator"
+        ]
+      }
+    },
+    {
+      "slug": "smartfarm-rag",
+      "name": "Smart Farm Document RAG",
+      "summary": "A search system that changes the weights of keyword, vector and graph search by question type",
+      "kind": "Company project, KCI journal paper, first author",
+      "period": "2025.11 ~ 2026.04",
+      "role": "Search method design, RAG and MCP server, experiments, paper writing",
+      "problem": [
+        "Questions about one value and questions about causes need different kinds of search",
+        "Asking an LLM for the weights each time slows the response on field devices"
+      ],
+      "solution": [
+        "Stored weights for each question type in advance and applied them by rules",
+        "Leaves out graph search when its evidence is weak, and falls back to vector search on setting errors"
+      ],
+      "system": [
+        {
+          "name": "Search server",
+          "text": "API that merges three searches, deployed with FastAPI and Docker"
+        },
+        {
+          "name": "MCP server",
+          "text": "Read and control tools separated, control run after operator approval"
+        },
+        {
+          "name": "Automated evaluation",
+          "text": "Tests and RAGAS evaluation (with LangChain) in GitHub Actions on every code change"
+        }
+      ],
+      "result": [
+        {
+          "value": "Search accuracy (nDCG@10) 0.72 → 0.81",
+          "note": "Compared with merging three searches at equal weight",
+          "chart": {
+            "type": "bar",
+            "title": "Search accuracy (nDCG@10)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Equal weights",
+                "value": 0.72,
+                "display": "0.72"
+              },
+              {
+                "label": "Weights per question type",
+                "value": 0.81,
+                "display": "0.81",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Response time 11.5 s → 8.5 s, about 26% shorter",
+          "note": "Jetson AGX Orin, compared with asking an LLM for the weights each time",
+          "chart": {
+            "type": "bar",
+            "title": "Response time on Jetson",
+            "max": 12,
+            "rows": [
+              {
+                "label": "LLM decides each time",
+                "value": 11.5,
+                "display": "11.5 s"
+              },
+              {
+                "label": "Stored weights",
+                "value": 8.5,
+                "display": "8.5 s",
+                "strong": true
+              }
+            ]
+          }
+        }
+      ],
+      "stack": [
+        "python",
+        "qdrant",
+        "falkordb",
+        "fastapi",
+        "mcp",
+        "langchain",
+        "ragas",
+        "docker",
+        "githubactions"
+      ],
+      "links": [
+        {
+          "kind": "paper",
+          "href": "https://doi.org/10.14801/jkiit.2026.24.6.99"
+        },
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/smartfarm-adaptive-rag"
+        }
+      ],
+      "figure": "rag",
+      "detail": {
+        "problem": "Interviews with the company showed that people ask both for a single value, such as the right temperature, and for the cause of several symptoms, while devices and budget are limited. Merging three searches at the same weight lowered the rank of the right document for single-value questions compared with merging two.",
+        "steps": [
+          {
+            "title": "Question type",
+            "text": "Rules look for numbers, equipment names and words that ask for a cause."
+          },
+          {
+            "title": "Search weights",
+            "text": "Merges the ranks of the three searches with weights found in advance for each type (weighted RRF)."
+          },
+          {
+            "title": "Fallback",
+            "text": "Leaves out graph search when its evidence is weak, and uses only vector search when the settings contain an error."
+          },
+          {
+            "title": "Equipment control",
+            "text": "The MCP server separates read tools from control tools, and control runs only after the operator approves."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Weights stored in advance",
+            "text": "All that is needed is the weights of three searches, and one more LLM call per question slows the response. The weights for each type are found in advance and looked up when a question comes in."
+          },
+          {
+            "title": "Automated evaluation",
+            "text": "Fixing one search setting can make answers to other questions worse. Functional tests and RAGAS evaluation run in GitHub Actions on every code change."
+          }
+        ],
+        "conditions": [
+          "Weights set on 20% of a public farming Q&A dataset and evaluated on 80%",
+          "Response time is the median of 5 runs on NVIDIA Jetson AGX Orin",
+          "Equipment control was checked in the simulator"
+        ]
+      }
+    },
+    {
+      "slug": "llm-selective-revision",
+      "name": "LLM Answer Updates",
+      "summary": "An update method that rewrites only the sentences affected by a sensor change",
+      "kind": "KIIT Autumn Conference, first author",
+      "period": "2026.07 ~ 2026.11",
+      "role": "Research design, implementation, evaluation, paper writing",
+      "problem": [
+        "Old values stay in the answer when a sensor changes while it is being written",
+        "Rewriting the whole answer regenerates sentences that did not change"
+      ],
+      "solution": [
+        "Linked each sentence to the sensor values and device states it depends on",
+        "Rewrites only the linked sentences when a value changes and keeps the rest"
+      ],
+      "system": [
+        {
+          "name": "Update engine",
+          "text": "Reads the state again after writing and before acting, and decides which sentences to fix"
+        },
+        {
+          "name": "Execution check",
+          "text": "Simulated executor that checks the conditions of control commands against the current state"
+        },
+        {
+          "name": "Automated evaluation",
+          "text": "Comparison and statistics on 110 scenarios, reproduced with pytest and GitHub Actions"
+        }
+      ],
+      "result": [
+        {
+          "value": "Answers matching the current state 50 → 110",
+          "note": "110 scenarios with sensor and device changes, compared with leaving the answer as it was",
+          "chart": {
+            "type": "bar",
+            "title": "Answers matching the current state (110 scenarios)",
+            "max": 110,
+            "rows": [
+              {
+                "label": "Left as is",
+                "value": 50,
+                "display": "50"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 110,
+                "display": "110",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Generated sentences 6.18 → 4.55, 26.5% fewer",
+          "note": "Compared with rewriting the whole answer (also 110 matching), rule-based generator, counting the first draft",
+          "chart": {
+            "type": "bar",
+            "title": "Sentences generated per run",
+            "max": 7,
+            "rows": [
+              {
+                "label": "Whole answer rewritten",
+                "value": 6.18,
+                "display": "6.18"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 4.55,
+                "display": "4.55",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "22.4% fewer LLM output tokens",
+          "note": "Average of 72 answers written by Qwen3-VL-8B, same comparison",
+          "chart": {
+            "type": "bar",
+            "title": "LLM output tokens per answer",
+            "max": 300,
+            "rows": [
+              {
+                "label": "Whole answer rewritten",
+                "value": 272.2,
+                "display": "272.2"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 211.4,
+                "display": "211.4",
+                "strong": true
+              }
+            ]
+          }
+        }
+      ],
+      "stack": [
+        "python",
+        "qwen",
+        "pytest",
+        "githubactions"
+      ],
+      "links": [
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/smartfarm-state-revalidation"
+        }
+      ],
+      "figure": "revision",
+      "detail": {
+        "problem": "When a value changes while the AI is reading sensors and writing advice and control commands, the answer keeps the old state. Blocking only the action leaves the wrong explanation in place, and rewriting everything regenerates sentences that did not change.",
+        "steps": [
+          {
+            "title": "Sentences linked to values",
+            "text": "The answer is split into readings, alarms, device states and reception states, and each sentence is tied to the values it refers to."
+          },
+          {
+            "title": "State read again",
+            "text": "Sensors are read again right after writing and right before a device moves, and compared with the first values."
+          },
+          {
+            "title": "Affected sentences rewritten",
+            "text": "Only sentences whose values changed are rewritten, and a control command whose condition no longer holds is cancelled."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Rules decide what to rewrite",
+            "text": "If an LLM picked the sentences to fix, the result could change on every run. The method uses only fixed links and value differences, so the same input always changes the same sentences."
+          }
+        ],
+        "table": {
+          "title": "Four methods compared (110 scenarios)",
+          "columns": [
+            "Method",
+            "Answers matching the current state",
+            "Sentences generated per run"
+          ],
+          "rows": [
+            [
+              "Leave as is",
+              "50",
+              "4.00"
+            ],
+            [
+              "Block the action only",
+              "50",
+              "4.00"
+            ],
+            [
+              "Rewrite everything",
+              "110",
+              "6.18"
+            ],
+            [
+              "Rewrite changed sentences",
+              "110",
+              "4.55"
+            ]
+          ],
+          "strongRow": 3
+        },
+        "conditions": [
+          "110 scenarios that reproduce changes in temperature, alarms, devices and reception, fixed before the run",
+          "65 of 72 LLM answers stated every state correctly (72 with full rewriting), and the other 7 left out an alarm number"
+        ]
+      }
+    },
+    {
+      "slug": "ondevice-medical-qa",
+      "name": "On-Device Medical QA",
+      "summary": "An Android app that finds evidence and answers inside the phone without the internet",
+      "kind": "KIIT Summer Conference, first author",
+      "period": "2026.05 ~ 2026.06",
+      "role": "System design, app development, answer evaluation, paper presentation",
+      "problem": [
+        "Medical questions are sensitive and hard to send to an outside LLM server",
+        "A small model alone easily produces answers without evidence"
+      ],
+      "solution": [
+        "Finds evidence in medical Q&A stored on the device before answering",
+        "Shows the evidence together with the answer"
+      ],
+      "system": [
+        {
+          "name": "Android app",
+          "text": "Runs Gemma 4 E2B with LiteRT-LM in a Kotlin app"
+        },
+        {
+          "name": "On-device search",
+          "text": "Index building and search for medical Q&A"
+        },
+        {
+          "name": "Answer evaluation",
+          "text": "Code that compares answers with and without search using RAGAS"
+        }
+      ],
+      "result": [
+        {
+          "value": "Answer relevancy (RAGAS) 0.52 → 0.69",
+          "note": "Same model with and without evidence search, measured on a PC",
+          "chart": {
+            "type": "bar",
+            "title": "Answer relevancy (RAGAS)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Model only",
+                "value": 0.52,
+                "display": "0.52"
+              },
+              {
+                "label": "With evidence search",
+                "value": 0.69,
+                "display": "0.69",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Search and answer work in an app without internet permission",
+          "note": "Pixel 7 emulator, 9.7 s per question on average"
+        }
+      ],
+      "stack": [
+        "kotlin",
+        "android",
+        "litert",
+        "gemma",
+        "python",
+        "ollama",
+        "ragas"
+      ],
+      "links": [
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/ondevice-medical-rag"
+        }
+      ],
+      "figure": "ondevice",
+      "detail": {
+        "problem": "Medical questions contain personal health information, so they are hard to send to an outside LLM server. A small model that fits on a phone easily answers without evidence, so people also need to see which material the answer came from.",
+        "steps": [
+          {
+            "title": "Evidence search",
+            "text": "Finds the closest entries in the medical Q&A stored on the device. Search took 4.5 ms on average."
+          },
+          {
+            "title": "Answer",
+            "text": "Gives the entries to Gemma 4 E2B and writes the answer. One question took 9.7 s on average."
+          },
+          {
+            "title": "Evidence shown",
+            "text": "Shows the entries used below the answer."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Internet permission removed",
+            "text": "To confirm that nothing leaves the device, I built and tested a separate app without the internet permission."
+          },
+          {
+            "title": "Compared with and without search",
+            "text": "The model stayed the same and only the search was switched on and off, to see the effect of the search alone."
+          }
+        ],
+        "conditions": [
+          "Answer quality was compared on a PC with Ollama",
+          "App behavior was checked on a Pixel 7 Android emulator",
+          "A research app that does not replace diagnosis or prescription"
+        ]
+      }
+    },
+    {
+      "slug": "gpu-server-portal",
+      "name": "GPU Server Portal",
+      "summary": "A web system that splits one DGX H200 into containers per lab and manages accounts and resources",
+      "kind": "Shared department server in operation, open source",
+      "period": "2025.06 to present",
+      "role": "Server operation, web and permission design, user guides",
+      "problem": [
+        "Several labs share the server, so one wrong setting can stop another person’s work",
+        "Users include people new to servers and researchers from abroad"
+      ],
+      "solution": [
+        "Separates containers by lab and account and manages GPU, CPU and memory limits",
+        "A separate process checks allow lists before running tasks that need admin rights"
+      ],
+      "scale": [
+        {
+          "name": "Hardware",
+          "text": "1 NVIDIA DGX H200 with 8 H200 GPUs, 1,128 GB of GPU memory"
+        },
+        {
+          "name": "Price",
+          "text": "About KRW 700 million, what a public institute paid for the same model (2025.04)"
+        },
+        {
+          "name": "Cloud price",
+          "text": "About KRW 60 million a month for the same 8 GPUs, close to the price of the server after 1 year, AWS list price (2026.12)"
+        },
+        {
+          "name": "Users",
+          "text": "4 labs, 19 accounts"
+        },
+        {
+          "name": "Operation",
+          "text": "Labs share one server instead of each buying their own, managed with software I built"
+        }
+      ],
+      "system": [
+        {
+          "name": "Admin web",
+          "text": "Account creation, GPU reassignment, resource limits, storage analysis"
+        },
+        {
+          "name": "Records and backup",
+          "text": "GPU, CPU, memory and network usage history and file backup"
+        },
+        {
+          "name": "Access guide",
+          "text": "Korean and English PDFs generated from the registered settings"
+        }
+      ],
+      "result": [
+        {
+          "value": "Four labs use 8 GPUs through one procedure",
+          "note": "Used by Korean and international researchers"
+        },
+        {
+          "value": "0 running jobs stopped in 5 updates",
+          "note": "2026.12, containers and GPU jobs compared before and after each update"
+        }
+      ],
+      "stack": [
+        "python",
+        "flask",
+        "docker",
+        "nvidia",
+        "linux",
+        "systemd"
+      ],
+      "links": [
+        {
+          "kind": "code",
+          "href": "https://github.com/NAMUORI00/gpu-server-portal"
+        }
+      ],
+      "figure": "gpu",
+      "detail": {
+        "problem": "Four labs in the department share one DGX H200. Someone’s training is always running, so a wrong setting can stop another person’s work, and users differ in language and in how familiar they are with servers.",
+        "steps": [
+          {
+            "title": "Separate containers",
+            "text": "Each lab and account has its own container, SSH port and home folder."
+          },
+          {
+            "title": "Resource assignment",
+            "text": "GPU assignment and the limits on CPU, memory and storage are changed in the web app."
+          },
+          {
+            "title": "Separate permissions",
+            "text": "The web process runs under a normal account, and a separate process checks the lab and GPU allow lists before running admin tasks."
+          },
+          {
+            "title": "Records and backup",
+            "text": "Records GPU, CPU, memory and network usage and backs up files from running environments."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Tests on idle GPUs",
+            "text": "New features were tested in temporary containers on idle GPUs, so that other researchers’ work was not affected. After each change I also checked that no researcher’s container had restarted."
+          },
+          {
+            "title": "Switches that can be undone",
+            "text": "When the workspaces of three of the four labs moved to the new layout, the old environments were kept so that a lab with a problem could be moved back."
+          }
+        ],
+        "conditions": [
+          "Account creation, environment replacement, limit changes and rollback checked on the live DGX H200 server (Ubuntu 22.04)",
+          "The price is what the Korea Electronics Technology Institute published for its DGX H200, KRW 699,798,000. The cloud price is AWS p5en.48xlarge at USD 63.296 an hour (30 days, 24 hours, KRW 1,335.4 to USD 1)",
+          "Lab names and usage in the screenshots are sample values"
+        ]
+      }
+    }
+  ],
+  "papers": [
+    {
+      "title": "Role-Separated Selective Response for Question Answering in Multi-View Video Surveillance",
+      "venue": "IEEE Access",
+      "grade": "SCIE",
+      "date": "2026.11",
+      "role": "First author",
+      "doi": "10.1109/ACCESS.2026.3752095",
+      "project": "mv-evirag"
+    },
+    {
+      "title": "스마트팜 RAG를 위한 질의 적응형 검색 채널 제어",
+      "venue": "Journal of KIIT 24(6), 99-108",
+      "grade": "KCI",
+      "date": "2026.06",
+      "role": "First author",
+      "doi": "10.14801/jkiit.2026.24.6.99",
+      "project": "smartfarm-rag"
+    },
+    {
+      "title": "센서 및 장치 상태 변화에 따른 LLM 답변의 부분 갱신 기법",
+      "venue": "KIIT Autumn Conference",
+      "grade": "Conference",
+      "date": "2026.11",
+      "role": "First author",
+      "project": "llm-selective-revision"
+    },
+    {
+      "title": "근거 추적형 로컬 RAG 기반 온디바이스 의료 질의응답 시스템",
+      "venue": "KIIT Summer Conference",
+      "grade": "Conference",
+      "date": "2026.06",
+      "role": "First author",
+      "project": "ondevice-medical-qa"
+    },
+    {
+      "title": "AI 응답 신뢰성 향상을 위한 질의 적응형 RAG와 영상 및 센서 모니터링 기반 응답 처리 연구",
+      "venue": "Jeju National University, defense presented 2026.11",
+      "grade": "Master's thesis",
+      "date": "2027.02 expected",
+      "role": "Author",
+      "project": "smartfarm-ai-system"
+    }
+  ],
+  "patents": [
+    {
+      "title": "Query-adaptive document search method for RAG",
+      "status": "In preparation",
+      "note": "Invention disclosure and prior art search done, draft under review at a patent firm",
+      "project": "smartfarm-rag"
+    }
+  ],
+  "grants": [
+    {
+      "kind": "With a company",
+      "work": "Requirements from interviews with the company, development of document search RAG and an MCP server for equipment control",
+      "items": [
+        {
+          "title": "Smart farm operation system",
+          "org": "Industry partner",
+          "period": "2025.11 ~ 2026.04"
+        }
+      ]
+    },
+    {
+      "kind": "Government-funded",
+      "work": "Research and implementation of LLM, VLM and RAG as a graduate researcher",
+      "items": [
+        {
+          "title": "Energy workforce training",
+          "org": "Ministry of Climate, Energy and Environment",
+          "period": "2026.04 ~ 2026.12"
+        },
+        {
+          "title": "Net-load reversal timing prediction",
+          "org": "Ministry of Science and ICT",
+          "period": "2026.03 ~ 2027.02"
+        },
+        {
+          "title": "Large-scale AI optimization for Jeju Industry AX",
+          "org": "Ministry of Education, RISE",
+          "period": "2025.09 ~ 2026.02"
+        },
+        {
+          "title": "Green hydrogen glocal research center",
+          "org": "Ministry of Science and ICT",
+          "period": "2025.05 ~ 2026.04"
+        }
+      ]
+    }
+  ],
+  "careers": [
+    {
+      "period": "2025.03 to present",
+      "org": "Machine Learning Lab, Jeju National University",
+      "role": "Graduate Research Assistant",
+      "items": [
+        "Built a document search RAG and an MCP server for equipment control in a company project",
+        "Took part in 4 government-funded projects, researching and building LLM, VLM and RAG",
+        "Run the shared GPU server of the department, built its admin web app and set up the lab network"
+      ]
+    },
+    {
+      "period": "2023.07 ~ 2023.08, 2022.07 ~ 2022.08",
+      "org": "Tilonsoft",
+      "role": "Full-Stack Development Intern",
+      "items": [
+        "Message board with Java and Spring Boot: posts and comments, search, JWT login, MySQL",
+        "Took part in next-generation design and upgrades of VDI (virtual desktop infrastructure)",
+        "Rebuilt the company website with Vue.js"
+      ]
+    },
+    {
+      "period": "2023.01 ~ 2023.02",
+      "org": "Kakao (Kakao Track field placement)",
+      "role": "AI Development Intern",
+      "items": [
+        "Web service that turns audio files or YouTube links into piano score PDFs, leader of a team of 3",
+        "Compared public transcription models and connected the chosen one to the web app and deployment"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2025.03 ~ 2027.02",
+      "org": "Jeju National University, Graduate School",
+      "degree": "M.S. in Computer Engineering, expected",
+      "note": "GPA 4.49 / 4.5"
+    },
+    {
+      "period": "2017.03 ~ 2024.02",
+      "org": "Jeju National University",
+      "degree": "B.S. in Computer Engineering, double major in Blockchain Security",
+      "note": "GPA 3.73 / 4.5"
+    }
+  ],
+  "languages": [
+    {
+      "date": "2026.08",
+      "name": "English OPIc",
+      "level": "IM1"
+    }
+  ],
+  "others": [
+    {
+      "name": "Aerospace Document RAG",
+      "summary": "RAG that merges keyword, vector and graph search to answer from aerospace documents",
+      "period": "2026.05",
+      "kind": "Personal project",
+      "stack": [
+        "python",
+        "qdrant",
+        "ollama"
+      ],
+      "href": "https://github.com/NAMUORI00/aerospace-rag"
+    },
+    {
+      "name": "AI Cross-Review Tool",
+      "summary": "Codex plugin that masks secrets and sends only approved content to an outside AI for review",
+      "period": "2026.05",
+      "kind": "Personal project",
+      "stack": [
+        "codex",
+        "powershell"
+      ],
+      "href": "https://github.com/NAMUORI00/cross-review-bridge"
+    },
+    {
+      "name": "AI Stem Splitter",
+      "summary": "Web service that splits audio into vocals, drums, bass, piano and the rest for download",
+      "period": "2023.06",
+      "kind": "Kakao Track hackathon",
+      "stack": [
+        "springboot",
+        "fastapi",
+        "python"
+      ],
+      "href": "https://github.com/NAMUORI00/music-splitter-web"
+    }
+  ],
+  "awards": [
+    {
+      "date": "2023.06",
+      "prize": "Top award",
+      "event": "Andong and Jeju joint capstone",
+      "name": "Music coding glove",
+      "summary": "Glove kit that plays music from finger movements",
+      "role": "Team lead, circuits and firmware",
+      "stack": [
+        "arduino",
+        "cplusplus"
+      ],
+      "href": "https://github.com/NAMUORI00/golden-glove"
+    },
+    {
+      "date": "2022.11",
+      "prize": "Excellence award",
+      "event": "Andong and Jeju joint capstone",
+      "name": "Food nutrition app",
+      "summary": "App that recognizes food in a photo and shows its nutrition facts",
+      "role": "Team lead, server and app",
+      "stack": [
+        "fastapi",
+        "flutter"
+      ],
+      "href": "https://github.com/NAMUORI00/food-scan"
+    },
+    {
+      "date": "2021.11",
+      "prize": "Encouragement award",
+      "event": "Jeju Tourism Organization Smart Big Data Hackathon",
+      "name": "Placement of tourist mobility",
+      "summary": "Proposed where to place e-bikes and scooters from visitor movement and spending data",
+      "role": "Data preprocessing and visualization",
+      "stack": [
+        "python"
+      ]
+    },
+    {
+      "date": "2017.11",
+      "prize": "Company award",
+      "event": "Computer Engineering exhibition, Jeju National University",
+      "name": "Smart home monitoring",
+      "summary": "System that collects sensor data and shows it on the web",
+      "role": "Firmware, database, web",
+      "stack": [
+        "arduino",
+        "mysql"
+      ]
+    },
+    {
+      "date": "2017.08",
+      "prize": "Excellence award",
+      "event": "AR and VR hackathon",
+      "name": "Unity game",
+      "summary": "AR and VR game built with students from other universities",
+      "role": "Team development",
+      "stack": [
+        "unity"
+      ]
+    }
+  ]
+}
