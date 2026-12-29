@@ -17,6 +17,10 @@ interface Size {
   ratio: [number, number];
 }
 
+/** 앨범이 놓이는 폭. 좁은 화면에서는 화면 폭, 넓은 화면에서는 본문의 칸 폭입니다. */
+const IN_CARD = "(max-width: 859px) 100vw, 480px";
+const IN_PAGE = "(max-width: 859px) 100vw, 940px";
+
 const SCREEN: Size = { widths: [1200, 2160], ratio: [2160, 1350] };
 const PHONE: Size = { widths: [540, 1080], ratio: [1080, 2345] };
 
@@ -27,7 +31,7 @@ interface ShotImageProps {
   sizes?: string;
 }
 
-export function ShotImage({ shot, phone, eager, sizes = "(max-width: 860px) 100vw, 600px" }: ShotImageProps) {
+export function ShotImage({ shot, phone, eager, sizes = IN_CARD }: ShotImageProps) {
   const { widths, ratio } = phone ? PHONE : SCREEN;
   const src = (width: number) => `/images/${shot.file}-${width}.webp`;
   return (
@@ -86,7 +90,9 @@ function Viewer({ shots, phone, at, t, onMove, onClose }: { shots: Shot[]; phone
           <X size={17} strokeWidth={2} aria-hidden="true" />
         </button>
       </p>
-      <ShotImage key={shots[at].file} shot={shots[at]} phone={phone} eager sizes="100vw" />
+      <div className="viewer-shot" key={shots[at].file}>
+        <ShotImage shot={shots[at]} phone={phone} eager sizes={phone ? "460px" : "1360px"} />
+      </div>
     </dialog>
   );
 }
@@ -95,6 +101,8 @@ interface AlbumProps {
   shots: Shot[];
   locale: Locale;
   eager?: boolean;
+  /** 상세 화면처럼 본문 폭을 다 쓰는 자리 */
+  wide?: boolean;
 }
 
 /** 스마트폰 화면을 나란히 둡니다. */
@@ -106,7 +114,7 @@ export function PhoneShots({ shots, locale, eager }: AlbumProps) {
       {shots.map((shot, index) => (
         <figure key={shot.file}>
           <button type="button" className="shot-open" title={t.enlarge} onClick={() => setOpen(index)}>
-            <ShotImage shot={shot} phone eager={eager} sizes="(max-width: 860px) 30vw, 180px" />
+            <ShotImage shot={shot} phone eager={eager} sizes="(max-width: 859px) 30vw, 180px" />
           </button>
           <figcaption>{shot.title}</figcaption>
         </figure>
@@ -117,30 +125,32 @@ export function PhoneShots({ shots, locale, eager }: AlbumProps) {
 }
 
 /** 컴퓨터 화면을 한 장씩 넘깁니다. 옆으로 밀거나 단추, 아래의 작은 그림으로 옮깁니다. */
-export function Album({ shots, locale, eager }: AlbumProps) {
+export function Album({ shots, locale, eager, wide }: AlbumProps) {
   const t = COPY[locale];
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
+  // 크게 보는 동안에는 뒤에 있는 목록을 움직임 없이 옮겨 그림이 곧바로 바뀝니다.
   const move = (to: number) => {
     const list = track.current;
-    list?.scrollTo({ left: to * list.clientWidth });
-    setAt(to);
+    list?.scrollTo({ left: to * list.clientWidth, behavior: open ? "instant" : "auto" });
+  };
+  // 넘겨 본 뒤에 닫으면 처음 누른 그림이 아니라 지금 보이는 그림에서 이어집니다.
+  const close = () => {
+    setOpen(false);
+    track.current?.children[at]?.querySelector("button")?.focus({ preventScroll: true });
   };
   return (
     <figure className="album">
       <ul
         className="album-track"
         ref={track}
-        onScroll={({ currentTarget: list }) => {
-          const place = list.scrollLeft / list.clientWidth;
-          if (Math.abs(place - Math.round(place)) < 0.02) setAt(Math.round(place));
-        }}
+        onScroll={({ currentTarget: list }) => setAt(Math.round(list.scrollLeft / list.clientWidth))}
       >
         {shots.map((shot, index) => (
           <li key={shot.file}>
             <button type="button" className="shot-open" title={t.enlarge} tabIndex={index === at ? 0 : -1} onClick={() => setOpen(true)}>
-              <ShotImage shot={shot} eager={eager && index === 0} />
+              <ShotImage shot={shot} eager={eager && index === 0} sizes={wide ? IN_PAGE : IN_CARD} />
             </button>
           </li>
         ))}
@@ -160,7 +170,7 @@ export function Album({ shots, locale, eager }: AlbumProps) {
           </li>
         ))}
       </ul>
-      {open && <Viewer shots={shots} at={at} t={t} onMove={move} onClose={() => setOpen(false)} />}
+      {open && <Viewer shots={shots} at={at} t={t} onMove={move} onClose={close} />}
     </figure>
   );
 }

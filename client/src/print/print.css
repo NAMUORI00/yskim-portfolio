@@ -8,6 +8,14 @@
 }
 
 .print-root {
+  /* 화면 폭이 달라도 인쇄본의 글자 크기는 같습니다 */
+  --f-page: 21px;
+  --f-section: 17px;
+  --f-name: 16px;
+  --f-title: 14.5px;
+  --f-body: 14px;
+  --f-note: 13px;
+  --f-mini: 12px;
   width: auto;
   max-width: none;
   margin: 0;
@@ -144,6 +152,10 @@
 
 .sheet .highlights span {
   font-size: 12px;
+}
+
+.sheet .highlights small {
+  font-size: 12.5px;
 }
 
 .sheet .rows > li {

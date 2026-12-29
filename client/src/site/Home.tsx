@@ -172,15 +172,33 @@ export function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
+type ProjectRow = [label: string, body: ReactNode];
+
+function ProjectRows({ rows }: { rows: ProjectRow[] }) {
+  return (
+    <dl className="project-rows">
+      {rows.map(([label, body]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** 넓은 화면에서는 그림 옆에 문제부터 구현까지 두고, 결과는 그 아래에 나란히 놓습니다. */
 function ProjectCard({ project, locale, t, eager }: { project: Project; locale: Locale; t: Copy; eager: boolean }) {
-  const rows: [string, ReactNode][] = [
+  const work: ProjectRow[] = [
     [t.problem, <Lines items={project.problem} />],
     [t.solution, <Lines items={project.solution} />],
     [t.system, <NamedList items={project.system} />],
+  ];
+  if (project.scale) work.unshift([t.scale, <NamedList items={project.scale} />]);
+  const outcome: ProjectRow[] = [
     [t.result, <ResultList project={project} />],
     [t.stack, <TechList ids={project.stack} />],
   ];
-  if (project.scale) rows.unshift([t.scale, <NamedList items={project.scale} />]);
   return (
     <article className="project" id={project.slug}>
       <header>
@@ -201,14 +219,8 @@ function ProjectCard({ project, locale, t, eager }: { project: Project; locale: 
       </header>
       <div className="project-body">
         <ProjectFigure id={project.figure} locale={locale} eager={eager} />
-        <dl className="project-rows">
-          {rows.map(([label, body]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{body}</dd>
-            </div>
-          ))}
-        </dl>
+        <ProjectRows rows={work} />
+        <ProjectRows rows={outcome} />
       </div>
     </article>
   );

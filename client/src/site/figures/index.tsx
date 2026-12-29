@@ -219,7 +219,7 @@ function OndeviceFigure({ locale }: FigureProps) {
 }
 
 /** 대표 그림. 화면이 있는 프로젝트는 실제 화면을 둡니다. */
-export function ProjectFigure({ id, locale, eager }: FigureProps & { id: FigureId; eager?: boolean }) {
+export function ProjectFigure({ id, locale, eager, wide }: FigureProps & { id: FigureId; eager?: boolean; wide?: boolean }) {
   const t = FIGURE_COPY[locale];
   switch (id) {
     case "vlm":
@@ -232,7 +232,7 @@ export function ProjectFigure({ id, locale, eager }: FigureProps & { id: FigureI
       return <PhoneShots shots={t.ondevice.shots} locale={locale} eager={eager} />;
     case "farm":
     case "gpu":
-      return <Album shots={t[id].shots} locale={locale} eager={eager} />;
+      return <Album shots={t[id].shots} locale={locale} eager={eager} wide={wide} />;
   }
 }
 
