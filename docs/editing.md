@@ -10,11 +10,13 @@
 | 영어 글 | `content/i18n/portfolio.en.json` |
 | 메뉴와 이름표 | `client/src/site/copy.ts` |
 | 메뉴와 화면의 차례 | `client/src/site/Layout.tsx`의 `SECTION_ICONS` |
-| 프로젝트 그림 | `client/src/site/figures/` |
+| 프로젝트 그림과 앨범 | `client/src/site/figures/`, 앨범의 화면 이름과 설명은 `copy.ts`의 `shots` |
+| 앨범에 넣는 화면 | `client/public/images/<이름>-<ko, en>-<1200, 2160>.webp`, 가로 세로 16:10 |
+| 결과의 비교 막대 | `content/portfolio.json`의 `projects[].result[].chart` |
 | 기술 이름과 아이콘 | `client/src/site/tech.ts` |
 | 색과 간격 | `client/src/site/site.css`, 인쇄본은 `client/src/print/print.css` |
 
-`pnpm dev`를 실행하고 `http://localhost:3000/admin`을 열면 두 JSON을 폼으로 고칠 수 있습니다. 저장은 개발 서버에서만 되고, 배포된 사이트의 `/admin`은 안내만 보여 줍니다. 저장할 때 두 언어의 형식, 링크, 숫자가 맞는지 검사합니다.
+`pnpm dev`를 실행하고 `http://localhost:3000/admin`을 열면 두 JSON을 폼으로 고칠 수 있습니다. 저장은 개발 서버에서만 되고, 배포된 사이트의 `/admin`은 안내만 보여 줍니다. 저장할 때 두 언어의 형식, 링크, 숫자가 맞는지 검사합니다. 비교 막대의 값은 편집 화면의 원본 탭에서 고칩니다.
 
 ## PDF
 
