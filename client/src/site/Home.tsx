@@ -16,6 +16,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { ChartView } from "./charts";
 import { getContent, type Locale } from "./content";
 import { COPY, type Copy } from "./copy";
 import { ProjectFigure } from "./figures";
@@ -71,7 +72,7 @@ export function Lines({ items }: { items: string[] }) {
   );
 }
 
-/** 건수로 말하는 성과. 한 줄에 하나씩 이름, 건수, 내용을 적습니다. 인쇄본에서는 링크 없이 씁니다. */
+/** 건수로 말하는 성과. 이름과 건수 옆에 무엇인지, 그 아래에 무슨 일을 했는지 적습니다. 인쇄본에서는 링크 없이 씁니다. */
 export function Highlights({ items, size, linked }: { items: Portfolio["highlights"]; size: number; linked?: boolean }) {
   return (
     <ul className="highlights">
@@ -86,6 +87,9 @@ export function Highlights({ items, size, linked }: { items: Portfolio["highligh
               <strong>{item.value}</strong>
               <span>
                 <Phrases>{item.note}</Phrases>
+                <small>
+                  <Phrases>{item.more}</Phrases>
+                </small>
               </span>
             </Row>
           </li>
@@ -121,10 +125,11 @@ export function ProjectLinks({ project, t }: { project: Project; t: Copy }) {
   );
 }
 
-export function SystemList({ project }: { project: Project }) {
+/** 이름과 설명을 짝지은 목록 */
+export function NamedList({ items }: { items: Project["system"] }) {
   return (
     <dl className="system-list">
-      {project.system.map(item => (
+      {items.map(item => (
         <div key={item.name}>
           <dt>{item.name}</dt>
           <dd>
@@ -136,6 +141,7 @@ export function SystemList({ project }: { project: Project }) {
   );
 }
 
+/** 결과마다 비교 막대와 조건을 함께 둡니다. */
 export function ResultList({ project }: { project: Project }) {
   return (
     <ul className="result-list">
@@ -144,6 +150,7 @@ export function ResultList({ project }: { project: Project }) {
           <strong>
             <Phrases>{item.value}</Phrases>
           </strong>
+          {item.chart && <ChartView chart={item.chart} />}
           <span>
             <Phrases>{item.note}</Phrases>
           </span>
@@ -169,10 +176,11 @@ function ProjectCard({ project, locale, t, eager }: { project: Project; locale: 
   const rows: [string, ReactNode][] = [
     [t.problem, <Lines items={project.problem} />],
     [t.solution, <Lines items={project.solution} />],
-    [t.system, <SystemList project={project} />],
+    [t.system, <NamedList items={project.system} />],
     [t.result, <ResultList project={project} />],
     [t.stack, <TechList ids={project.stack} />],
   ];
+  if (project.scale) rows.unshift([t.scale, <NamedList items={project.scale} />]);
   return (
     <article className="project" id={project.slug}>
       <header>
@@ -332,7 +340,7 @@ function Careers({ content, t }: SectionProps) {
     <Section id="careers" t={t}>
       <ul className="rows">
         {content.careers.map(career => (
-          <Row key={career.period} side={career.period}>
+          <Row key={career.period} side={career.period.replace(", ", "\n")}>
             <h3>
               {career.org} <span>{career.role}</span>
             </h3>

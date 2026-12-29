@@ -2,11 +2,10 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { Link, Redirect } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ChartView } from "./charts";
 import { findProject, getContent } from "./content";
 import { COPY } from "./copy";
-import { ProjectExtra, ProjectFigure, ProjectFlow } from "./figures";
-import { Lines, ProjectLinks, ResultList, SystemList } from "./Home";
+import { ProjectFigure, ProjectFlow } from "./figures";
+import { Lines, NamedList, ProjectLinks, ResultList } from "./Home";
 import { Layout } from "./Layout";
 import { usePageMetadata } from "./metadata";
 import type { Project } from "./schema";
@@ -112,6 +111,11 @@ export default function ProjectPage({ slug }: { slug: string }) {
         <div className="project-cover">
           <ProjectFigure id={project.figure} locale={locale} eager />
         </div>
+        {project.scale && (
+          <Part title={t.scale}>
+            <NamedList items={project.scale} />
+          </Part>
+        )}
         <Part title={t.problem}>
           <p>{detail.problem}</p>
         </Part>
@@ -127,18 +131,10 @@ export default function ProjectPage({ slug }: { slug: string }) {
           </ol>
         </Part>
         <Part title={t.system}>
-          <SystemList project={project} />
-          <ProjectExtra id={project.figure} locale={locale} />
+          <NamedList items={project.system} />
         </Part>
         <Part title={t.result}>
           <ResultList project={project} />
-          {detail.charts.length > 0 && (
-            <div className="charts">
-              {detail.charts.map(chart => (
-                <ChartView key={chart.title} chart={chart} />
-              ))}
-            </div>
-          )}
           {detail.table && <ResultTable table={detail.table} />}
         </Part>
         {detail.decisions.length > 0 && (

@@ -30,8 +30,17 @@ function checkLinks(label: string, content: Portfolio, problems: string[]): void
     if (!slugs.includes(item.project)) problems.push(`${label}: 논문이나 특허가 없는 프로젝트를 가리킵니다, ${item.project}`);
 }
 
-/** 글 속의 수를 모읍니다. '제1저자'의 1은 영어에서 First 로 쓰므로 세지 않습니다. */
-const numbers = (text: string) => (text.replaceAll("제1저자", "").match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
+/** 글 속의 수를 모읍니다. '제1저자'의 1은 영어에서 First 로 쓰므로 세지 않고, 억과 천만은 영어처럼 백만 단위로 바꿔 셉니다. */
+const numbers = (text: string) =>
+  (
+    text
+      .replaceAll("제1저자", "")
+      .replace(/(\d+)억/g, (_, value) => `${Number(value) * 100}`)
+      .replace(/(\d+)천만/g, (_, value) => `${Number(value) * 10}`)
+      .match(/\d+(?:[.,]\d+)*/g) ?? []
+  )
+    .sort()
+    .join(" ");
 
 function compare(ko: unknown, en: unknown, path: string, problems: string[]): void {
   if (typeof ko === "string" && typeof en === "string") {

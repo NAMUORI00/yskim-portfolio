@@ -205,6 +205,10 @@
   padding-block: 3px;
 }
 
+.sheet .grants span {
+  font-size: 11.8px;
+}
+
 .index li {
   border-bottom: 1px solid var(--line);
 }
@@ -286,6 +290,10 @@
   margin-top: 12px;
 }
 
+.sheet-top:has(.is-phone) {
+  grid-template-columns: 404px minmax(0, 1fr);
+}
+
 .sheet-top h2:not(:first-child) {
   margin-top: 9px;
 }
@@ -336,7 +344,7 @@ ol.columns h3::before {
 .sheet .result-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px 20px;
+  gap: 8px 24px;
 }
 
 .sheet .result-list li {
@@ -351,28 +359,8 @@ ol.columns h3::before {
   font-size: 11.6px;
 }
 
-/* 결과 요약은 왼쪽, 그래프나 표는 오른쪽 */
-.result-beside {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 18px;
-}
-
-.result-beside .result-list {
-  grid-template-columns: 1fr;
-  align-content: start;
-  gap: 7px;
-}
-
-.evidence {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-}
-
-.sheet .chart figcaption {
-  margin-bottom: 5px;
-  font-size: 12.3px;
+.sheet .chart {
+  font-size: 11.8px;
 }
 
 .sheet .chart-legend {
@@ -382,10 +370,6 @@ ol.columns h3::before {
 .sheet .chart-legend i {
   width: 9px;
   height: 9px;
-}
-
-.sheet .stack-row {
-  font-size: 11.8px;
 }
 
 .sheet .stack-row + .stack-row {
@@ -402,28 +386,15 @@ ol.columns h3::before {
   line-height: 17px;
 }
 
-.sheet .bar-rows {
-  gap: 5px;
-  font-size: 11.8px;
-}
-
-.sheet .bar-row {
-  grid-template-columns: 124px minmax(0, 1fr);
-  gap: 10px;
-}
-
 .sheet .bar-track {
-  gap: 7px;
-  padding-right: 44px;
+  padding-block: 3px;
 }
 
 .sheet .bar {
-  height: 13px;
-  border-radius: 0 3px 3px 0;
+  height: 11px;
 }
 
-.sheet .table-figure,
-.result-beside .table-figure {
+.sheet .table-figure {
   margin-top: 0;
 }
 
@@ -431,13 +402,28 @@ ol.columns h3::before {
   font-size: 11.9px;
 }
 
-.sheet .shot-figure {
-  margin-top: 0;
+.shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
 }
 
-.sheet .shot-figure figcaption {
-  margin-top: 6px;
-  font-size: 11.2px;
+.shot-grid > li:only-child {
+  grid-column: 1 / -1;
+}
+
+.shot-grid.is-phone {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.shot-grid p {
+  margin-top: 4px;
+  font-size: 11.4px;
+}
+
+.shot-grid.is-phone p {
+  text-align: center;
 }
 
 .sheet .table-figure > figcaption {

@@ -1,10 +1,9 @@
 /* A4 인쇄본(/print). 포트폴리오 PDF 는 이 화면에서 만듭니다. ?blind=1 을 붙이면 개인 정보를 뺀 판이 나옵니다. */
 import { useEffect, type ReactNode } from "react";
-import { ChartView } from "@/site/charts";
 import { getContent } from "@/site/content";
 import { COPY } from "@/site/copy";
-import { ProjectExtra, ProjectFigure, ProjectFlow } from "@/site/figures";
-import { Highlights, Lines, ProjectMeta, ResultList, SkillList, SystemList } from "@/site/Home";
+import { PrintFigure, PrintShots, ProjectFlow } from "@/site/figures";
+import { Highlights, Lines, NamedList, ProjectMeta, ResultList, SkillList } from "@/site/Home";
 import { ResultTable } from "@/site/ProjectPage";
 import type { Portfolio, Project } from "@/site/schema";
 import { TechList } from "@/site/TechIcon";
@@ -76,7 +75,7 @@ function Summary({ content, blind, pageOf }: { content: Portfolio; blind: boolea
       <Block title={t.nav.careers}>
         <ul className="rows">
           {careers.map(career => (
-            <Row key={career.period} side={career.period}>
+            <Row key={career.period} side={career.period.replace(", ", "\n")}>
               <h3>
                 {career.org}, {career.role}
               </h3>
@@ -195,12 +194,12 @@ function Header({ project }: { project: Project }) {
 function Top({ project }: { project: Project }) {
   return (
     <div className="sheet-top">
-      <ProjectFigure id={project.figure} locale="ko" eager sizes="1200px" />
+      <PrintFigure id={project.figure} />
       <div>
         <h2>{t.problem}</h2>
         <p>{project.detail.problem}</p>
         <h2>{t.system}</h2>
-        <SystemList project={project} />
+        <NamedList items={project.system} />
       </div>
     </div>
   );
@@ -219,27 +218,6 @@ function Solution({ project }: { project: Project }) {
           </li>
         ))}
       </ol>
-    </Block>
-  );
-}
-
-/** 결과 요약과 근거. 근거가 되는 그래프나 표는 오른쪽에 둡니다. */
-function Result({ project }: { project: Project }) {
-  const { charts, table } = project.detail;
-  return (
-    <Block title={t.result}>
-      <div className={charts.length > 0 || table ? "result-beside" : undefined}>
-        <ResultList project={project} />
-        {charts.length > 0 ? (
-          <div className="evidence">
-            {charts.map(chart => (
-              <ChartView key={chart.title} chart={chart} />
-            ))}
-          </div>
-        ) : (
-          table && <ResultTable table={table} />
-        )}
-      </div>
     </Block>
   );
 }
@@ -271,35 +249,44 @@ function Conditions({ project }: { project: Project }) {
   );
 }
 
-/** 프로젝트 하나를 한 쪽에 담습니다. 그래프와 검증 표가 모두 있는 프로젝트는 화면과 표를 다음 쪽에 둡니다. */
+/** 프로젝트 하나를 한 쪽에 담습니다. 컴퓨터 화면을 캡처한 프로젝트는 나머지 화면과 검증 내용을 다음 쪽에 둡니다. */
 function projectSheets(project: Project): ReactNode[] {
-  const { charts, table } = project.detail;
-  if (charts.length > 0 && table)
-    return [
-      <article className="project-sheet" id={project.slug}>
-        <Header project={project} />
-        <Top project={project} />
-        <Solution project={project} />
-        <Result project={project} />
-        <Decisions project={project} />
-      </article>,
-      <article className="project-sheet">
-        <h2 className="sheet-continued">{project.name}</h2>
-        <ProjectExtra id={project.figure} locale="ko" eager sizes="2160px" />
-        <Block title={table.title}>
-          <ResultTable table={table} plain />
-        </Block>
-        <Conditions project={project} />
-      </article>,
-    ];
-  return [
+  const { figure } = project;
+  const { table } = project.detail;
+  const checks = (
+    <>
+      <Decisions project={project} />
+      <Conditions project={project} />
+    </>
+  );
+  const first = (
     <article className="project-sheet" id={project.slug}>
       <Header project={project} />
       <Top project={project} />
+      {project.scale && (
+        <Block title={t.scale}>
+          <NamedList items={project.scale} />
+        </Block>
+      )}
       <Solution project={project} />
-      <Result project={project} />
-      <Decisions project={project} />
-      <Conditions project={project} />
+      <Block title={t.result}>
+        <ResultList project={project} />
+      </Block>
+      {figure !== "farm" && figure !== "gpu" && checks}
+    </article>
+  );
+  if (figure !== "farm" && figure !== "gpu") return [first];
+  return [
+    first,
+    <article className="project-sheet">
+      <h2 className="sheet-continued">{project.name}</h2>
+      <PrintShots id={figure} />
+      {table && (
+        <Block title={table.title}>
+          <ResultTable table={table} plain />
+        </Block>
+      )}
+      {checks}
     </article>,
   ];
 }

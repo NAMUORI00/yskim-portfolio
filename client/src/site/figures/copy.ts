@@ -1,4 +1,5 @@
 /* 그림 안의 글 */
+import type { Shot } from "../Album";
 import type { Locale } from "../content";
 
 /** 처리 흐름의 한 칸. made 는 설계하고 구현한 단계입니다. */
@@ -9,6 +10,7 @@ interface Step {
   made?: boolean;
 }
 const steps = (...items: Step[]) => items;
+const shots = (...items: Shot[]) => items;
 
 const ko = {
   legend: "초록색은 설계하고 구현한 단계",
@@ -25,9 +27,13 @@ const ko = {
     hidden: { answer: "답변 보류", reason: "기둥에 가려 보이지 않음", scene: "CCTV 화면 2, 차 문이 기둥에 가려짐" },
   },
   farm: {
-    alt: "스마트팜 대시보드. 온실 3D 모형에 센서 경보와 재배 베드가 표시되고 오른쪽에 먼저 확인할 일이 나옵니다.",
-    chatAlt: "스마트팜 대시보드의 AI 상담. 답변에 출처 번호가 있고 점검 순서가 이어집니다.",
-    chatCaption: "AI 상담 화면. 답마다 근거 문서 번호를 표시하고, 센서 이상이 의심되면 설비 제어를 보류",
+    shots: shots(
+      { file: "farm-3d-ko", title: "온실 현황", text: "3D 모형에 경보 구역 표시" },
+      { file: "farm-chat-ko", title: "AI 상담", text: "근거 문서 번호가 달린 답변과 점검 순서" },
+      { file: "farm-equip-ko", title: "설비 제어", text: "센서 이상이 의심되는 구역은 조작 보류" },
+      { file: "farm-env-ko", title: "센서 기록", text: "구역별 측정값과 재배 기준 비교" },
+      { file: "farm-lib-ko", title: "자료실", text: "답변에 쓰는 재배 문서와 인용 횟수" }
+    ),
     inputs: [
       { icon: "docs", title: "재배 문서" },
       { icon: "camera", title: "카메라" },
@@ -82,21 +88,30 @@ const ko = {
     rewritten: "다시 씀",
   },
   ondevice: {
-    question: "의료 질문 입력",
-    steps: [
-      { icon: "search", title: "의료 문답 검색", text: "기기에 저장한 자료, 평균 4.5ms" },
-      { icon: "model", title: "Gemma 4 E2B", text: "LiteRT-LM으로 기기 안에서 실행" },
-      { icon: "answer", title: "답변과 근거", text: "참고한 문답을 함께 표시" },
-    ],
+    shots: shots(
+      { file: "app-question", title: "질문 입력", text: "인터넷 없이 실행" },
+      { file: "app-writing", title: "답변 생성", text: "기기 안의 Gemma 4 E2B가 작성" },
+      { file: "app-answer", title: "답변과 근거", text: "참고한 의료 문답을 답변 아래에 표시" }
+    ),
+    flow: steps(
+      { icon: "question", title: "의료 질문 입력", text: "인터넷 권한이 없는 앱" },
+      { icon: "search", title: "의료 문답 검색", text: "기기에 저장한 자료, 평균 4.5ms", made: true },
+      { icon: "model", title: "Gemma 4 E2B", text: "LiteRT-LM으로 기기 안에서 실행", made: true },
+      { icon: "answer", title: "답변과 근거", text: "참고한 문답을 함께 표시", made: true }
+    ),
     device: "스마트폰",
     server: "외부 서버",
     blocked: "인터넷 권한 없음",
     label: "스마트폰 안에서 의료 문답 검색, 답변 생성, 근거 표시가 이어지고 외부 서버로는 보내지 않음",
   },
   gpu: {
-    alt: "GPU 서버 관리 화면. GPU 8장의 사용률과 연구실별 배정이 선으로 이어져 있습니다.",
-    labAlt: "연구실 화면. 연구실 하나의 GPU, CPU, 메모리, 디스크, 네트워크 사용량과 구성이 나옵니다.",
-    labCaption: "연구실 화면. 계정, SSH 포트, 컨테이너, GPU의 연결과 자원 사용량 확인",
+    shots: shots(
+      { file: "gpu-home-ko", title: "서버 현황", text: "GPU 8장의 사용률과 연구실별 배정" },
+      { file: "gpu-lab-ko", title: "연구실 관리", text: "계정, 컨테이너, GPU 구성과 자원 사용량" },
+      { file: "gpu-records-ko", title: "사용 기록", text: "연구실과 계정별 GPU 사용 시간" },
+      { file: "gpu-cleanup-ko", title: "디스크 정리", text: "용량을 차지하는 항목과 정리 가능한 용량" },
+      { file: "gpu-manual-ko", title: "이용 안내서", text: "계정별 접속 방법을 PDF로 자동 생성" }
+    ),
     flow: steps(
       { icon: "web", title: "웹 화면", text: "관리자 권한 없는 계정으로 실행", made: true },
       { icon: "guard", title: "권한 작업 프로세스", text: "연구실과 GPU 허용 목록 검사", made: true },
@@ -122,9 +137,13 @@ const en: typeof ko = {
     hidden: { answer: "Answer withheld", reason: "Hidden behind a pillar", scene: "CCTV view 2, car door hidden by a pillar" },
   },
   farm: {
-    alt: "Smart farm dashboard. A 3D greenhouse model shows a sensor alarm and the beds, with items to check first on the right.",
-    chatAlt: "AI assistant in the smart farm dashboard. The answer carries source numbers and a checklist follows.",
-    chatCaption: "AI assistant. Every answer shows its source numbers, and device control is held while a sensor looks faulty",
+    shots: shots(
+      { file: "farm-3d-en", title: "Greenhouse", text: "Alarm zone shown on a 3D model" },
+      { file: "farm-chat-en", title: "AI assistant", text: "Answers with source numbers and a checklist" },
+      { file: "farm-equip-en", title: "Equipment", text: "Control on hold where a sensor looks faulty" },
+      { file: "farm-env-en", title: "Sensor history", text: "Readings by zone against the growing range" },
+      { file: "farm-lib-en", title: "Library", text: "Growing guides used for answers and how often" }
+    ),
     inputs: [
       { icon: "docs", title: "Growing guides" },
       { icon: "camera", title: "Cameras" },
@@ -179,21 +198,30 @@ const en: typeof ko = {
     rewritten: "Rewritten",
   },
   ondevice: {
-    question: "Medical question",
-    steps: [
-      { icon: "search", title: "Medical Q&A search", text: "Data stored on the device, 4.5 ms on average" },
-      { icon: "model", title: "Gemma 4 E2B", text: "Runs on the device with LiteRT-LM" },
-      { icon: "answer", title: "Answer and sources", text: "Shows the Q&A it relied on" },
-    ],
+    shots: shots(
+      { file: "app-question", title: "Question", text: "Runs without the internet" },
+      { file: "app-writing", title: "Writing", text: "Gemma 4 E2B writes on the device" },
+      { file: "app-answer", title: "Answer and sources", text: "The medical Q&A used is shown below the answer" }
+    ),
+    flow: steps(
+      { icon: "question", title: "Medical question", text: "App without internet permission" },
+      { icon: "search", title: "Medical Q&A search", text: "Data stored on the device, 4.5 ms on average", made: true },
+      { icon: "model", title: "Gemma 4 E2B", text: "Runs on the device with LiteRT-LM", made: true },
+      { icon: "answer", title: "Answer and sources", text: "Shows the Q&A it relied on", made: true }
+    ),
     device: "Smartphone",
     server: "External server",
     blocked: "No internet permission",
     label: "Search, answer generation and source display all run inside the phone and nothing is sent to an external server",
   },
   gpu: {
-    alt: "GPU server management screen. Usage of eight GPUs is linked to the labs they are assigned to.",
-    labAlt: "Lab page. GPU, CPU, memory, disk and network use of one lab and how it is set up.",
-    labCaption: "Lab page. Accounts, SSH port, container and GPUs in one line, with resource use",
+    shots: shots(
+      { file: "gpu-home-en", title: "Server status", text: "Use of 8 GPUs and the lab each belongs to" },
+      { file: "gpu-lab-en", title: "Lab page", text: "Accounts, container, GPUs and resource use" },
+      { file: "gpu-records-en", title: "Usage history", text: "GPU hours by lab and account" },
+      { file: "gpu-cleanup-en", title: "Disk cleanup", text: "What takes up space and what can be cleared" },
+      { file: "gpu-manual-en", title: "Access guide", text: "PDF with sign-in steps for each account" }
+    ),
     flow: steps(
       { icon: "web", title: "Web app", text: "Runs without admin rights", made: true },
       { icon: "guard", title: "Privileged process", text: "Checks the lab and GPU allow lists", made: true },

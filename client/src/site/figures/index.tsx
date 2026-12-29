@@ -1,6 +1,6 @@
 /*
  * 프로젝트마다 한 장씩 두는 그림. 글은 HTML 로, 장면과 아이콘은 SVG 로 그려 좁은 화면에서도 글자 크기가 줄지 않습니다.
- * 대시보드와 관리 화면은 실제 화면을 캡처한 이미지입니다.
+ * 대시보드, 관리 화면, 앱은 실제 화면을 캡처한 이미지입니다.
  */
 import {
   ArrowDown,
@@ -31,6 +31,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "wouter";
+import { Album, PhoneShots, ShotGrid } from "../Album";
 import type { Locale } from "../content";
 import type { FigureId } from "../schema";
 import { CctvScene } from "./CctvScene";
@@ -65,38 +66,6 @@ const icon = (name: string) => {
 
 interface FigureProps {
   locale: Locale;
-}
-
-/** 캡처 이미지. 폭에 맞는 파일을 고르게 두 가지 크기를 둡니다. */
-export function Screenshot({
-  name,
-  locale,
-  alt,
-  ratio,
-  eager,
-  sizes = "(max-width: 860px) 100vw, 600px",
-}: {
-  name: string;
-  locale: Locale;
-  alt: string;
-  ratio: [number, number];
-  eager?: boolean;
-  sizes?: string;
-}) {
-  const base = `/images/${name}-${locale}`;
-  return (
-    <img
-      className="shot"
-      src={`${base}-1200.webp`}
-      srcSet={`${base}-1200.webp 1200w, ${base}-2160.webp 2160w`}
-      sizes={sizes}
-      width={ratio[0]}
-      height={ratio[1]}
-      alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-    />
-  );
 }
 
 function VlmFigure({ locale }: FigureProps) {
@@ -215,15 +184,16 @@ function RevisionFigure({ locale }: FigureProps) {
 
 function OndeviceFigure({ locale }: FigureProps) {
   const t = FIGURE_COPY[locale].ondevice;
+  const [question, ...steps] = t.flow;
   return (
     <div className="fig fig-ondevice" role="group" aria-label={t.label}>
       <div className="phone">
         <p className="phone-name">{t.device}</p>
         <p className="phone-question">
           <MessageSquareText size={15} strokeWidth={1.8} aria-hidden="true" />
-          {t.question}
+          {question.title}
         </p>
-        {t.steps.map(step => (
+        {steps.map(step => (
           <div key={step.title}>
             <ArrowDown className="phone-arrow" size={13} strokeWidth={2} aria-hidden="true" />
             <p className="phone-step">
@@ -248,36 +218,33 @@ function OndeviceFigure({ locale }: FigureProps) {
   );
 }
 
-interface ShotProps extends FigureProps {
-  eager?: boolean;
-  sizes?: string;
-}
-
-function FarmFigure(props: ShotProps) {
-  return <Screenshot name="farm-3d" alt={FIGURE_COPY[props.locale].farm.alt} ratio={[2160, 1350]} {...props} />;
-}
-
-function GpuFigure(props: ShotProps) {
-  return <Screenshot name="gpu-home" alt={FIGURE_COPY[props.locale].gpu.alt} ratio={[2160, 1191]} {...props} />;
-}
-
-/** 대표 그림 */
-export function ProjectFigure({ id, locale, eager, sizes }: { id: FigureId; locale: Locale; eager?: boolean; sizes?: string }) {
+/** 대표 그림. 화면이 있는 프로젝트는 실제 화면을 둡니다. */
+export function ProjectFigure({ id, locale, eager }: FigureProps & { id: FigureId; eager?: boolean }) {
+  const t = FIGURE_COPY[locale];
   switch (id) {
     case "vlm":
       return <VlmFigure locale={locale} />;
-    case "farm":
-      return <FarmFigure locale={locale} eager={eager} sizes={sizes} />;
     case "rag":
       return <RagFigure locale={locale} />;
     case "revision":
       return <RevisionFigure locale={locale} />;
     case "ondevice":
-      return <OndeviceFigure locale={locale} />;
+      return <PhoneShots shots={t.ondevice.shots} locale={locale} eager={eager} />;
+    case "farm":
     case "gpu":
-      return <GpuFigure locale={locale} eager={eager} sizes={sizes} />;
+      return <Album shots={t[id].shots} locale={locale} eager={eager} />;
   }
 }
+
+/** 인쇄본의 대표 그림. 넘길 수 없으므로 컴퓨터 화면은 첫 장만 둡니다. */
+export function PrintFigure({ id }: { id: FigureId }) {
+  if (id === "farm" || id === "gpu") return <ShotGrid shots={FIGURE_COPY.ko[id].shots.slice(0, 1)} />;
+  if (id === "ondevice") return <ShotGrid shots={FIGURE_COPY.ko.ondevice.shots} phone />;
+  return <ProjectFigure id={id} locale="ko" />;
+}
+
+/** 인쇄본의 다음 쪽에 두는 나머지 화면 */
+export const PrintShots = ({ id }: { id: "farm" | "gpu" }) => <ShotGrid shots={FIGURE_COPY.ko[id].shots.slice(1)} />;
 
 type FlowStep = (typeof FIGURE_COPY)["ko"]["gpu"]["flow"][number];
 
@@ -343,10 +310,10 @@ function FarmFlow({ locale, plain }: FigureProps & { plain?: boolean }) {
   );
 }
 
-/** 처리 흐름. 스마트폰 앱은 대표 그림이 곧 흐름이라 따로 그리지 않습니다. plain 은 링크 없이 그립니다(인쇄본). */
+/** 처리 흐름. plain 은 링크 없이 가로로 그립니다(인쇄본). */
 export function ProjectFlow({ id, locale, plain }: { id: FigureId; locale: Locale; plain?: boolean }) {
   const t = FIGURE_COPY[locale];
-  if (id === "ondevice") return null;
+  if (id === "ondevice" && !plain) return <OndeviceFigure locale={locale} />;
   return (
     <figure className="flow-figure">
       {id === "farm" ? <FarmFlow locale={locale} plain={plain} /> : <StepFlow steps={t[id].flow} />}
@@ -356,34 +323,4 @@ export function ProjectFlow({ id, locale, plain }: { id: FigureId; locale: Local
       </figcaption>
     </figure>
   );
-}
-
-/** 상세 페이지에 한 장 더 두는 화면 */
-export function ProjectExtra({
-  id,
-  locale,
-  eager,
-  sizes = "(max-width: 960px) 100vw, 1060px",
-}: {
-  id: FigureId;
-  locale: Locale;
-  eager?: boolean;
-  sizes?: string;
-}) {
-  const t = FIGURE_COPY[locale];
-  if (id === "farm")
-    return (
-      <figure className="shot-figure">
-        <Screenshot name="farm-chat" locale={locale} alt={t.farm.chatAlt} ratio={[2160, 1350]} eager={eager} sizes={sizes} />
-        <figcaption>{t.farm.chatCaption}</figcaption>
-      </figure>
-    );
-  if (id === "gpu")
-    return (
-      <figure className="shot-figure">
-        <Screenshot name="gpu-lab" locale={locale} alt={t.gpu.labAlt} ratio={[2160, 1286]} eager={eager} sizes={sizes} />
-        <figcaption>{t.gpu.labCaption}</figcaption>
-      </figure>
-    );
-  return null;
 }

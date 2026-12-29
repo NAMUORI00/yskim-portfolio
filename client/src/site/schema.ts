@@ -27,7 +27,9 @@ const barChart = z.object({
   rows: z.array(z.object({ label: text, value: z.number(), display: text, strong: z.boolean().optional() })),
 });
 
+const chart = z.discriminatedUnion("type", [stackChart, barChart]);
 const titled = z.object({ title: text, text });
+const named = z.object({ name: text, text });
 
 const project = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -38,8 +40,10 @@ const project = z.object({
   role: text,
   problem: texts.min(1),
   solution: texts.min(1),
-  system: z.array(z.object({ name: text, text })).min(1),
-  result: z.array(z.object({ value: text, note: text })).min(1),
+  /** 장비와 이용 규모. 운영 프로젝트에만 적습니다. */
+  scale: z.array(named).min(1).optional(),
+  system: z.array(named).min(1),
+  result: z.array(z.object({ value: text, note: text, chart: chart.optional() })).min(1),
   stack: tech,
   links: z.array(z.object({ kind: z.enum(["paper", "code", "demo"]), href: z.string().url() })),
   figure: z.enum(FIGURES),
@@ -47,7 +51,6 @@ const project = z.object({
     problem: text,
     steps: z.array(titled).min(1),
     decisions: z.array(titled),
-    charts: z.array(z.discriminatedUnion("type", [stackChart, barChart])),
     table: z.object({ title: text, columns: texts, rows: z.array(texts), strongRow: z.number().optional() }).optional(),
     conditions: texts,
   }),
@@ -65,7 +68,7 @@ export const portfolioSchema = z.object({
     intro: texts,
     contacts: z.array(z.object({ type: z.enum(["email", "github", "blog"]), label: text, href: text })),
   }),
-  highlights: z.array(z.object({ icon: z.enum(HIGHLIGHT_ICONS), value: text, label: text, note: text, to: text })),
+  highlights: z.array(z.object({ icon: z.enum(HIGHLIGHT_ICONS), value: text, label: text, note: text, more: text, to: text })),
   skills: z.array(z.object({ icon: z.enum(SKILL_ICONS), label: text, items: tech })),
   projects: z.array(project),
   papers: z.array(
@@ -97,5 +100,5 @@ export const portfolioSchema = z.object({
 
 export type Portfolio = z.infer<typeof portfolioSchema>;
 export type Project = Portfolio["projects"][number];
-export type Chart = Project["detail"]["charts"][number];
+export type Chart = z.infer<typeof chart>;
 export type FigureId = Project["figure"];

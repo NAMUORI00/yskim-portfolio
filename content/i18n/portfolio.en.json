@@ -39,13 +39,15 @@
       "value": "4",
       "label": "First-author papers",
       "note": "1 in IEEE Access (SCIE), 1 in a KCI journal, 2 at Korean conferences",
+      "more": "Video question answering, document search RAG, LLM answer updates and on-device AI",
       "to": "papers"
     },
     {
       "icon": "patent",
       "value": "1",
       "label": "Patent in preparation",
-      "note": "Document search method for RAG, draft under review at a patent firm",
+      "note": "Document search method used in the smart farm RAG",
+      "more": "Invention disclosure and prior art search done, draft under review at a patent firm",
       "to": "papers"
     },
     {
@@ -53,20 +55,23 @@
       "value": "5",
       "label": "Funded research projects",
       "note": "1 with a company, 4 government-funded",
+      "more": "Company interviews, design, development, deployment and quality evaluation in the company project",
       "to": "grants"
     },
     {
       "icon": "server",
       "value": "4",
       "label": "Labs on a shared GPU server",
-      "note": "One DGX H200, 2025.06 to present",
+      "note": "NVIDIA DGX H200 with 8 GPUs, about KRW 700 million, 2025.06 to present",
+      "more": "Set up so labs share one server instead of each buying their own, with a web app I built for accounts and usage",
       "to": "gpu-server-portal"
     },
     {
       "icon": "work",
       "value": "3",
       "label": "Developer internships",
-      "note": "AI at Kakao, backend and frontend at Tilonsoft",
+      "note": "1 at Kakao (AI), 2 at Tilonsoft (full-stack)",
+      "more": "AI web service for sheet music, Spring Boot message board, next-generation VDI design",
       "to": "careers"
     },
     {
@@ -74,6 +79,7 @@
       "value": "5",
       "label": "Awards",
       "note": "Capstone top and excellence awards, hackathon excellence award and others",
+      "more": "Team lead in both capstones, app server and device firmware",
       "to": "awards"
     }
   ],
@@ -96,7 +102,12 @@
       "items": [
         "mcp",
         "claudecode",
-        "codex"
+        "codex",
+        "copilot",
+        "antigravity",
+        "opencode",
+        "pi",
+        "ohmypi"
       ]
     },
     {
@@ -172,7 +183,35 @@
       "result": [
         {
           "value": "Wrong answers 27 → 0, correct answers 140 → 247",
-          "note": "260 questions, compared with the same model given only a prompt to hold back"
+          "note": "260 questions, compared with the same model given only a prompt to hold back",
+          "chart": {
+            "type": "stack",
+            "title": "Answers to 260 questions",
+            "parts": [
+              "Correct",
+              "Wrong",
+              "Held back"
+            ],
+            "rows": [
+              {
+                "label": "Hold prompt only",
+                "values": [
+                  140,
+                  27,
+                  93
+                ]
+              },
+              {
+                "label": "Trained model",
+                "values": [
+                  247,
+                  0,
+                  13
+                ],
+                "strong": true
+              }
+            ]
+          }
         },
         {
           "value": "Held back on 835 of 836 views without evidence",
@@ -204,7 +243,7 @@
         "steps": [
           {
             "title": "View selection",
-            "text": "Picks the view that is likely to show the target. Views are scored with features from SigLIP2, Grounding DINO and DINOv2."
+            "text": "Scores the views with features from SigLIP2, Grounding DINO and DINOv2 and picks the one likely to show the target."
           },
           {
             "title": "Answerability check",
@@ -218,7 +257,7 @@
         "decisions": [
           {
             "title": "Labels rebuilt",
-            "text": "The first labels could be guessed from position data alone (AUROC 0.998 to 1.000), so a model trained on them could answer without looking at the video. I discarded them and rebuilt the labels from the field of view of each camera, on whether the target is really visible."
+            "text": "I discarded the first labels because they could be guessed from position data without the video (AUROC 0.998 to 1.000). The new labels use the field of view of each camera to tell whether the target is really visible."
           },
           {
             "title": "Evaluation rules fixed first",
@@ -227,36 +266,6 @@
           {
             "title": "Limit of view selection",
             "text": "View selection did better than picking by semantic similarity (150 correct answers), but tied at 247 with another selector fitted to the task, so the paper does not claim an advantage."
-          }
-        ],
-        "charts": [
-          {
-            "type": "stack",
-            "title": "Answers to 260 questions",
-            "parts": [
-              "Correct",
-              "Wrong",
-              "Held back"
-            ],
-            "rows": [
-              {
-                "label": "Hold prompt only",
-                "values": [
-                  140,
-                  27,
-                  93
-                ]
-              },
-              {
-                "label": "Trained model",
-                "values": [
-                  247,
-                  0,
-                  13
-                ],
-                "strong": true
-              }
-            ]
           }
         ],
         "conditions": [
@@ -306,7 +315,30 @@
       "result": [
         {
           "value": "Search accuracy (nDCG@10) 0.72 → 0.90",
-          "note": "Compared with merging keyword, vector and graph search at equal weight, no extra LLM call"
+          "note": "Compared with merging keyword, vector and graph search at equal weight, no extra LLM call",
+          "chart": {
+            "type": "bar",
+            "title": "Search accuracy on farming questions (nDCG@10)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Equal weights",
+                "value": 0.72,
+                "display": "0.72"
+              },
+              {
+                "label": "Weights per question type",
+                "value": 0.81,
+                "display": "0.81"
+              },
+              {
+                "label": "Weights per question",
+                "value": 0.9,
+                "display": "0.90",
+                "strong": true
+              }
+            ]
+          }
         },
         {
           "value": "Met all 6 system requirements",
@@ -364,31 +396,6 @@
           {
             "title": "Simulated greenhouse",
             "text": "Sensors and devices run in a simulator so the same alarms and changes can be tested many times. The greenhouse has 2 zones and 18 beds, based on a wasabi farm case."
-          }
-        ],
-        "charts": [
-          {
-            "type": "bar",
-            "title": "Search accuracy on farming questions (nDCG@10)",
-            "max": 1,
-            "rows": [
-              {
-                "label": "Equal weights",
-                "value": 0.72,
-                "display": "0.72"
-              },
-              {
-                "label": "Weights per question type",
-                "value": 0.81,
-                "display": "0.81"
-              },
-              {
-                "label": "Weights per question",
-                "value": 0.9,
-                "display": "0.90",
-                "strong": true
-              }
-            ]
           }
         ],
         "table": {
@@ -463,11 +470,47 @@
       "result": [
         {
           "value": "Search accuracy (nDCG@10) 0.72 → 0.81",
-          "note": "Compared with merging three searches at equal weight"
+          "note": "Compared with merging three searches at equal weight",
+          "chart": {
+            "type": "bar",
+            "title": "Search accuracy (nDCG@10)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Equal weights",
+                "value": 0.72,
+                "display": "0.72"
+              },
+              {
+                "label": "Weights per question type",
+                "value": 0.81,
+                "display": "0.81",
+                "strong": true
+              }
+            ]
+          }
         },
         {
           "value": "Response time 11.5 s → 8.5 s, about 26% shorter",
-          "note": "Jetson AGX Orin, compared with asking an LLM for the weights each time"
+          "note": "Jetson AGX Orin, compared with asking an LLM for the weights each time",
+          "chart": {
+            "type": "bar",
+            "title": "Response time on Jetson",
+            "max": 12,
+            "rows": [
+              {
+                "label": "LLM decides each time",
+                "value": 11.5,
+                "display": "11.5 s"
+              },
+              {
+                "label": "Stored weights",
+                "value": 8.5,
+                "display": "8.5 s",
+                "strong": true
+              }
+            ]
+          }
         }
       ],
       "stack": [
@@ -522,44 +565,6 @@
             "text": "Fixing one search setting can make answers to other questions worse. Functional tests and RAGAS evaluation run in GitHub Actions on every code change."
           }
         ],
-        "charts": [
-          {
-            "type": "bar",
-            "title": "Search accuracy (nDCG@10)",
-            "max": 1,
-            "rows": [
-              {
-                "label": "Equal weights",
-                "value": 0.72,
-                "display": "0.72"
-              },
-              {
-                "label": "Weights per question type",
-                "value": 0.81,
-                "display": "0.81",
-                "strong": true
-              }
-            ]
-          },
-          {
-            "type": "bar",
-            "title": "Response time on Jetson",
-            "max": 12,
-            "rows": [
-              {
-                "label": "LLM decides each time",
-                "value": 11.5,
-                "display": "11.5 s"
-              },
-              {
-                "label": "Stored weights",
-                "value": 8.5,
-                "display": "8.5 s",
-                "strong": true
-              }
-            ]
-          }
-        ],
         "conditions": [
           "Weights set on 20% of a public farming Q&A dataset and evaluated on 80%",
           "Response time is the median of 5 runs on NVIDIA Jetson AGX Orin",
@@ -598,12 +603,70 @@
       ],
       "result": [
         {
-          "value": "26.5% fewer generated sentences, all 110 answers match the current state",
-          "note": "Rule-based generator, counting the first draft, compared with rewriting the whole answer"
+          "value": "Answers matching the current state 50 → 110",
+          "note": "110 scenarios with sensor and device changes, compared with leaving the answer as it was",
+          "chart": {
+            "type": "bar",
+            "title": "Answers matching the current state (110 scenarios)",
+            "max": 110,
+            "rows": [
+              {
+                "label": "Left as is",
+                "value": 50,
+                "display": "50"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 110,
+                "display": "110",
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "value": "Generated sentences 6.18 → 4.55, 26.5% fewer",
+          "note": "Compared with rewriting the whole answer (also 110 matching), rule-based generator, counting the first draft",
+          "chart": {
+            "type": "bar",
+            "title": "Sentences generated per run",
+            "max": 7,
+            "rows": [
+              {
+                "label": "Whole answer rewritten",
+                "value": 6.18,
+                "display": "6.18"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 4.55,
+                "display": "4.55",
+                "strong": true
+              }
+            ]
+          }
         },
         {
           "value": "22.4% fewer LLM output tokens",
-          "note": "72 answers written by Qwen3-VL-8B, same comparison"
+          "note": "Average of 72 answers written by Qwen3-VL-8B, same comparison",
+          "chart": {
+            "type": "bar",
+            "title": "LLM output tokens per answer",
+            "max": 300,
+            "rows": [
+              {
+                "label": "Whole answer rewritten",
+                "value": 272.2,
+                "display": "272.2"
+              },
+              {
+                "label": "Changed sentences only",
+                "value": 211.4,
+                "display": "211.4",
+                "strong": true
+              }
+            ]
+          }
         }
       ],
       "stack": [
@@ -641,7 +704,6 @@
             "text": "If an LLM picked the sentences to fix, the result could change on every run. The method uses only fixed links and value differences, so the same input always changes the same sentences."
           }
         ],
-        "charts": [],
         "table": {
           "title": "Four methods compared (110 scenarios)",
           "columns": [
@@ -711,7 +773,25 @@
       "result": [
         {
           "value": "Answer relevancy (RAGAS) 0.52 → 0.69",
-          "note": "Same model with and without evidence search, measured on a PC"
+          "note": "Same model with and without evidence search, measured on a PC",
+          "chart": {
+            "type": "bar",
+            "title": "Answer relevancy (RAGAS)",
+            "max": 1,
+            "rows": [
+              {
+                "label": "Model only",
+                "value": 0.52,
+                "display": "0.52"
+              },
+              {
+                "label": "With evidence search",
+                "value": 0.69,
+                "display": "0.69",
+                "strong": true
+              }
+            ]
+          }
         },
         {
           "value": "Search and answer work in an app without internet permission",
@@ -760,26 +840,6 @@
             "text": "The model stayed the same and only the search was switched on and off, to see the effect of the search alone."
           }
         ],
-        "charts": [
-          {
-            "type": "bar",
-            "title": "Answer relevancy (RAGAS)",
-            "max": 1,
-            "rows": [
-              {
-                "label": "Model only",
-                "value": 0.52,
-                "display": "0.52"
-              },
-              {
-                "label": "With evidence search",
-                "value": 0.69,
-                "display": "0.69",
-                "strong": true
-              }
-            ]
-          }
-        ],
         "conditions": [
           "Answer quality was compared on a PC with Ollama",
           "App behavior was checked on a Pixel 7 Android emulator",
@@ -802,6 +862,28 @@
         "Separates containers by lab and account and manages GPU, CPU and memory limits",
         "A separate process checks allow lists before running tasks that need admin rights"
       ],
+      "scale": [
+        {
+          "name": "Hardware",
+          "text": "1 NVIDIA DGX H200 with 8 H200 GPUs, 1,128 GB of GPU memory"
+        },
+        {
+          "name": "Price",
+          "text": "About KRW 700 million, what a public institute paid for the same model (2025.04)"
+        },
+        {
+          "name": "Cloud price",
+          "text": "About KRW 60 million a month for the same 8 GPUs, close to the price of the server after 1 year, AWS list price (2026.12)"
+        },
+        {
+          "name": "Users",
+          "text": "4 labs, 19 accounts"
+        },
+        {
+          "name": "Operation",
+          "text": "Labs share one server instead of each buying their own, managed with software I built"
+        }
+      ],
       "system": [
         {
           "name": "Admin web",
@@ -822,8 +904,8 @@
           "note": "Used by Korean and international researchers"
         },
         {
-          "value": "New features applied without stopping running containers",
-          "note": "Resource limits changed and rolled back on the live server"
+          "value": "0 running jobs stopped in 5 updates",
+          "note": "2026.12, containers and GPU jobs compared before and after each update"
         }
       ],
       "stack": [
@@ -871,9 +953,9 @@
             "text": "When the workspaces of three of the four labs moved to the new layout, the old environments were kept so that a lab with a problem could be moved back."
           }
         ],
-        "charts": [],
         "conditions": [
           "Account creation, environment replacement, limit changes and rollback checked on the live DGX H200 server (Ubuntu 22.04)",
+          "The price is what the Korea Electronics Technology Institute published for its DGX H200, KRW 699,798,000. The cloud price is AWS p5en.48xlarge at USD 63.296 an hour (30 days, 24 hours, KRW 1,335.4 to USD 1)",
           "Lab names and usage in the screenshots are sample values"
         ]
       }
@@ -974,19 +1056,21 @@
     {
       "period": "2025.03 to present",
       "org": "Machine Learning Lab, Jeju National University",
-      "role": "Graduate Research Assistant (paid)",
+      "role": "Graduate Research Assistant",
       "items": [
         "Built a document search RAG and an MCP server for equipment control in a company project",
         "Took part in 4 government-funded projects, researching and building LLM, VLM and RAG",
-        "Run the shared GPU server of the department and set up the lab network"
+        "Run the shared GPU server of the department, built its admin web app and set up the lab network"
       ]
     },
     {
-      "period": "2023.07 ~ 2023.08",
+      "period": "2023.07 ~ 2023.08, 2022.07 ~ 2022.08",
       "org": "Tilonsoft",
-      "role": "Backend Development Intern",
+      "role": "Full-Stack Development Intern",
       "items": [
-        "Message board with Java and Spring Boot: posts and comments, search, JWT login, MySQL"
+        "Message board with Java and Spring Boot: posts and comments, search, JWT login, MySQL",
+        "Took part in next-generation design and upgrades of VDI (virtual desktop infrastructure)",
+        "Rebuilt the company website with Vue.js"
       ]
     },
     {
@@ -996,14 +1080,6 @@
       "items": [
         "Web service that turns audio files or YouTube links into piano score PDFs, leader of a team of 3",
         "Compared public transcription models and connected the chosen one to the web app and deployment"
-      ]
-    },
-    {
-      "period": "2022.07 ~ 2022.08",
-      "org": "Tilonsoft",
-      "role": "Frontend Development Intern",
-      "items": [
-        "Rebuilt the company website with Vue.js"
       ]
     }
   ],

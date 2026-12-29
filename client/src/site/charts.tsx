@@ -1,4 +1,4 @@
-/* 결과 그래프. 값은 막대 옆에 적고, 색은 비교 대상과 결과를 나누는 데에만 씁니다. */
+/* 결과 그래프. 값은 막대 옆에 적고, 색은 비교 대상과 결과를 나누는 데에만 씁니다. 제목은 바로 위의 결과 문장이 대신하므로 화면 낭독기에만 읽힙니다. */
 import type { Chart } from "./schema";
 
 function StackChart({ chart }: { chart: Extract<Chart, { type: "stack" }> }) {
@@ -8,7 +8,7 @@ function StackChart({ chart }: { chart: Extract<Chart, { type: "stack" }> }) {
   return (
     <figure className="chart">
       <figcaption>
-        <span className="chart-title">{chart.title}</span>
+        <span className="sr-only">{chart.title}</span>
         <span className="chart-legend">
           {chart.parts.map((part, index) => (
             <span key={part}>
@@ -54,9 +54,7 @@ function StackChart({ chart }: { chart: Extract<Chart, { type: "stack" }> }) {
 function BarChart({ chart }: { chart: Extract<Chart, { type: "bar" }> }) {
   return (
     <figure className="chart">
-      <figcaption>
-        <span className="chart-title">{chart.title}</span>
-      </figcaption>
+      <figcaption className="sr-only">{chart.title}</figcaption>
       <div className="bar-rows">
         {chart.rows.map(row => (
           <div className={`bar-row${row.strong ? " is-strong" : ""}`} key={row.label}>

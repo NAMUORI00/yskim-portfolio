@@ -17,7 +17,7 @@ describe("포트폴리오 콘텐츠", () => {
     expect(count("paper")).toBe(ko.papers.filter(paper => paper.role === "제1저자").length);
     expect(count("patent")).toBe(ko.patents.length);
     expect(count("grant")).toBe(ko.grants.flatMap(group => group.items).length);
-    expect(count("work")).toBe(ko.careers.filter(career => career.role.includes("인턴")).length);
+    expect(count("work")).toBe(ko.careers.filter(career => career.role.includes("인턴")).flatMap(career => career.period.split(", ")).length);
     expect(count("award")).toBe(ko.awards.length);
   });
 });
