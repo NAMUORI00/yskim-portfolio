@@ -4,7 +4,7 @@ import { ChartView } from "@/site/charts";
 import { getContent } from "@/site/content";
 import { COPY } from "@/site/copy";
 import { ProjectExtra, ProjectFigure, ProjectFlow } from "@/site/figures";
-import { HIGHLIGHT_ICON, Lines, ProjectMeta, ResultList, SKILL_ICON, SystemList } from "@/site/Home";
+import { Highlights, Lines, ProjectMeta, ResultList, SkillList, SystemList } from "@/site/Home";
 import { ResultTable } from "@/site/ProjectPage";
 import type { Portfolio, Project } from "@/site/schema";
 import { TechList } from "@/site/TechIcon";
@@ -40,14 +40,14 @@ function Row({ side, tag, children }: { side: string; tag?: string; children: Re
 }
 
 function Summary({ content, blind, pageOf }: { content: Portfolio; blind: boolean; pageOf: (slug: string) => number }) {
-  const { profile, highlights, skills, projects } = content;
+  const { profile, highlights, careers, projects } = content;
   return (
     <>
       <header className="cover">
         <div>
           <h1>{profile.name || t.portfolio}</h1>
           <p>
-            {profile.role}, {profile.status}
+            {profile.role}, {profile.degree}, {profile.status}
           </p>
         </div>
         <ul>
@@ -71,37 +71,18 @@ function Summary({ content, blind, pageOf }: { content: Portfolio; blind: boolea
         {blind && <p className="cover-notice">{t.blindNotice}</p>}
       </div>
       <Block title={t.nav.intro}>
-        <ul className="highlights">
-          {highlights.map(item => {
-            const Icon = HIGHLIGHT_ICON[item.icon];
-            return (
-              <li key={item.label}>
-                <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                <strong>{item.value}</strong>
-                <b>{item.label}</b>
-                <span>{item.note}</span>
-              </li>
-            );
-          })}
-        </ul>
+        <Highlights items={highlights} size={14} />
       </Block>
-      <Block title={t.nav.skills}>
-        <ul className="rows skills">
-          {skills.map(group => {
-            const Icon = SKILL_ICON[group.icon];
-            return (
-              <li key={group.label}>
-                <h3>
-                  <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-                  {group.label}
-                </h3>
-                <div>
-                  <TechList ids={group.items} size={12} />
-                  <Lines items={group.work} />
-                </div>
-              </li>
-            );
-          })}
+      <Block title={t.nav.careers}>
+        <ul className="rows">
+          {careers.map(career => (
+            <Row key={career.period} side={career.period}>
+              <h3>
+                {career.org}, {career.role}
+              </h3>
+              <Lines items={career.items} />
+            </Row>
+          ))}
         </ul>
       </Block>
       <Block title={t.nav.projects}>
@@ -124,18 +105,6 @@ function Summary({ content, blind, pageOf }: { content: Portfolio; blind: boolea
 function Records({ content }: { content: Portfolio }) {
   return (
     <>
-      <Block title={t.nav.careers}>
-        <ul className="rows">
-          {content.careers.map(career => (
-            <Row key={career.period} side={career.period}>
-              <h3>
-                {career.org}, {career.role}
-              </h3>
-              <Lines items={career.items} />
-            </Row>
-          ))}
-        </ul>
-      </Block>
       <Block title={t.nav.papers}>
         <ul className="rows">
           {content.papers.map(paper => (
@@ -195,6 +164,9 @@ function Records({ content }: { content: Portfolio }) {
             </Row>
           ))}
         </ul>
+      </Block>
+      <Block title={t.nav.skills}>
+        <SkillList groups={content.skills} size={13} />
       </Block>
     </>
   );

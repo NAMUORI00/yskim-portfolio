@@ -58,6 +58,7 @@ export const portfolioSchema = z.object({
   profile: z.object({
     name: text,
     role: text,
+    degree: text,
     status: text,
     avatar: z.string().url(),
     field: text,
@@ -65,7 +66,7 @@ export const portfolioSchema = z.object({
     contacts: z.array(z.object({ type: z.enum(["email", "github", "blog"]), label: text, href: text })),
   }),
   highlights: z.array(z.object({ icon: z.enum(HIGHLIGHT_ICONS), value: text, label: text, note: text, to: text })),
-  skills: z.array(z.object({ icon: z.enum(SKILL_ICONS), label: text, work: texts.min(1), items: tech })),
+  skills: z.array(z.object({ icon: z.enum(SKILL_ICONS), label: text, items: tech })),
   projects: z.array(project),
   papers: z.array(
     z.object({ title: text, venue: text, grade: text, date: text, role: text, doi: text.optional(), project: text })

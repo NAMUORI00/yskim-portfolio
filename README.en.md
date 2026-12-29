@@ -10,7 +10,7 @@ Source of the portfolio site of Yuseok Kim, an AI engineer. All text lives in tw
 
 | Page | Path | Content |
 |---|---|---|
-| Home | `/` | Results, tech stack, experience, projects, papers, patent, funded research, education, awards |
+| Home | `/` | Results, experience, projects, papers, patent, funded research, education, awards, tech stack |
 | Project | `/projects/<slug>` | Problem, solution, what was built, results with charts, test setup |
 | Print edition | `/print` | A4 pages saved as the PDF, `?blind=1` leaves out personal details |
 | Editor | `/admin` | Forms for the text, saving works only on the dev server |

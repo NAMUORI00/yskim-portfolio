@@ -11,6 +11,7 @@ import { Layout } from "./Layout";
 import { usePageMetadata } from "./metadata";
 import type { Project } from "./schema";
 import { TechList } from "./TechIcon";
+import { Phrases } from "./Text";
 
 /** plain 은 제목을 바깥에 따로 둘 때 씁니다(인쇄본) */
 export function ResultTable({ table, plain }: { table: NonNullable<Project["detail"]["table"]>; plain?: boolean }) {
@@ -74,42 +75,38 @@ export default function ProjectPage({ slug }: { slug: string }) {
   const index = content.projects.indexOf(project);
   const previous = content.projects[index - 1];
   const next = content.projects[index + 1];
+  const facts: [string, ReactNode][] = [
+    [t.kind, project.kind],
+    [t.period, project.period],
+    [t.role, <Phrases>{project.role}</Phrases>],
+    [t.stack, <TechList ids={project.stack} />],
+    [
+      t.relatedLinks,
+      <span className="project-links">
+        <ProjectLinks project={project} t={t} />
+      </span>,
+    ],
+  ];
 
   return (
     <Layout project={project.slug}>
       <a className="back" href={`/#${project.slug}`}>
-        <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+        <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
         {t.back}
       </a>
-      <article className="card project-page">
+      <article className="project-page">
         <header>
           <h1>{project.name}</h1>
-          <p className="project-summary">{project.summary}</p>
+          <p>
+            <Phrases>{project.summary}</Phrases>
+          </p>
           <dl className="facts">
-            <div>
-              <dt>{t.kind}</dt>
-              <dd>{project.kind}</dd>
-            </div>
-            <div>
-              <dt>{t.period}</dt>
-              <dd>{project.period}</dd>
-            </div>
-            <div>
-              <dt>{t.role}</dt>
-              <dd>{project.role}</dd>
-            </div>
-            <div>
-              <dt>{t.relatedLinks}</dt>
-              <dd className="project-links">
-                <ProjectLinks project={project} t={t} />
-              </dd>
-            </div>
-            <div className="is-wide">
-              <dt>{t.stack}</dt>
-              <dd>
-                <TechList ids={project.stack} />
-              </dd>
-            </div>
+            {facts.map(([label, body]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{body}</dd>
+              </div>
+            ))}
           </dl>
         </header>
         <div className="project-cover">

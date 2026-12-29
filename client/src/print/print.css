@@ -137,40 +137,13 @@
   color: var(--muted);
 }
 
-.sheet .highlights {
-  margin-top: -5px;
-  border-bottom: 1px solid var(--line);
-}
-
-.sheet .highlights li {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  gap: 1px 7px;
-  align-content: start;
-  align-items: center;
-  padding: 7px 12px 8px;
-}
-
-.sheet .highlights li:nth-child(n + 4) {
-  border-top: 1px solid var(--line);
-}
-
-.sheet .highlights li:nth-child(3n + 2),
-.sheet .highlights li:nth-child(3n) {
-  border-left: 1px solid var(--line);
-}
-
-.sheet .highlights strong {
-  font-size: 19px;
-}
-
-.sheet .highlights b {
-  grid-column: 1 / -1;
-  font-size: 12.8px;
+.sheet .highlights p {
+  column-gap: 8px;
+  padding-block: 3.5px;
 }
 
 .sheet .highlights span {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sheet .rows > li {
@@ -204,30 +177,22 @@
 }
 
 .sheet .skills > li {
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 16px 0;
+  column-gap: 18px;
+  padding-block: 3.5px;
 }
 
 .sheet .skills h3 {
-  gap: 7px;
-}
-
-.sheet .skills .lines {
-  margin-top: 3px;
-}
-
-.sheet .lines li + li {
-  margin-top: 0;
+  gap: 6px;
+  font-size: 12.3px;
 }
 
 .sheet .tech-list {
-  gap: 4px;
-  font-size: 10.6px;
+  gap: 1px 11px;
+  font-size: 11.6px;
 }
 
 .sheet .tech-list li {
   gap: 4px;
-  padding: 1.5px 6px;
 }
 
 .sheet .grants {
@@ -369,19 +334,21 @@ ol.columns h3::before {
 }
 
 .sheet .result-list {
+  display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px 20px;
-  padding: 8px 12px 9px;
-  border-radius: 4px;
-  background: var(--accent-soft);
+}
+
+.sheet .result-list li {
+  margin-top: 0;
 }
 
 .sheet .result-list strong {
-  font-size: 13.8px;
+  font-size: 13px;
 }
 
-.sheet .result-list span {
-  font-size: 11.2px;
+.sheet .result-list li > span {
+  font-size: 11.6px;
 }
 
 /* 결과 요약은 왼쪽, 그래프나 표는 오른쪽 */
@@ -393,14 +360,14 @@ ol.columns h3::before {
 
 .result-beside .result-list {
   grid-template-columns: 1fr;
-  align-content: center;
-  gap: 8px;
+  align-content: start;
+  gap: 7px;
 }
 
 .evidence {
   display: grid;
-  gap: 10px;
-  align-content: center;
+  gap: 8px;
+  align-content: start;
 }
 
 .sheet .chart figcaption {
@@ -461,9 +428,6 @@ ol.columns h3::before {
 }
 
 .conditions .lines {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px 20px;
   font-size: 11.9px;
 }
 
@@ -529,12 +493,12 @@ ol.columns h3::before {
 }
 
 .sheet .fig figcaption {
-  margin-top: 6px;
+  margin-top: 5px;
   font-size: 11px;
 }
 
 .sheet .rag-row {
-  margin-top: 7px;
+  margin-top: 5px;
 }
 
 .sheet .rag-row strong {
@@ -546,7 +510,7 @@ ol.columns h3::before {
 }
 
 .sheet .rag-bar {
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .sheet .revision-sensor {

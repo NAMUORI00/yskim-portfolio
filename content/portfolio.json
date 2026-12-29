@@ -7,7 +7,8 @@
   "profile": {
     "name": "김유석",
     "role": "AI 엔지니어",
-    "status": "컴퓨터공학 석사 2027.02 졸업 예정, 구직 중",
+    "degree": "컴퓨터공학 석사 2027.02 졸업 예정",
+    "status": "구직 중",
     "avatar": "https://github.com/NAMUORI00.png?size=240",
     "field": "LLM, RAG, VLM, AI 에이전트 개발",
     "intro": [
@@ -80,10 +81,6 @@
     {
       "icon": "search",
       "label": "RAG, 문서 검색",
-      "work": [
-        "문서 처리부터 검색, 출처가 달린 답변까지 API 서버로 개발",
-        "검색 방식 비교 실험과 답변 품질 자동 평가"
-      ],
       "items": [
         "python",
         "fastapi",
@@ -96,10 +93,6 @@
     {
       "icon": "agent",
       "label": "AI 에이전트, MCP",
-      "work": [
-        "설비 조회와 제어 도구를 제공하는 MCP 서버 개발, 운영자 승인 뒤 실행",
-        "Claude Code와 Codex로 개발하고 서로 교차 검토"
-      ],
       "items": [
         "mcp",
         "claudecode",
@@ -109,10 +102,6 @@
     {
       "icon": "model",
       "label": "모델 학습, 서빙",
-      "work": [
-        "LoRA 학습 데이터를 만들어 VLM을 학습하고 같은 평가 문항으로 비교",
-        "vLLM으로 GPU 서버에서, LiteRT-LM으로 안드로이드 앱에서 모델 실행"
-      ],
       "items": [
         "pytorch",
         "huggingface",
@@ -126,10 +115,6 @@
     {
       "icon": "server",
       "label": "백엔드, 인프라",
-      "work": [
-        "API 서버와 게시판 백엔드 개발, Docker 배포, 테스트 자동화",
-        "GPU 서버 운영과 연구실 내부망 구성"
-      ],
       "items": [
         "flask",
         "java",
@@ -144,10 +129,6 @@
     {
       "icon": "web",
       "label": "프론트엔드, 모바일",
-      "work": [
-        "스마트팜 대시보드, GPU 서버 관리 화면, 회사 소개 페이지 개발",
-        "안드로이드 앱 개발"
-      ],
       "items": [
         "typescript",
         "react",

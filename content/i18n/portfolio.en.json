@@ -7,7 +7,8 @@
   "profile": {
     "name": "Kim Yuseok",
     "role": "AI Engineer",
-    "status": "M.S. in Computer Engineering 2027.02, open to work",
+    "degree": "M.S. in Computer Engineering, 2027.02",
+    "status": "Open to work",
     "avatar": "https://github.com/NAMUORI00.png?size=240",
     "field": "LLM, RAG, VLM and AI agent development",
     "intro": [
@@ -36,42 +37,42 @@
     {
       "icon": "paper",
       "value": "4",
-      "label": "first-author papers",
+      "label": "First-author papers",
       "note": "1 in IEEE Access (SCIE), 1 in a KCI journal, 2 at Korean conferences",
       "to": "papers"
     },
     {
       "icon": "patent",
       "value": "1",
-      "label": "patent in preparation",
+      "label": "Patent in preparation",
       "note": "Document search method for RAG, draft under review at a patent firm",
       "to": "papers"
     },
     {
       "icon": "grant",
       "value": "5",
-      "label": "funded research projects",
+      "label": "Funded research projects",
       "note": "1 with a company, 4 government-funded",
       "to": "grants"
     },
     {
       "icon": "server",
       "value": "4",
-      "label": "labs on a shared GPU server",
+      "label": "Labs on a shared GPU server",
       "note": "One DGX H200, 2025.06 to present",
       "to": "gpu-server-portal"
     },
     {
       "icon": "work",
       "value": "3",
-      "label": "developer internships",
+      "label": "Developer internships",
       "note": "AI at Kakao, backend and frontend at Tilonsoft",
       "to": "careers"
     },
     {
       "icon": "award",
       "value": "5",
-      "label": "awards",
+      "label": "Awards",
       "note": "Capstone top and excellence awards, hackathon excellence award and others",
       "to": "awards"
     }
@@ -80,10 +81,6 @@
     {
       "icon": "search",
       "label": "RAG, document search",
-      "work": [
-        "Built API servers from document processing to search and answers with sources",
-        "Compared search methods and automated answer quality evaluation"
-      ],
       "items": [
         "python",
         "fastapi",
@@ -96,10 +93,6 @@
     {
       "icon": "agent",
       "label": "AI agents, MCP",
-      "work": [
-        "Built an MCP server with read and control tools for equipment, run only after operator approval",
-        "Develop with Claude Code and Codex and have each review the other"
-      ],
       "items": [
         "mcp",
         "claudecode",
@@ -109,10 +102,6 @@
     {
       "icon": "model",
       "label": "Model training, serving",
-      "work": [
-        "Built LoRA training data, trained a VLM and compared results on the same test set",
-        "Ran models on a GPU server with vLLM and in an Android app with LiteRT-LM"
-      ],
       "items": [
         "pytorch",
         "huggingface",
@@ -126,10 +115,6 @@
     {
       "icon": "server",
       "label": "Backend, infrastructure",
-      "work": [
-        "Built API servers and a message board backend, deployed with Docker, automated tests",
-        "Run a GPU server and set up the lab network"
-      ],
       "items": [
         "flask",
         "java",
@@ -144,10 +129,6 @@
     {
       "icon": "web",
       "label": "Frontend, mobile",
-      "work": [
-        "Built a smart farm dashboard, a GPU server console and a company website",
-        "Built an Android app"
-      ],
       "items": [
         "typescript",
         "react",
@@ -161,7 +142,7 @@
   "projects": [
     {
       "slug": "mv-evirag",
-      "name": "CCTV Question Answering VLM",
+      "name": "CCTV Video QA VLM",
       "summary": "A video question answering model that answers when the evidence is visible and holds back when it is hidden",
       "kind": "Published in IEEE Access (SCIE), first author",
       "period": "2026.05 ~ 2026.10",
@@ -287,7 +268,7 @@
     },
     {
       "slug": "smartfarm-ai-system",
-      "name": "Smart Farm AI Support System",
+      "name": "Smart Farm AI System",
       "summary": "A greenhouse system that answers from growing guides, cameras and sensors and runs only approved equipment control",
       "kind": "Master's thesis, defense presented 2026.11",
       "period": "2025.11 ~ 2026.11",
@@ -588,7 +569,7 @@
     },
     {
       "slug": "llm-selective-revision",
-      "name": "Partial Update of LLM Answers",
+      "name": "LLM Answer Updates",
       "summary": "An update method that rewrites only the sentences affected by a sensor change",
       "kind": "KIIT Autumn Conference, first author",
       "period": "2026.07 ~ 2026.11",
@@ -700,7 +681,7 @@
     },
     {
       "slug": "ondevice-medical-qa",
-      "name": "On-Device Medical Q&A App",
+      "name": "On-Device Medical QA",
       "summary": "An Android app that finds evidence and answers inside the phone without the internet",
       "kind": "KIIT Summer Conference, first author",
       "period": "2026.05 ~ 2026.06",

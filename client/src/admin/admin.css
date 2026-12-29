@@ -142,9 +142,6 @@
 .ad-state.is-bad {
   color: var(--ad-danger);
 }
-.ad-state.is-wait {
-  color: var(--ad-muted);
-}
 .ad-head-links {
   display: flex;
   gap: 12px;
@@ -230,8 +227,7 @@
 }
 
 /* 구역 */
-.ad-main > section + section,
-.ad-block + .ad-block {
+.ad-main > section + section {
   margin-top: 28px;
 }
 .ad-main h2 {
@@ -241,12 +237,6 @@
 .ad-main h3 {
   margin: 0 0 6px;
   font-size: 14.5px;
-}
-.ad-lead {
-  max-width: 62em;
-  margin-bottom: 12px;
-  color: var(--ad-muted);
-  font-size: 13px;
 }
 .ad-split {
   display: grid;

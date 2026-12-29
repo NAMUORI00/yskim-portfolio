@@ -19,12 +19,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { getContent, type Locale } from "./content";
 import { COPY, type Copy } from "./copy";
 import { ProjectFigure } from "./figures";
-import { Layout, SECTIONS, SectionTitle, type SectionId } from "./Layout";
+import { Layout, SECTIONS, type SectionId } from "./Layout";
 import { usePageMetadata } from "./metadata";
 import type { Portfolio, Project } from "./schema";
 import { TechList } from "./TechIcon";
+import { Phrases, Text } from "./Text";
 
-export const HIGHLIGHT_ICON: Record<Portfolio["highlights"][number]["icon"], LucideIcon> = {
+const HIGHLIGHT_ICON: Record<Portfolio["highlights"][number]["icon"], LucideIcon> = {
   paper: FileText,
   patent: Stamp,
   grant: ClipboardList,
@@ -33,7 +34,7 @@ export const HIGHLIGHT_ICON: Record<Portfolio["highlights"][number]["icon"], Luc
   award: Award,
 };
 
-export const SKILL_ICON: Record<Portfolio["skills"][number]["icon"], LucideIcon> = {
+const SKILL_ICON: Record<Portfolio["skills"][number]["icon"], LucideIcon> = {
   search: FileSearch,
   agent: Bot,
   model: Boxes,
@@ -53,7 +54,7 @@ function External({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a className="link" href={href} target="_blank" rel="noreferrer">
       {children}
-      <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+      <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
     </a>
   );
 }
@@ -62,8 +63,34 @@ export function Lines({ items }: { items: string[] }) {
   return (
     <ul className="lines">
       {items.map(line => (
-        <li key={line}>{line}</li>
+        <li key={line}>
+          <Phrases>{line}</Phrases>
+        </li>
       ))}
+    </ul>
+  );
+}
+
+/** 건수로 말하는 성과. 한 줄에 하나씩 이름, 건수, 내용을 적습니다. 인쇄본에서는 링크 없이 씁니다. */
+export function Highlights({ items, size, linked }: { items: Portfolio["highlights"]; size: number; linked?: boolean }) {
+  return (
+    <ul className="highlights">
+      {items.map(item => {
+        const Icon = HIGHLIGHT_ICON[item.icon];
+        const Row = linked ? "a" : "p";
+        return (
+          <li key={item.label}>
+            <Row href={linked ? `#${item.to}` : undefined}>
+              <Icon size={size} strokeWidth={1.8} aria-hidden="true" />
+              <b>{item.label}</b>
+              <strong>{item.value}</strong>
+              <span>
+                <Phrases>{item.note}</Phrases>
+              </span>
+            </Row>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -72,28 +99,12 @@ function Intro({ content, t }: SectionProps) {
   const { profile, highlights } = content;
   return (
     <section className="intro" id="intro">
-      <div className="card intro-text">
-        <h1>{profile.field}</h1>
-        {profile.intro.map(line => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
-      <SectionTitle id="intro">{t.nav.intro}</SectionTitle>
-      <ul className="card highlights">
-        {highlights.map(item => {
-          const Icon = HIGHLIGHT_ICON[item.icon];
-          return (
-            <li key={item.label}>
-              <a href={`#${item.to}`}>
-                <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-                <strong>{item.value}</strong>
-                <b>{item.label}</b>
-                <span>{item.note}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <h1>{profile.field}</h1>
+      {profile.intro.map(line => (
+        <p key={line}>{line}</p>
+      ))}
+      <h2 className="section-title">{t.nav.intro}</h2>
+      <Highlights items={highlights} size={16} linked />
     </section>
   );
 }
@@ -116,7 +127,9 @@ export function SystemList({ project }: { project: Project }) {
       {project.system.map(item => (
         <div key={item.name}>
           <dt>{item.name}</dt>
-          <dd>{item.text}</dd>
+          <dd>
+            <Phrases>{item.text}</Phrases>
+          </dd>
         </div>
       ))}
     </dl>
@@ -128,8 +141,12 @@ export function ResultList({ project }: { project: Project }) {
     <ul className="result-list">
       {project.result.map(item => (
         <li key={item.value}>
-          <strong>{item.value}</strong>
-          <span>{item.note}</span>
+          <strong>
+            <Phrases>{item.value}</Phrases>
+          </strong>
+          <span>
+            <Phrases>{item.note}</Phrases>
+          </span>
         </li>
       ))}
     </ul>
@@ -139,48 +156,52 @@ export function ResultList({ project }: { project: Project }) {
 export function ProjectMeta({ project }: { project: Project }) {
   return (
     <ul className="project-meta">
-      <li>{project.kind}</li>
-      <li>{project.period}</li>
-      <li>{project.role}</li>
+      {[project.kind, project.period, project.role].map(item => (
+        <li key={item}>
+          <Phrases>{item}</Phrases>
+        </li>
+      ))}
     </ul>
   );
 }
 
 function ProjectCard({ project, locale, t, eager }: { project: Project; locale: Locale; t: Copy; eager: boolean }) {
+  const rows: [string, ReactNode][] = [
+    [t.problem, <Lines items={project.problem} />],
+    [t.solution, <Lines items={project.solution} />],
+    [t.system, <SystemList project={project} />],
+    [t.result, <ResultList project={project} />],
+    [t.stack, <TechList ids={project.stack} />],
+  ];
   return (
-    <article className="card project" id={project.slug}>
+    <article className="project" id={project.slug}>
       <header>
         <h3>
           <Link href={`/projects/${project.slug}`}>{project.name}</Link>
         </h3>
-        <p className="project-summary">{project.summary}</p>
-        <ProjectMeta project={project} />
-      </header>
-      <div className="project-body">
-        <ProjectFigure id={project.figure} locale={locale} eager={eager} />
-        <div className="project-text">
-          <h4>{t.problem}</h4>
-          <Lines items={project.problem} />
-          <h4>{t.solution}</h4>
-          <Lines items={project.solution} />
-          <h4>{t.system}</h4>
-          <SystemList project={project} />
-        </div>
-      </div>
-      <div className="project-result">
-        <h4>{t.result}</h4>
-        <ResultList project={project} />
-      </div>
-      <footer>
-        <TechList ids={project.stack} label={t.stack} />
         <p className="project-links">
           <ProjectLinks project={project} t={t} />
           <Link className="link" href={`/projects/${project.slug}`}>
             {t.detail}
-            <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+            <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
           </Link>
         </p>
-      </footer>
+        <p className="project-summary">
+          <Phrases>{project.summary}</Phrases>
+        </p>
+        <ProjectMeta project={project} />
+      </header>
+      <div className="project-body">
+        <ProjectFigure id={project.figure} locale={locale} eager={eager} />
+        <dl className="project-rows">
+          {rows.map(([label, body]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </article>
   );
 }
@@ -188,8 +209,8 @@ function ProjectCard({ project, locale, t, eager }: { project: Project; locale: 
 function Section({ id, t, children }: { id: SectionId; t: Copy; children: ReactNode }) {
   return (
     <section id={id}>
-      <SectionTitle id={id}>{t.nav[id]}</SectionTitle>
-      <div className="card">{children}</div>
+      <h2 className="section-title">{t.nav[id]}</h2>
+      {children}
     </section>
   );
 }
@@ -198,7 +219,7 @@ function Row({ side, tag, children }: { side: string; tag?: string; children: Re
   return (
     <li>
       <p className="row-side">
-        {side}
+        <Text>{side}</Text>
         {tag && <span>{tag}</span>}
       </p>
       <div>{children}</div>
@@ -206,38 +227,51 @@ function Row({ side, tag, children }: { side: string; tag?: string; children: Re
   );
 }
 
+/** 이름은 왼쪽, 링크는 오른쪽 */
+function RowTitle({ children, link }: { children: ReactNode; link?: ReactNode }) {
+  return (
+    <div className="row-title">
+      <h3>{children}</h3>
+      {link}
+    </div>
+  );
+}
+
+/** 분야마다 기술 이름만 나열합니다. */
+export function SkillList({ groups, size }: { groups: Portfolio["skills"]; size?: number }) {
+  return (
+    <ul className="skills">
+      {groups.map(group => {
+        const Icon = SKILL_ICON[group.icon];
+        return (
+          <li key={group.label}>
+            <h3>
+              <Icon size={size ?? 16} strokeWidth={1.8} aria-hidden="true" />
+              {group.label}
+            </h3>
+            <TechList ids={group.items} size={size} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Skills({ content, t }: SectionProps) {
   return (
     <Section id="skills" t={t}>
-      <ul className="rows skills">
-        {content.skills.map(group => {
-          const Icon = SKILL_ICON[group.icon];
-          return (
-            <li key={group.label}>
-              <h3>
-                <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                {group.label}
-              </h3>
-              <div>
-                <TechList ids={group.items} />
-                <Lines items={group.work} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <SkillList groups={content.skills} />
     </Section>
   );
 }
 
 function Projects({ content, locale, t }: SectionProps) {
   return (
-    <section id="projects">
-      <SectionTitle id="projects">{t.nav.projects}</SectionTitle>
+    <Section id="projects" t={t}>
       {content.projects.map((project, index) => (
         <ProjectCard key={project.slug} project={project} locale={locale} t={t} eager={index === 0} />
       ))}
-    </section>
+    </Section>
   );
 }
 
@@ -247,17 +281,18 @@ function Papers({ content, t }: SectionProps) {
       <ul className="rows">
         {content.papers.map(paper => (
           <Row key={paper.title} side={paper.date} tag={paper.grade}>
-            <h3>{paper.title}</h3>
+            <RowTitle link={paper.doi && <External href={doiHref(paper.doi)}>DOI</External>}>{paper.title}</RowTitle>
             <p>
-              {paper.venue}, {paper.role}
-              {paper.doi && <External href={doiHref(paper.doi)}>DOI {paper.doi}</External>}
+              <Phrases>{`${paper.venue}, ${paper.role}`}</Phrases>
             </p>
           </Row>
         ))}
         {content.patents.map(patent => (
           <Row key={patent.title} side={patent.status} tag={t.patent}>
             <h3>{patent.title}</h3>
-            <p>{patent.note}</p>
+            <p>
+              <Phrases>{patent.note}</Phrases>
+            </p>
           </Row>
         ))}
       </ul>
@@ -271,13 +306,17 @@ function Grants({ content, t }: SectionProps) {
       <ul className="rows">
         {content.grants.map(group => (
           <Row key={group.kind} side={group.kind} tag={t.cases(group.items.length)}>
-            <p className="grant-work">{group.work}</p>
+            <p>
+              <Phrases>{group.work}</Phrases>
+            </p>
             <ul className="grants">
               {group.items.map(item => (
                 <li key={item.title}>
                   <strong>{item.title}</strong>
                   <span>{item.org}</span>
-                  <span>{item.period}</span>
+                  <span>
+                    <Text>{item.period}</Text>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -294,8 +333,9 @@ function Careers({ content, t }: SectionProps) {
       <ul className="rows">
         {content.careers.map(career => (
           <Row key={career.period} side={career.period}>
-            <h3>{career.org}</h3>
-            <p>{career.role}</p>
+            <h3>
+              {career.org} <span>{career.role}</span>
+            </h3>
             <Lines items={career.items} />
           </Row>
         ))}
@@ -310,10 +350,10 @@ function Education({ content, t }: SectionProps) {
       <ul className="rows">
         {content.education.map(item => (
           <Row key={item.period} side={item.period}>
-            <h3>{item.org}</h3>
-            <p>
-              {item.degree}, {item.note}
-            </p>
+            <h3>
+              {item.org} <span>{item.degree}</span>
+            </h3>
+            <p>{item.note}</p>
           </Row>
         ))}
         {content.languages.map(item => (
@@ -334,10 +374,9 @@ function Others({ content, t }: SectionProps) {
       <ul className="rows">
         {content.others.map(item => (
           <Row key={item.name} side={item.period} tag={item.kind}>
-            <h3>{item.name}</h3>
+            <RowTitle link={item.href && <External href={item.href}>{t.links.code}</External>}>{item.name}</RowTitle>
             <p>
-              {item.summary}
-              {item.href && <External href={item.href}>{t.links.code}</External>}
+              <Phrases>{item.summary}</Phrases>
             </p>
           </Row>
         ))}
@@ -352,13 +391,12 @@ function Awards({ content, t }: SectionProps) {
       <ul className="rows">
         {content.awards.map(item => (
           <Row key={item.date + item.name} side={item.date} tag={item.prize}>
-            <h3>{item.name}</h3>
+            <RowTitle link={item.href && <External href={item.href}>{t.links.code}</External>}>{item.name}</RowTitle>
             <p>
-              {item.summary}
-              {item.href && <External href={item.href}>{t.links.code}</External>}
+              <Phrases>{item.summary}</Phrases>
             </p>
             <p className="row-note">
-              {item.event}, {item.role}
+              <Phrases>{`${item.event}, ${item.role}`}</Phrases>
             </p>
           </Row>
         ))}
@@ -369,7 +407,6 @@ function Awards({ content, t }: SectionProps) {
 
 const BODY: Record<SectionId, (props: SectionProps) => ReactNode> = {
   intro: Intro,
-  skills: Skills,
   careers: Careers,
   projects: Projects,
   papers: Papers,
@@ -377,6 +414,7 @@ const BODY: Record<SectionId, (props: SectionProps) => ReactNode> = {
   education: Education,
   awards: Awards,
   others: Others,
+  skills: Skills,
 };
 
 export default function Home() {

@@ -4,7 +4,7 @@ type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 
-const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null);
+const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => void } | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => (window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light"));
@@ -14,7 +14,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
-  const value = useMemo(() => ({ theme, toggleTheme: () => setTheme(current => (current === "dark" ? "light" : "dark")) }), [theme]);
+  const value = useMemo(() => ({ theme, setTheme }), [theme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

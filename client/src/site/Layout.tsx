@@ -30,7 +30,6 @@ export type SectionId = keyof (typeof COPY)["ko"]["nav"];
 /** 화면과 메뉴의 차례 */
 const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   intro: ChartNoAxesColumn,
-  skills: Layers,
   careers: Briefcase,
   projects: Code,
   papers: FileText,
@@ -38,19 +37,9 @@ const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   education: GraduationCap,
   awards: Award,
   others: FolderGit2,
+  skills: Layers,
 };
 export const SECTIONS = Object.keys(SECTION_ICONS) as SectionId[];
-
-/** 아이콘과 이름, 가는 선으로 된 구역 제목 */
-export function SectionTitle({ id, children }: { id: SectionId; children: ReactNode }) {
-  const Icon = SECTION_ICONS[id];
-  return (
-    <h2 className="section-title">
-      <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-      {children}
-    </h2>
-  );
-}
 
 function GithubMark({ size }: { size: number }) {
   return (
@@ -61,9 +50,9 @@ function GithubMark({ size }: { size: number }) {
 }
 
 function ContactIcon({ type }: { type: Portfolio["profile"]["contacts"][number]["type"] }) {
-  if (type === "github") return <GithubMark size={16} />;
+  if (type === "github") return <GithubMark size={13} />;
   const Icon = type === "email" ? Mail : NotebookText;
-  return <Icon size={16} strokeWidth={1.8} aria-hidden="true" />;
+  return <Icon size={13} strokeWidth={2} aria-hidden="true" />;
 }
 
 function Contacts({ contacts }: { contacts: Portfolio["profile"]["contacts"] }) {
@@ -72,7 +61,9 @@ function Contacts({ contacts }: { contacts: Portfolio["profile"]["contacts"] }) 
       {contacts.map(contact => (
         <li key={contact.type}>
           <a href={contact.href} {...(contact.type === "email" ? {} : { target: "_blank", rel: "noreferrer" })}>
-            <ContactIcon type={contact.type} />
+            <span className="contact-icon">
+              <ContactIcon type={contact.type} />
+            </span>
             {contact.label}
           </a>
         </li>
@@ -83,18 +74,22 @@ function Contacts({ contacts }: { contacts: Portfolio["profile"]["contacts"] }) 
 
 function Preferences() {
   const { locale, toggleLocale } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const t = COPY[locale];
-  const Icon = theme === "dark" ? Sun : Moon;
+  const [short, name] = t.otherLanguage;
   return (
     <div className="preferences">
-      <button type="button" onClick={toggleTheme}>
-        <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
-        {theme === "dark" ? t.toLight : t.toDark}
+      <button type="button" className="language" title={name} onClick={toggleLocale}>
+        {short}
       </button>
-      <button type="button" onClick={toggleLocale} lang={locale === "ko" ? "en" : "ko"}>
-        {t.otherLanguage}
-      </button>
+      <div className="theme-switch" role="group" aria-label={t.theme}>
+        <button type="button" title={t.light} aria-label={t.light} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
+          <Sun size={15} strokeWidth={2} aria-hidden="true" />
+        </button>
+        <button type="button" title={t.dark} aria-label={t.dark} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
+          <Moon size={15} strokeWidth={2} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
@@ -113,16 +108,22 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
     <div className="site">
       <header className="side">
         <div className="side-profile">
-          <Link className="side-photo" href="/" aria-label={t.home}>
-            <img src={profile.avatar} width={96} height={96} alt="" />
-          </Link>
-          <div>
-            <p className="side-name">
-              <Link href="/">{profile.name}</Link>
-            </p>
-            <p className="side-role">{profile.role}</p>
+          <div className="side-top">
+            <Link className="side-photo" href="/" aria-label={t.home}>
+              <img src={profile.avatar} width={96} height={96} alt="" />
+            </Link>
+            <Preferences />
           </div>
+          <p className="side-name">
+            <Link href="/">{profile.name}</Link>
+          </p>
+          <p className="side-role">{profile.role}</p>
+          <p className="side-degree">{profile.degree}</p>
           <p className="side-status">{profile.status}</p>
+          <a className="button" href="/portfolio.pdf" download={t.pdfFile}>
+            <ArrowDownToLine size={15} strokeWidth={2} aria-hidden="true" />
+            {t.pdf}
+          </a>
         </div>
         <nav className="side-nav" aria-label={t.menu}>
           <ul>
@@ -130,12 +131,12 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
               const Icon = SECTION_ICONS[id];
               const current = id === "projects" ? inProjects : active === id;
               return (
-                <li key={id}>
+                <li key={id} className={id === "projects" && inProjects ? "is-open" : undefined}>
                   <a href={`/#${id}`} aria-current={current ? "true" : undefined}>
-                    <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                    <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
                     {t.nav[id]}
                   </a>
-                  {id === "projects" && inProjects && (
+                  {id === "projects" && (
                     <ul>
                       {projects.map(item => (
                         <li key={item.slug}>
@@ -151,14 +152,7 @@ export function Layout({ children, project }: { children: ReactNode; project?: s
             })}
           </ul>
         </nav>
-        <div className="side-foot">
-          <a className="button" href="/portfolio.pdf" download={t.pdfFile}>
-            <ArrowDownToLine size={16} strokeWidth={2} aria-hidden="true" />
-            {t.pdf}
-          </a>
-          <Contacts contacts={profile.contacts} />
-          <Preferences />
-        </div>
+        <Contacts contacts={profile.contacts} />
       </header>
       <main>{children}</main>
     </div>

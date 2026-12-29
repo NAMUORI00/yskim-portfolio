@@ -60,7 +60,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 const icon = (name: string) => {
   const Icon = ICONS[name];
-  return <Icon size={22} strokeWidth={1.7} aria-hidden="true" />;
+  return <Icon size={18} strokeWidth={1.7} aria-hidden="true" />;
 };
 
 interface FigureProps {
@@ -104,14 +104,14 @@ function VlmFigure({ locale }: FigureProps) {
   return (
     <div className="fig fig-vlm">
       <p className="fig-question">
-        <MessageSquareText size={18} strokeWidth={1.8} aria-hidden="true" />
+        <MessageSquareText size={15} strokeWidth={1.8} aria-hidden="true" />
         {t.question}
       </p>
       <div className="fig-pair">
         <div>
           <CctvScene label={t.seen.scene} />
           <p className="fig-verdict is-good">
-            <CircleCheck size={20} strokeWidth={2} aria-hidden="true" />
+            <CircleCheck size={16} strokeWidth={2} aria-hidden="true" />
             <strong>{t.seen.answer}</strong>
             <span>{t.seen.reason}</span>
           </p>
@@ -119,7 +119,7 @@ function VlmFigure({ locale }: FigureProps) {
         <div>
           <CctvScene hidden label={t.hidden.scene} />
           <p className="fig-verdict is-hold">
-            <CircleSlash size={20} strokeWidth={2} aria-hidden="true" />
+            <CircleSlash size={16} strokeWidth={2} aria-hidden="true" />
             <strong>{t.hidden.answer}</strong>
             <span>{t.hidden.reason}</span>
           </p>
@@ -164,18 +164,18 @@ function RagFigure({ locale }: FigureProps) {
   );
 }
 
-const mark = { size: 15, strokeWidth: 2.2, "aria-hidden": true } as const;
+const mark = { size: 13, strokeWidth: 2.2, "aria-hidden": true } as const;
 
 function RevisionFigure({ locale }: FigureProps) {
   const t = FIGURE_COPY[locale].revision;
   return (
     <div className="fig fig-revision">
       <p className="revision-sensor">
-        <Thermometer size={20} strokeWidth={1.8} aria-hidden="true" />
+        <Thermometer size={16} strokeWidth={1.8} aria-hidden="true" />
         {t.sensor}
         <strong>
           18.81°C
-          <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+          <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           17.81°C
         </strong>
       </p>
@@ -220,12 +220,12 @@ function OndeviceFigure({ locale }: FigureProps) {
       <div className="phone">
         <p className="phone-name">{t.device}</p>
         <p className="phone-question">
-          <MessageSquareText size={18} strokeWidth={1.8} aria-hidden="true" />
+          <MessageSquareText size={15} strokeWidth={1.8} aria-hidden="true" />
           {t.question}
         </p>
         {t.steps.map(step => (
           <div key={step.title}>
-            <ArrowDown className="phone-arrow" size={16} strokeWidth={2} aria-hidden="true" />
+            <ArrowDown className="phone-arrow" size={13} strokeWidth={2} aria-hidden="true" />
             <p className="phone-step">
               {icon(step.icon)}
               <strong>{step.title}</strong>
@@ -236,11 +236,11 @@ function OndeviceFigure({ locale }: FigureProps) {
       </div>
       <p className="ondevice-cut" aria-hidden="true">
         <i />
-        <CircleSlash size={20} strokeWidth={2} />
+        <CircleSlash size={16} strokeWidth={2} />
         <i />
       </p>
       <p className="ondevice-server">
-        <CloudOff size={40} strokeWidth={1.4} aria-hidden="true" />
+        <CloudOff size={30} strokeWidth={1.4} aria-hidden="true" />
         <strong>{t.server}</strong>
         <span>{t.blocked}</span>
       </p>
@@ -291,7 +291,7 @@ function FlowBox({ step }: { step: FlowStep }) {
   );
 }
 
-const Arrow = () => <ArrowRight className="flow-arrow" size={18} strokeWidth={2} aria-hidden="true" />;
+const Arrow = () => <ArrowRight className="flow-arrow" size={16} strokeWidth={2} aria-hidden="true" />;
 
 function StepFlow({ steps }: { steps: FlowStep[] }) {
   return (
