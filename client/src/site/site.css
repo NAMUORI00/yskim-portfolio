@@ -921,8 +921,8 @@ main > section + section {
   }
 }
 
-/* 더 넓으면 그림 옆에 문제부터 구현까지 두고, 결과는 그 아래에 놓습니다. 글자가 커지면 기준 폭도 함께 넓어집니다 */
-@container (min-width: 48em) {
+/* 글이 한 줄에 들어갈 만큼 넓으면 그림 옆에 문제부터 구현까지 두고, 결과는 그 아래에 놓습니다. 글자가 커지면 기준 폭도 함께 넓어집니다 */
+@container (min-width: 58em) {
   .project-body {
     --fig: calc((100cqi - 28px) * 0.45);
     grid-template-columns: var(--fig) minmax(0, 1fr);
@@ -944,13 +944,6 @@ main > section + section {
 
   :is(.project, .part) .result-list li:nth-child(3) {
     margin-top: 0;
-  }
-}
-
-/* 영어는 낱말이 길어 그림 옆에 글을 두려면 더 넓어야 합니다 */
-@container (48em <= width < 58em) {
-  .project-body:lang(en) {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2263,8 +2256,12 @@ ol.titled h3::before {
   }
 }
 
-/* 휴대전화를 눕히면 앱 화면은 폭을 지키고 아래로 밀며 봅니다 */
+/* 휴대전화를 눕히면 그림 한 장이 화면 높이를 넘지 않게 하고, 앱 화면을 크게 볼 때는 폭을 지키고 아래로 밀며 봅니다 */
 @media screen and (max-width: 1000px) and (max-height: 500px) {
+  .project-body > :is(.fig, .album) {
+    max-width: calc((100dvh - 110px) * 1.6);
+  }
+
   .viewer .shot.is-phone {
     width: min(420px, 100%);
     max-height: none;
