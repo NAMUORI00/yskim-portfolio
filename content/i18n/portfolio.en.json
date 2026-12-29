@@ -86,28 +86,15 @@
   "skills": [
     {
       "icon": "search",
-      "label": "RAG, document search",
+      "label": "RAG, MCP",
       "items": [
         "python",
         "fastapi",
+        "mcp",
         "qdrant",
         "falkordb",
         "langchain",
         "ragas"
-      ]
-    },
-    {
-      "icon": "agent",
-      "label": "AI agents, MCP",
-      "items": [
-        "mcp",
-        "claudecode",
-        "codex",
-        "copilot",
-        "antigravity",
-        "opencode",
-        "pi",
-        "ohmypi"
       ]
     },
     {
@@ -147,6 +134,19 @@
         "vue",
         "kotlin",
         "android"
+      ]
+    },
+    {
+      "icon": "agent",
+      "label": "AI coding agents",
+      "items": [
+        "claudecode",
+        "codex",
+        "copilot",
+        "antigravity",
+        "opencode",
+        "pi",
+        "ohmypi"
       ]
     }
   ],
