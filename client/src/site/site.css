@@ -1553,8 +1553,30 @@ ol.titled h3::before {
   }
 
   .flow-next > .flow-arrow {
-    margin-block: 3px;
+    margin-block: 2px;
     rotate: 90deg;
+  }
+
+  .flow-next > .flow-box {
+    display: grid;
+    grid-template-columns: 17px 132px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    padding-block: 7px;
+  }
+
+  .flow-next > .flow-box svg {
+    margin-bottom: 0;
+  }
+}
+
+@container (max-width: 480px) {
+  .flow-next > .flow-box {
+    grid-template-columns: 17px minmax(0, 1fr);
+  }
+
+  .flow-next > .flow-box svg {
+    grid-row: 1 / 3;
   }
 }
 
