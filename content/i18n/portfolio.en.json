@@ -70,7 +70,7 @@
       "icon": "work",
       "value": "3",
       "label": "Developer internships",
-      "note": "1 at Kakao (AI), 2 at Tilonsoft (full-stack)",
+      "note": "1 at Kakao (SW/AI), 2 at Tilonsoft (full-stack)",
       "more": "AI web service for sheet music, Spring Boot message board, next-generation VDI design",
       "to": "careers"
     },
@@ -1076,7 +1076,7 @@
     {
       "period": "2023.01 ~ 2023.02",
       "org": "Kakao (Kakao Track field placement)",
-      "role": "AI Development Intern",
+      "role": "SW/AI Development Intern",
       "items": [
         "Web service that turns audio files or YouTube links into piano score PDFs, leader of a team of 3",
         "Compared public transcription models and connected the chosen one to the web app and deployment"
