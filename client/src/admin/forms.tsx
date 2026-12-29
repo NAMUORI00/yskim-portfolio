@@ -1,5 +1,5 @@
 /*
- * 서술로 정의한 폼. 칸의 종류(글, 여러 줄 글, 고르기, 글 목록, 묶음, 묶음 목록)를 specs.ts 에 적어 두면
+ * 서술로 정의한 폼. 칸의 종류(글, 고르기, 여러 개 고르기, 글 목록, 묶음, 묶음 목록)를 specs.ts 에 적어 두면
  * 이 파일이 입력 칸과 항목 추가, 삭제, 위아래 이동 단추를 그립니다.
  * 값은 JSON 그대로 다루고, 고치지 않은 열쇠와 그 순서는 건드리지 않습니다.
  */
@@ -10,18 +10,16 @@ export interface Choice {
   label: string;
 }
 
-/** 고르기 칸이 쓰는 목록 (사이트의 프로젝트와 논문) */
+/** 고르기 칸이 쓰는 목록 */
 export interface FormContext {
   projects: Choice[];
-  papers: Choice[];
 }
 
 type Item = Record<string, unknown>;
 
 export type Field =
   | { kind: "text"; label: string; multiline?: boolean; optional?: boolean; help?: string }
-  | { kind: "number"; label: string; help?: string }
-  | { kind: "bool"; label: string; optional?: boolean; help?: string }
+  | { kind: "picks"; label: string; options: Choice[]; help?: string }
   | { kind: "select"; label: string; options: (context: FormContext) => Choice[]; empty?: string; help?: string }
   | { kind: "strings"; label: string; help?: string; add?: string; multiline?: boolean }
   | { kind: "object"; label: string; fields: Record<string, Field>; optional?: boolean; make?: () => Item; help?: string }
@@ -162,23 +160,33 @@ export function FieldEditor({ field, value, onChange, context, bare }: EditorPro
         </div>
       );
     }
-    case "number":
+    case "picks": {
+      const list = Array.isArray(value) ? (value as string[]) : [];
+      const nameOf = (id: string) => field.options.find(choice => choice.value === id)?.label ?? `${id} (목록에 없음)`;
       return (
-        <div className="ad-field ad-short">
-          <Label label={field.label} help={field.help} htmlFor={id} />
-          <input id={id} type="number" min={0} step={1} value={typeof value === "number" ? value : 0} onChange={event => onChange(Math.max(0, Math.trunc(Number(event.target.value) || 0)))} />
+        <div className="ad-field ad-strings">
+          <Label label={field.label} help={field.help} />
+          <ol>
+            {list.map((item, index) => (
+              <li key={item}>
+                <span className="ad-pick">{nameOf(item)}</span>
+                <RowTools index={index} count={list.length} what={nameOf(item)} onMove={delta => onChange(moved(list, index, delta))} onRemove={() => onChange(list.filter((_, at) => at !== index))} />
+              </li>
+            ))}
+          </ol>
+          <select value="" aria-label={`${field.label} 추가`} onChange={event => event.target.value && onChange([...list, event.target.value])}>
+            <option value="">추가할 항목 고르기</option>
+            {field.options
+              .filter(choice => !list.includes(choice.value))
+              .map(choice => (
+                <option key={choice.value} value={choice.value}>
+                  {choice.label}
+                </option>
+              ))}
+          </select>
         </div>
       );
-    case "bool":
-      return (
-        <div className="ad-field ad-check">
-          <label htmlFor={id}>
-            <input id={id} type="checkbox" checked={value === true} onChange={event => onChange(event.target.checked ? true : field.optional ? undefined : false)} />
-            {field.label}
-          </label>
-          {field.help && <small>{field.help}</small>}
-        </div>
-      );
+    }
     case "select": {
       const current = typeof value === "string" ? value : "";
       const choices = field.options(context);

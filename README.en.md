@@ -1,20 +1,25 @@
-# Kim Yuseok Portfolio
+# Yuseok Kim, portfolio
 
-[Korean](README.md) | [Website namuori.net](https://namuori.net)
+[한국어](README.md) | [namuori.net](https://namuori.net)
 
-Source of my personal portfolio site, which brings together research, projects, skills, and a knowledge map. Content is managed in Git, and a push to `main` triggers Cloudflare Pages to build and deploy.
+Source of the portfolio site of Yuseok Kim, an AI engineer. All text lives in two JSON files under `content/`, and the site and the PDF share it. Cloudflare Pages builds and deploys every push to `main`.
 
-## Features
+![Link preview image](client/public/og.png)
 
-- Project and research pages written in MDX, with summaries and module flow diagrams
-- Papers, education, experience, skills, and starred open-source projects
-- Knowledge map by field
-- Korean and English
-- Daily sync of recent GitHub stars
+## Pages
 
-## Stack
+| Page | Path | Content |
+|---|---|---|
+| Home | `/` | Results, tech stack, experience, projects, papers, patent, funded research, education, awards |
+| Project | `/projects/<slug>` | Problem, solution, what was built, results with charts, test setup |
+| Print edition | `/print` | A4 pages saved as the PDF, `?blind=1` leaves out personal details |
+| Editor | `/admin` | Forms for the text, saving works only on the dev server |
 
-React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, Vitest, GitHub Actions, Cloudflare Pages
+Korean and English, light and dark.
+
+## Tech stack
+
+React 19, TypeScript, Vite, Vitest, GitHub Actions, Cloudflare Pages
 
 ## Development
 
@@ -25,4 +30,4 @@ pnpm dev
 pnpm check && pnpm test && pnpm build
 ```
 
-The site builds from this repository alone, with no external CMS or API keys. See [docs/editing.md](docs/editing.md) (Korean) for content locations and deployment settings.
+Editing, the PDF export and deployment settings are described in [docs/editing.md](docs/editing.md) (Korean).

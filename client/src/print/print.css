@@ -1,0 +1,672 @@
+/* 가변 글꼴은 PDF 에 글꼴 이름 없이 그림처럼 들어가므로 인쇄본은 굵기마다 따로 있는 글꼴을 씁니다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+
+/* A4 인쇄본. 화면에서는 종이를 차례로 놓고, 인쇄하면 한 장이 한 쪽이 됩니다. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.print-root {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0;
+  background: #d9dbd4;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 12.6px;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-root > .sheet {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 24px;
+  padding: 12.5mm 15mm 8mm;
+  background: #fff;
+  overflow: hidden;
+  break-after: page;
+}
+
+.print-root > .sheet:last-child {
+  break-after: auto;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet > footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  .print-root {
+    padding: 0;
+    background: none;
+  }
+
+  .print-root > .sheet {
+    margin: 0;
+  }
+}
+
+/* 제목 */
+.sheet h2 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.sheet h3 {
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.block {
+  margin-top: 11px;
+}
+
+.block:first-child {
+  margin-top: 0;
+}
+
+.block > h2 {
+  margin-bottom: 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* 첫 쪽 */
+.cover {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.cover h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.cover p {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cover ul {
+  font-size: 12px;
+  text-align: right;
+}
+
+.cover-field {
+  margin: 12px 0 0;
+}
+
+.cover-field h2 {
+  margin-bottom: 3px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.cover-notice {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.sheet .highlights {
+  margin-top: -5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet .highlights li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 1px 7px;
+  align-content: start;
+  align-items: center;
+  padding: 7px 12px 8px;
+}
+
+.sheet .highlights li:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+
+.sheet .highlights li:nth-child(3n + 2),
+.sheet .highlights li:nth-child(3n) {
+  border-left: 1px solid var(--line);
+}
+
+.sheet .highlights strong {
+  font-size: 19px;
+}
+
+.sheet .highlights b {
+  grid-column: 1 / -1;
+  font-size: 12.8px;
+}
+
+.sheet .highlights span {
+  font-size: 11px;
+}
+
+.sheet .rows > li {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 5px 0;
+}
+
+.sheet .rows > li:first-child {
+  padding-top: 1px;
+}
+
+.sheet .rows p,
+.sheet .rows .lines,
+.sheet .grants {
+  font-size: 12.3px;
+}
+
+.sheet .row-side {
+  font-size: 12px;
+}
+
+.sheet .row-side span,
+.sheet .rows .row-note {
+  font-size: 11.2px;
+}
+
+.sheet .rows h3 + p + .lines,
+.sheet .rows h3 + .lines {
+  margin-top: 1px;
+}
+
+.sheet .skills > li {
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px 0;
+}
+
+.sheet .skills h3 {
+  gap: 7px;
+}
+
+.sheet .skills .lines {
+  margin-top: 3px;
+}
+
+.sheet .lines li + li {
+  margin-top: 0;
+}
+
+.sheet .tech-list {
+  gap: 4px;
+  font-size: 10.6px;
+}
+
+.sheet .tech-list li {
+  gap: 4px;
+  padding: 1.5px 6px;
+}
+
+.sheet .grants {
+  margin-top: 3px;
+}
+
+.sheet .grants li {
+  grid-template-columns: minmax(0, 1fr) 118px 118px;
+  gap: 10px;
+  padding-block: 3px;
+}
+
+.index li {
+  border-bottom: 1px solid var(--line);
+}
+
+.index a {
+  display: grid;
+  grid-template-columns: 196px 1fr auto;
+  gap: 12px;
+  padding: 3.5px 0;
+}
+
+.index span {
+  color: var(--muted);
+}
+
+.index b {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 프로젝트 한 쪽 */
+.project-sheet > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 20px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.project-sheet > header > :not(h1, .sheet-links) {
+  grid-column: 1 / -1;
+}
+
+.sheet-continued {
+  margin-bottom: 11px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.project-sheet h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.sheet .project-summary {
+  margin-top: 1px;
+  font-size: 13.8px;
+}
+
+.sheet .project-meta {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.project-sheet > header .tech-list {
+  margin-top: 7px;
+}
+
+.sheet-links {
+  align-self: center;
+  font-size: 11.2px;
+  line-height: 1.45;
+  text-align: right;
+  color: var(--muted);
+}
+
+.sheet-links a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.sheet-top h2:not(:first-child) {
+  margin-top: 9px;
+}
+
+.sheet .system-list {
+  column-gap: 12px;
+  margin-top: 2px;
+  font-size: 11.8px;
+  line-height: 1.5;
+}
+
+.sheet .system-list > div {
+  padding-block: 3.5px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+}
+
+.columns-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.columns-1 {
+  grid-template-columns: 1fr;
+}
+
+.columns p {
+  font-size: 11.9px;
+  line-height: 1.52;
+}
+
+ol.columns {
+  counter-reset: step;
+}
+
+ol.columns > li {
+  counter-increment: step;
+}
+
+ol.columns h3::before {
+  content: counter(step) ". ";
+  color: var(--accent);
+}
+
+.sheet .result-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  padding: 8px 12px 9px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+
+.sheet .result-list strong {
+  font-size: 13.8px;
+}
+
+.sheet .result-list span {
+  font-size: 11.2px;
+}
+
+/* 결과 요약은 왼쪽, 그래프나 표는 오른쪽 */
+.result-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 18px;
+}
+
+.result-beside .result-list {
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: 8px;
+}
+
+.evidence {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.sheet .chart figcaption {
+  margin-bottom: 5px;
+  font-size: 12.3px;
+}
+
+.sheet .chart-legend {
+  font-size: 11.2px;
+}
+
+.sheet .chart-legend i {
+  width: 9px;
+  height: 9px;
+}
+
+.sheet .stack-row {
+  font-size: 11.8px;
+}
+
+.sheet .stack-row + .stack-row {
+  margin-top: 6px;
+}
+
+.sheet .stack-bar {
+  margin-top: 2px;
+}
+
+.sheet .stack-bar > span,
+.sheet .rag-bar > span {
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.sheet .bar-rows {
+  gap: 5px;
+  font-size: 11.8px;
+}
+
+.sheet .bar-row {
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.sheet .bar-track {
+  gap: 7px;
+  padding-right: 44px;
+}
+
+.sheet .bar {
+  height: 13px;
+  border-radius: 0 3px 3px 0;
+}
+
+.sheet .table-figure,
+.result-beside .table-figure {
+  margin-top: 0;
+}
+
+.conditions .lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px 20px;
+  font-size: 11.9px;
+}
+
+.sheet .shot-figure {
+  margin-top: 0;
+}
+
+.sheet .shot-figure figcaption {
+  margin-top: 6px;
+  font-size: 11.2px;
+}
+
+.sheet .table-figure > figcaption {
+  font-size: 12.3px;
+}
+
+.block > .table-figure thead th {
+  border-top: 0;
+}
+
+.sheet .table-figure table {
+  margin-top: 4px;
+  font-size: 11.6px;
+  line-height: 1.45;
+}
+
+.sheet .table-figure th,
+.sheet .table-figure td {
+  padding: 3.5px 10px 3.5px 0;
+}
+
+/* 그림 */
+.sheet .fig {
+  padding: 12px 13px;
+  font-size: 11.6px;
+}
+
+.sheet .fig-question {
+  gap: 6px;
+  margin-bottom: 9px;
+  font-size: 12.6px;
+}
+
+.sheet .fig-pair {
+  gap: 10px;
+}
+
+.sheet .fig-verdict {
+  column-gap: 5px;
+  margin-top: 7px;
+}
+
+.sheet .fig-verdict svg {
+  width: 15px;
+}
+
+.sheet .fig-verdict strong {
+  font-size: 12.8px;
+}
+
+.sheet .fig-verdict span {
+  font-size: 11.2px;
+}
+
+.sheet .fig figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.sheet .rag-row {
+  margin-top: 7px;
+}
+
+.sheet .rag-row strong {
+  font-size: 12.4px;
+}
+
+.sheet .rag-row p span {
+  font-size: 11.2px;
+}
+
+.sheet .rag-bar {
+  margin-top: 3px;
+}
+
+.sheet .revision-sensor {
+  font-size: 12.6px;
+}
+
+.sheet .revision-sensor strong {
+  font-size: 15px;
+}
+
+.sheet .fig-revision table {
+  margin-top: 7px;
+}
+
+.sheet .fig-revision th,
+.sheet .fig-revision td {
+  padding: 5px 6px;
+  font-size: 11.4px;
+}
+
+.sheet .fig-revision td svg {
+  width: 12px;
+  margin-top: -1px;
+}
+
+.sheet .fig-ondevice {
+  grid-template-columns: minmax(0, 1fr) 44px auto;
+  gap: 8px;
+}
+
+.sheet .phone {
+  padding: 9px 11px 13px;
+  border-radius: 18px;
+}
+
+.sheet .phone-name {
+  margin-bottom: 7px;
+  font-size: 10.6px;
+}
+
+.sheet .phone-question {
+  padding: 5px 8px;
+}
+
+.sheet .phone-arrow {
+  width: 12px;
+  height: 12px;
+  margin: 3px auto;
+}
+
+.sheet .phone-step {
+  column-gap: 8px;
+  padding: 6px 8px;
+}
+
+.sheet .phone-step svg {
+  width: 18px;
+}
+
+.sheet .phone-step span,
+.sheet .ondevice-server span {
+  font-size: 10.6px;
+}
+
+.sheet .ondevice-server svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sheet .flow-figure {
+  margin-bottom: 10px;
+}
+
+.sheet .flow {
+  font-size: 11.6px;
+  line-height: 1.4;
+}
+
+.sheet .flow-box {
+  padding: 7px 8px;
+}
+
+.sheet .flow-box svg {
+  width: 16px;
+  height: 16px;
+  margin-bottom: 3px;
+}
+
+.sheet .flow-box span {
+  font-size: 10.6px;
+}
+
+.sheet .flow-arrow {
+  width: 13px;
+  margin-inline: 3px;
+}
+
+.sheet .flow-next:has(> .flow-arrow) {
+  flex-basis: 19px;
+}
+
+.sheet .flow-modules {
+  gap: 5px;
+}
+
+.sheet .flow-modules .flow-box {
+  padding-block: 4px;
+}
+
+.sheet .flow-input {
+  flex-basis: 88px;
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.sheet .flow-input svg {
+  width: 15px;
+}
+
+.sheet .flow-figure figcaption {
+  margin-top: 5px;
+  font-size: 10.6px;
+}
